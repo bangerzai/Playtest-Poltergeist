@@ -1,7 +1,6 @@
 import type { Capture, ReportTrack } from './format';
-import { afterTime, nextFullReport, trackNames, verdictAt, type FullReport, type Verdict } from './reported';
+import { afterTime, fullTarget, nextFullReport, notReported, reportSentence, timingText, trackNames, verdictAt, type FullReport, type Verdict } from './reported';
 import { pictureOverlay, reportedMap, stateId } from './reportFigures';
-import { seconds } from './timeline';
 
 const preference = 'poltergeist.capture.outlines';
 interface Build { capture: Capture; picture: HTMLElement; figure: HTMLElement }
@@ -65,7 +64,7 @@ export function reportTable(a: Build, b: Build | undefined, before: HTMLElement,
       const bold = document.createElement('strong');
       const detail = document.createTextNode(''), later = document.createElement('small');
       cell.append(bold, detail, later);
-      if (!track) { cell.dataset.state = 'not-reported'; bold.textContent = 'not reported'; }
+      if (!track) { cell.dataset.state = 'not-reported'; bold.textContent = notReported; }
       return { cell, bold, detail, later, track };
     });
     const future = new Map<ReportTrack, { target: FullReport; from: number; next: number }>();
@@ -82,11 +81,11 @@ export function reportTable(a: Build, b: Build | undefined, before: HTMLElement,
       if (changed) for (const track of tracks) items.set(track.name, verdictAt(capture, track, t));
       const facts: string[] = [];
       for (const [i, { track, cell, bold, detail, later }] of cells.entries()) {
-        if (!track) { facts.push(names[i] + ': ' + bold.textContent); continue; }
+        if (!track) { facts.push(reportSentence(names[i], undefined)); continue; }
         const v = items.get(track.name)!;
         let timing = '';
-        if (v.state !== 'fully drawn' && v.state !== 'inside the view') {
-          const target = v.covered === undefined ? 'fully inside the view' : 'fully drawn';
+        const target = fullTarget(v);
+        if (target) {
           let cached = future.get(track);
           if (!cached || cached.target !== target || t < cached.from || t >= cached.next) {
             // When scrubbing backwards, stop upon reaching the already searched interval.
@@ -95,7 +94,7 @@ export function reportTable(a: Build, b: Build | undefined, before: HTMLElement,
             cached = { target, from: t, next: delay === null ? earlier?.next ?? Infinity : t + delay };
             future.set(track, cached);
           }
-          timing = Number.isFinite(cached.next) ? target + ' ' + seconds(cached.next - t) + ' later' : 'not ' + target + ' again in this capture';
+          timing = timingText(target, Number.isFinite(cached.next) ? cached.next - t : null);
         }
         if (changed) {
           cell.dataset.state = stateId(v.state);
@@ -103,7 +102,7 @@ export function reportTable(a: Build, b: Build | undefined, before: HTMLElement,
           detail.data = ' · ' + v.text;
         }
         if (later.textContent !== timing) later.textContent = timing;
-        facts.push(track.name + ': ' + v.state + ', ' + v.text + (timing ? ', ' + timing : ''));
+        facts.push(reportSentence(track.name, v, timing));
       }
       if (map) {
         const text = facts.join('. ');

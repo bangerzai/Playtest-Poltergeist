@@ -1,4 +1,5 @@
 import type { Capture, ReportRect, ReportTrack, TrackSample, PositionSample } from './format';
+import { seconds } from './timeline';
 
 /** Samples are sorted on import. Ties belong to the last report at that time. */
 export function afterTime(samples: readonly { t: number }[], t: number): number {
@@ -102,6 +103,25 @@ export function nextFullReport(capture: Capture, track: ReportTrack, t: number, 
     if (target === 'fully inside the view' ? share === 1 : rect.covered !== undefined && share * (1 - rect.covered) >= 0.999) return next - t;
   }
   return null;
+}
+
+export const notReported = 'not reported';
+
+/** The full report a non-full verdict waits for: drawn where cover was reported, inside the view otherwise. */
+export function fullTarget(verdict: Verdict): FullReport | null {
+  if (verdict.state === 'fully drawn' || verdict.state === 'inside the view') return null;
+  return verdict.covered === undefined ? 'fully inside the view' : 'fully drawn';
+}
+
+/** "fully drawn 0.9 s later" or "not fully drawn again in this capture"; delay in ms or null. */
+export function timingText(target: FullReport, delay: number | null): string {
+  return delay === null ? 'not ' + target + ' again in this capture' : target + ' ' + seconds(delay) + ' later';
+}
+
+/** "landing: outside the view, 30 px below the screen, not fully drawn again in this capture", or "hook: not reported". */
+export function reportSentence(name: string, verdict: Verdict | undefined, timing?: string): string {
+  if (!verdict) return name + ': ' + notReported;
+  return name + ': ' + verdict.state + ', ' + verdict.text + (timing ? ', ' + timing : '');
 }
 
 export function worldExtent(capture: Capture): ReportRect | undefined {

@@ -9,7 +9,7 @@ function inside(root, file) {
   return rel.split(path.sep).join("/");
 }
 
-async function sourceFile(root, relativePath, maxBytes) {
+export async function sourceFile(root, relativePath, maxBytes) {
   if (path.isAbsolute(relativePath)) throw new Error("Use a workspace-relative path.");
   const lexical = path.resolve(root, relativePath);
   inside(root, lexical);

@@ -1,8 +1,8 @@
 {
   "name": "playtest-poltergeist-review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Read a TideWire touch recording and inspect the evidence for a missed hook.",
+  "description": "Read a capture from any game recorded with the Poltergeist recorder (.poltergeist.json or .poltergeist.zip), or a TideWire touch recording, and inspect the evidence for a missed hook.",
   "type": "module",
   "engines": {
     "node": ">=20"
