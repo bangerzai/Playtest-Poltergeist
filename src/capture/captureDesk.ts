@@ -63,7 +63,7 @@ function ownGameSection(base: string): HTMLDetailsElement {
   steps.append(
     copyStep,
     codeStep,
-    node('li', 'Play. Saving downloads a .poltergeist.zip file with video, or a .poltergeist.json file with pictures where the browser cannot record video.'),
+    node('li', 'Play for at least a few seconds: video recording can take a second or two to start. Saving downloads a .poltergeist.zip file with video, or a .poltergeist.json file with pictures where the browser cannot record video.'),
     node('li', 'Open the file on this screen. To compare two builds, record each with its own build name and the same mark, then open the second beside the first.'),
   );
   const limits = node('p', 'It records only the canvas: no sound, HTML overlays or CSS effects. It has been checked in Chrome only.');
