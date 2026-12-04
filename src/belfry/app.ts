@@ -4,11 +4,11 @@ import { ORIGIN_TEXT } from '../ui/viewer';
 import { mountReplayMasthead, recordingPicker, replayTransport, replayViews, type ReplayMoment } from '../ui/replayDesk';
 import { analyseBelfry, detailText, headlineText, landingInView, proposedCamera } from './analysis';
 import { PROPOSED_CAMERA_DROP, VIEWPORT } from './level';
+import { createVeil, veilPreference } from './veil';
 import { inspectionLens } from '../ui/inspectionLens';
 import { belfryFixture, BelfryRun, frameOf, listBelfryRuns, newRunId, originFor, saveBelfryRun, type BelfryRecording } from './recording';
 import { BACKDROP_URL, drawFrame, drawMap, loadBackdrop } from './render';
 import type { BelfryInput } from './sim';
-import { createVeil, veilPreference } from './veil';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, id = '', text = '', cls = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
