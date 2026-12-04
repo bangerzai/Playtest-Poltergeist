@@ -1,6 +1,6 @@
 /** First-visit guide: the sheet ghost walks a visitor through the Belfry replay in four short steps. */
 import './ghostGuide.css';
-import { GUIDE_LINES } from './ghostGuideLines';
+import { GUIDE_LINES, GUIDE_STEP_3_OPEN, type GuideLine } from './ghostGuideLines';
 import { isGhostVoiceMuted } from './ghostVoice';
 
 export const GUIDE_SEEN_KEY = 'poltergeist.guide.seen';
@@ -51,29 +51,39 @@ const overlaps = (a: Box, b: Box, gap: number): boolean =>
   a.left < b.left + b.width + gap && a.left + a.width + gap > b.left &&
   a.top < b.top + b.height + gap && a.top + a.height + gap > b.top;
 
-/** First of: below the targets, above them, then the four corners; the first that misses every target. */
-export function placeCard(targets: Box[], card: { width: number; height: number }, view: { width: number; height: number }): { left: number; top: number } {
+const unionOf = (boxes: Box[]) => boxes.length ? {
+  left: Math.min(...boxes.map((t) => t.left)),
+  top: Math.min(...boxes.map((t) => t.top)),
+  bottom: Math.max(...boxes.map((t) => t.top + t.height)),
+} : null;
+
+/**
+ * First of: below the targets, above them, below and above the `avoid` boxes, then the four corners; the first that
+ * misses every target and every `avoid` box. `avoid` boxes get no ring; they are what the visitor must still see (the
+ * comparison pictures). If nothing misses everything, the first position that misses the `avoid` boxes wins.
+ */
+export function placeCard(
+  targets: Box[], card: { width: number; height: number }, view: { width: number; height: number }, avoid: Box[] = [],
+): { left: number; top: number } {
   const maxLeft = Math.max(GAP, view.width - card.width - GAP);
   const maxTop = Math.max(GAP, view.height - card.height - GAP);
   const clamp = (n: number, hi: number) => Math.min(Math.max(GAP, n), hi);
-  const union = targets.length ? {
-    left: Math.min(...targets.map((t) => t.left)),
-    top: Math.min(...targets.map((t) => t.top)),
-    right: Math.max(...targets.map((t) => t.left + t.width)),
-    bottom: Math.max(...targets.map((t) => t.top + t.height)),
-  } : null;
   const candidates: { left: number; top: number }[] = [];
-  if (union) {
+  for (const union of [unionOf(targets), unionOf(avoid)]) {
+    if (!union) continue;
     candidates.push({ left: clamp(union.left, maxLeft), top: union.bottom + GAP * 1.5 });
     candidates.push({ left: clamp(union.left, maxLeft), top: union.top - card.height - GAP * 1.5 });
   }
-  candidates.push(
+  const corners = [
     { left: maxLeft, top: maxTop }, { left: GAP, top: maxTop },
     { left: maxLeft, top: GAP }, { left: GAP, top: GAP },
-  );
-  const fits = (c: { left: number; top: number }) =>
-    c.top >= GAP && c.top <= maxTop && !targets.some((t) => overlaps({ ...c, ...card }, t, GAP / 2));
-  return candidates.find(fits) ?? candidates[candidates.length - 4];
+  ];
+  candidates.push(...corners);
+  const inView = (c: { left: number; top: number }) => c.top >= GAP && c.top <= maxTop;
+  const misses = (c: { left: number; top: number }, boxes: Box[]) => !boxes.some((t) => overlaps({ ...c, ...card }, t, GAP / 2));
+  return candidates.find((c) => inView(c) && misses(c, avoid) && misses(c, targets))
+    ?? candidates.find((c) => inView(c) && misses(c, avoid))
+    ?? corners[0];
 }
 
 /** Pixels to scroll so the lowest target sits above a card docked to the bottom edge. */
@@ -83,26 +93,84 @@ export function scrollNeeded(targets: Box[], cardHeight: number, viewHeight: num
   return Math.max(0, Math.ceil(bottom + GAP - (viewHeight - cardHeight)));
 }
 
+/**
+ * Scroll for a docked card that keeps the targets and the `avoid` boxes above it. If that would push the highest of
+ * them off the top, the `avoid` boxes alone decide: the pictures stay clear before anything else.
+ */
+export function dockScroll(targets: Box[], avoid: Box[], cardHeight: number, viewHeight: number): number {
+  const all = [...targets, ...avoid];
+  const by = scrollNeeded(all, cardHeight, viewHeight);
+  if (!avoid.length || !all.length || Math.min(...all.map((b) => b.top)) - by >= 0) return by;
+  return scrollNeeded(avoid, cardHeight, viewHeight);
+}
+
+/**
+ * Scroll for a step that has just been shown. If a target is above the top edge, scroll up just far enough to bring the
+ * highest one on screen; then, for a docked card, `dockScroll` runs on the boxes as they will be. Negative is up.
+ * Only used when a step first shows, so the guide never fights someone who is scrolling.
+ */
+export function stepScroll(targets: Box[], avoid: Box[], cardHeight: number, viewHeight: number, docked: boolean): number {
+  const up = targets.length ? Math.min(0, Math.floor(Math.min(...targets.map((t) => t.top)) - GAP)) : 0;
+  if (!docked) return up;
+  const shift = (b: Box): Box => ({ ...b, top: b.top - up });
+  return up + dockScroll(targets.map(shift), avoid.map(shift), cardHeight, viewHeight);
+}
+
 // ---------- steps ----------
 
-interface StepPlan {
+type Finder = () => HTMLElement | null;
+
+/** What a step shows on the screen as it is now. */
+export interface StepForm {
+  line: GuideLine;
   /** Finds what the step points at, widened to the control's wrapper where one helps the ring. */
-  targets: (() => HTMLElement | null)[];
-  /** True when this event is the visitor doing what the step asks. */
+  targets: Finder[];
+  /** What the card must not cover. No ring. */
+  avoid: Finder[];
+}
+
+interface StepPlan {
+  form: () => StepForm;
+  /** True when this event may be the visitor doing what the step asks. */
   advance: (event: Event) => boolean;
+  /** Checked after the page has handled that event: false keeps the step and shows its form again. */
+  done?: () => boolean;
 }
 
 const hit = (event: Event, selector: string): boolean =>
   event.target instanceof Element && !!event.target.closest(selector);
 
-const byId = (id: string) => (): HTMLElement | null => document.getElementById(id);
-const closestOf = (id: string, selector: string) => (): HTMLElement | null => document.getElementById(id)?.closest<HTMLElement>(selector) ?? null;
+const byId = (id: string): Finder => () => document.getElementById(id);
+const closestOf = (id: string, selector: string): Finder => () => document.getElementById(id)?.closest<HTMLElement>(selector) ?? null;
+const lensPictures: Finder = () => document.querySelector<HTMLElement>('#belfry-lens .lens-glass');
+
+/** The Belfry screen marks Compare cameras pressed while the comparison is open. */
+export const comparisonOpen = (): boolean => document.getElementById('belfry-preview')?.getAttribute('aria-pressed') === 'true';
+
+const fixed = (line: GuideLine, targets: Finder[], avoid: Finder[] = []) => (): StepForm => ({ line, targets, avoid });
 
 const PLANS: StepPlan[] = [
-  { targets: [byId('belfry-play-pause'), closestOf('belfry-tick', '.replay-track')], advance: (e) => (e.type === 'click' && hit(e, '#belfry-play-pause')) || (e.type === 'input' && hit(e, '#belfry-tick')) },
-  { targets: [byId('belfry-marker-takeoff'), byId('belfry-recorded-fig')], advance: (e) => e.type === 'click' && hit(e, '#belfry-marker-takeoff') },
-  { targets: [byId('belfry-preview')], advance: (e) => e.type === 'click' && hit(e, '#belfry-preview') },
-  { targets: [closestOf('belfry-recording', 'label')], advance: () => false },
+  {
+    form: fixed(GUIDE_LINES[0], [byId('belfry-play-pause'), closestOf('belfry-tick', '.replay-track')]),
+    advance: (e) => (e.type === 'click' && hit(e, '#belfry-play-pause')) || (e.type === 'input' && hit(e, '#belfry-tick')),
+  },
+  {
+    form: fixed(GUIDE_LINES[1], [byId('belfry-marker-takeoff'), byId('belfry-recorded-fig')]),
+    advance: (e) => e.type === 'click' && hit(e, '#belfry-marker-takeoff'),
+  },
+  {
+    // With the comparison already open there is nothing to press: point at the pictures and keep the card off them.
+    form: () => comparisonOpen()
+      ? { line: GUIDE_STEP_3_OPEN, targets: [lensPictures], avoid: [lensPictures] }
+      : { line: GUIDE_LINES[2], targets: [byId('belfry-preview')], avoid: [] },
+    advance: (e) => e.type === 'click' && hit(e, '#belfry-preview'),
+    // Only a press that opens the comparison moves on; one that closes it returns step 3 to its ordinary form.
+    done: comparisonOpen,
+  },
+  {
+    form: fixed(GUIDE_LINES[3], [closestOf('belfry-recording', 'label')], [lensPictures]),
+    advance: () => false,
+  },
 ];
 
 const boxOf = (e: Element): Box | null => {
@@ -236,25 +304,30 @@ export function startGhostGuide(options: GhostGuideOptions): GhostGuideHandle {
   document.body.append(rings, card);
 
   const phone = (): boolean => window.innerWidth <= PHONE_WIDTH;
+  let form: StepForm | undefined;
 
-  function layout(): void {
+  /** `fresh` is true when a step (or step 3's other form) has just been shown; only then may the page scroll up. */
+  function layout(fresh = false): void {
     raf = 0;
-    if (index < 0) return;
-    const nodes = PLANS[index].targets.map((t) => t()).filter((n): n is HTMLElement => !!n);
-    let boxes = nodes.map(boxOf).filter((b): b is Box => !!b);
+    if (index < 0 || !form) return;
+    const found = (finders: Finder[]) => finders.map((t) => t()).filter((n): n is HTMLElement => !!n);
+    const measure = (nodes: HTMLElement[]) => nodes.map(boxOf).filter((b): b is Box => !!b);
+    const nodes = found(form.targets), avoidNodes = found(form.avoid);
+    let boxes = measure(nodes), avoidBoxes = measure(avoidNodes);
     const view = { width: window.innerWidth, height: window.innerHeight };
     const docked = phone();
     card.classList.toggle('is-docked', docked);
+    if (docked) card.style.left = card.style.top = card.style.right = card.style.bottom = '';
     const size = { width: card.offsetWidth, height: card.offsetHeight };
-    if (docked) {
-      card.style.left = card.style.top = card.style.right = card.style.bottom = '';
-      const by = scrollNeeded(boxes, size.height, view.height);
-      if (by > 0) {
-        window.scrollBy(0, by);
-        boxes = nodes.map(boxOf).filter((b): b is Box => !!b);
-      }
-    } else {
-      const spot = placeCard(boxes, size, view);
+    const by = fresh ? stepScroll(boxes, avoidBoxes, size.height, view.height, docked)
+      : docked ? dockScroll(boxes, avoidBoxes, size.height, view.height) : 0;
+    if (by !== 0) {
+      window.scrollBy(0, by);
+      boxes = measure(nodes);
+      avoidBoxes = measure(avoidNodes);
+    }
+    if (!docked) {
+      const spot = placeCard(boxes, size, view, avoidBoxes);
       card.style.left = spot.left + 'px';
       card.style.top = spot.top + 'px';
       // The stylesheet pins the card to the bottom right; release that, or it stretches between top and bottom.
@@ -268,7 +341,7 @@ export function startGhostGuide(options: GhostGuideOptions): GhostGuideHandle {
   }
   function schedule(): void {
     if (index < 0 || raf) return;
-    raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(layout) : (layout(), 0);
+    raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => layout()) : (layout(), 0);
   }
 
   function clearRetry(): void {
@@ -276,9 +349,8 @@ export function startGhostGuide(options: GhostGuideOptions): GhostGuideHandle {
     retry = undefined;
   }
 
-  function speak(step: number): void {
+  function speak(step: number, id: string): void {
     clearRetry();
-    const id = GUIDE_LINES[step].id;
     void voice.play(id).then((started) => {
       // Refused (usually autoplay) while step 1 is still showing: try once on the first press.
       if (started || step !== 0 || index !== 0 || isGhostVoiceMuted()) return;
@@ -298,17 +370,19 @@ export function startGhostGuide(options: GhostGuideOptions): GhostGuideHandle {
 
   function show(step: number): void {
     index = step;
-    const line = GUIDE_LINES[step];
+    form = PLANS[step].form();
+    const line = form.line;
     card.hidden = false;
-    card.dataset.step = line.id;
+    card.dataset.step = GUIDE_LINES[step].id;
+    card.dataset.line = line.id;
     count.textContent = 'Step ' + (step + 1) + ' of ' + GUIDE_LINES.length;
     text.textContent = line.text;
     next.textContent = step === GUIDE_LINES.length - 1 ? 'Done' : 'Next';
     back.setAttribute('aria-disabled', String(step === 0));
-    const first = PLANS[step].targets[0]();
+    const first = form.targets[0]?.();
     if (first && !boxOf(first)) first.scrollIntoView?.({ block: 'nearest' });
-    layout();
-    speak(step);
+    layout(true);
+    speak(step, line.id);
   }
 
   function advance(): void {
@@ -339,10 +413,20 @@ export function startGhostGuide(options: GhostGuideOptions): GhostGuideHandle {
   }
 
   const onEvent = (e: Event): void => {
-    if (index < 0 || !PLANS[index].advance(e)) return;
+    if (index < 0) return;
+    const plan = PLANS[index];
+    const asked = plan.advance(e);
+    // Compare cameras opens or closes the lens and moves the screen under the card on any step.
+    const moves = e.type === 'click' && hit(e, '#belfry-preview');
+    if (!asked && !moves) return;
     const from = index;
     // After the page's own handler has run, so the next step lays out against the updated screen.
-    setTimeout(() => { if (index === from) advance(); }, 0);
+    setTimeout(() => {
+      if (index !== from) return;
+      if (asked && (!plan.done || plan.done())) advance();
+      else if (form && plan.form().line !== form.line) show(index);
+      else schedule();
+    }, 0);
   };
   const onKey = (e: KeyboardEvent): void => {
     if (e.key === 'Escape' && index >= 0 && !e.defaultPrevented) finish();

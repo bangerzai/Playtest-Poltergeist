@@ -21,8 +21,8 @@ export const GUIDE_LINES: readonly GuideLine[] = [
   },
   {
     id: 'guide-3',
-    text: 'Press Compare cameras, then Lower camera. Same ghost, same moment, one change.',
-    spoken: 'Press Compare cameras, then Lower camera. Same ghost, same moment, one change.',
+    text: 'Press Compare cameras. Same ghost, same moment, one change.',
+    spoken: 'Press Compare cameras. Same ghost, same moment, one change.',
   },
   {
     id: 'guide-4',
@@ -30,3 +30,13 @@ export const GUIDE_LINES: readonly GuideLine[] = [
     spoken: 'That’s the trick. Choose another haunting under Recording, or press Record a playtest and haunt your own run.',
   },
 ];
+
+/**
+ * Step 3 when the comparison is already open (Compare cameras reads Back to ghost trail). It asks for no press.
+ * Not a fifth step: it replaces step 3's line while the comparison is open.
+ */
+export const GUIDE_STEP_3_OPEN: GuideLine = {
+  id: 'guide-3-open',
+  text: 'The comparison is open. Same ghost, same moment, one change.',
+  spoken: 'Same ghost, same moment, one change.',
+};
