@@ -15,7 +15,7 @@ Open the local address Vite prints and add `/?mode=judge`. For a production buil
 
 ## Record and replay
 
-The app opens at the takeoff in **Belfry · missed jump**. Press **Compare cameras** to inspect the landing on both versions. Select **Play** and the sheet ghost follows the player’s recorded positions. A solid trail shows where the player has been. A dotted line shows where they go next. Play, rewind and marked moments have different sounds. Mute carries between levels.
+The app opens at the takeoff in **Belfry · missed jump**. Press **Compare cameras** to inspect the landing on both versions. Select **Play** and the sheet ghost follows the player’s recorded positions. A solid trail shows where the player has been. A dotted line shows where they go next. Play, rewind and marked moments have different sounds, and the ghost says its error messages aloud. Mute carries between levels.
 
 Select **Test a sign edit on six walks** to open the Midnight Archive. Try **Move the sign**, then **Repeat the sign**. Moving the only sign erased Cedar’s three-second sightline. Repeating it preserved that view and gave Robin 1.10 seconds of clear clue during the pillar crossing. Click either finding to follow the ghost to its recorded frame and inspect the lantern lens. Expand **All six walks** to inspect the other recordings. On a phone, tap the labels to switch between the two views at the same magnification. **Save comparison image** exports the evidence as a PNG. [Open the six-walk study](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=study) · [Robin’s comparison at frame 685](evidence/lantern-demo/decision-pass/poltergeist-robin-paired-t685.png)
 
@@ -65,4 +65,4 @@ The next question was when the view changed within one run. Kiro IDE added **Ins
 
 ## Jam credits and source
 
-The new jam project includes the replay engine, original playable rooms, ghost interface, and screenshot comparison tool. TideWire is a separate pre-existing game. Its screenshots illustrate the Canal Wave case. The sheet-ghost illustration was generated for this entry. Kiro produced the three replay sounds. The film's narration is a synthetic voice, designed and generated with ElevenLabs. The app runs locally without a model, account or API key. [MIT license](LICENSE) · [Submission text and film chapters](SUBMISSION.md)
+The new jam project includes the replay engine, original playable rooms, ghost interface, and screenshot comparison tool. TideWire is a separate pre-existing game. Its screenshots illustrate the Canal Wave case. The sheet-ghost illustration was generated for this entry. Kiro produced the three replay sounds. The film's narration and the ghost's spoken lines are synthetic voices, designed and generated with ElevenLabs. The app runs locally without a model, account or API key. [MIT license](LICENSE) · [Submission text and film chapters](SUBMISSION.md)

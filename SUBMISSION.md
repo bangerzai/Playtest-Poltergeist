@@ -105,8 +105,8 @@ A recorded playtest already is a ghost: a player who has gone, still walking the
 - **The sheet ghost is the playhead.** It stands where the player stood at the selected moment.
 - **Its trail is the route.** It is solid where the player has been and dotted where they go next.
 - **The lantern is the magnifier.** It enlarges the same patch of both versions at the same zoom.
-- **Three sounds say what the replay is doing.** Play, rewind and flagged moments sound like a sheet catching air, tape running backwards and a bell. Kiro wrote the script that synthesizes all three, so the tool uses no sampled audio.
-- **Its errors keep its voice.** When something fails, the ghost says what went wrong and what to do next: "Empty file. Bring me a saved JSON run."
+- **Three sounds say what the replay is doing.** Play, rewind and flagged moments sound like a sheet catching air, tape running backwards and a bell. Kiro wrote the script that synthesizes all three.
+- **Its errors keep its voice.** When something fails, the ghost says what went wrong and what to do next, in text and aloud: "Empty file. Bring me a saved JSON run." The Sound button silences it.
 - **Haunt my run** is the button that turns your own playthrough into a ghost.
 
 ## How it was built: vibe coded, then checked with Kiro
@@ -156,7 +156,7 @@ Everything in the Poltergeist repository was made during the jam. TideWire is an
 
 Not all of it was Kiro. The Belfry, the Archive and the ghost interface were vibe coded in a second AI coding agent. That agent, and later a third, also turned my direction into the prompts Kiro received, operated Kiro's apps, wrote the MCP server and Power that Kiro then used, ran the AI playtesters as separate sessions and assembled the film. Kiro wrote the spec, the first engine and room, the fidelity checks, the save hook, the sounds and TideWire's ring, and did the reviews described above. My part was direction and judgment: I rejected the first demo, asked for the pillar room and the sheet ghost, and sent back an interface I found noisy and a film I couldn't follow.
 
-The cover illustration and the ghost portrait were generated for this entry. The film's narration is a synthetic voice, designed and generated with ElevenLabs.
+The cover illustration and the ghost portrait were generated for this entry. The film's narration and the ghost's spoken lines in the app are synthetic voices, designed and generated with ElevenLabs.
 
 ---
 
@@ -218,4 +218,4 @@ Chapters:
 2. The demo is this repository's build, served by GitHub Pages. Keep both available through the judging period.
 3. TideWire's repository is private, so the TideWire links in [the Kiro review record](evidence/kiro-review-20261127/RESULT.md) do not open for visitors.
 4. Kiro's reach marker is on the TideWire branch `kiro/hook-drop-marker`. Its two commits are in this repository as [a diff](evidence/tidewire-hook-marker-20261128/kiro/hook-drop-marker.diff), beside the [study](evidence/tidewire-hook-marker-20261128/RESULT.md).
-5. The narration is a synthetic voice, designed and generated with ElevenLabs.
+5. The film's narration and the ghost's spoken lines in the app are synthetic voices, designed and generated with ElevenLabs.

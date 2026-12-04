@@ -5,11 +5,13 @@ import { startLantern } from './lantern/app';
 import { caseFor } from './belfry/route';
 import { roomA } from './sim/room';
 import { startGame, type GameHandle } from './ui/game';
+import { startGhostVoice } from './ui/ghostVoice';
 import { buildJudgeEntrance } from './ui/judge';
 import { buildOpenRecordingPanel } from './ui/openRecording';
 import { openViewer, type ViewerHandle } from './ui/viewer';
 
 function start(): void {
+  startGhostVoice();
   const activeCase = caseFor(location.search);
   if (activeCase !== 'foyer') {
     const main = document.querySelector('main');
