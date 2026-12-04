@@ -10,7 +10,7 @@ Draft copy for the Devpost entry and the YouTube upload. The film is [What could
 - **Built with** — Kiro IDE, Kiro Crew, Kiro CLI, Kiro Web, Model Context Protocol, TypeScript, Node.js, HTML Canvas, Web Audio, Vite, Vitest, fast-check
 - **Try it** — [Open the Belfry at takeoff](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge)
 - **GitHub** — [Playtest Poltergeist](https://github.com/bangerzai/Playtest-Poltergeist)
-- **Video** — https://youtu.be/BwD1WDgOcbY
+- **Video** — https://youtu.be/uo5u7Q1xgNI
 
 **Testing instructions** — No account or install. Open the demo link in a desktop or phone browser.
 
@@ -18,6 +18,7 @@ Draft copy for the Devpost entry and the YouTube upload. The film is [What could
 2. Choose **Test a sign edit on six walks**, then try **Move the sign** and **Repeat the sign**.
 3. In the recording menu choose **TideWire · missed hook** and step through **Approach**, **Tap Hook** and **Rise**.
 4. Go back to the Belfry, choose **Record a playtest**, make the jump, then **Haunt my run** to rewind your own attempt.
+5. In the recording menu choose **Open a capture from your own game…**, then **Open the sample pair**, to see two builds of a demo game at the same moment.
 
 ## About the project
 
@@ -96,7 +97,7 @@ IMAGE 6
 
 Twelve more first-time AI players then tried the rescue over two rounds, six without the ring and six with it. I had written down beforehand what would count as working: hook a building within eight moves of the first miss, or never miss at all. The ring failed that test in both rounds. Three of six passed without it and one of six with it, and the first catch came no sooner. What the ring did change is the blind tapping. Without it, every player missed at least twice before their first catch. With it, nobody missed more than once. [Both rounds, the protocol and every run](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/tidewire-hook-marker-20261128/RESULT.md)
 
-[Inspect the missed tap](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=tidewire) · [Compare two screenshots from your own game](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=frames)
+[Inspect the missed tap](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=tidewire) · [Compare two screenshots from your own game](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=frames) · [Open a capture from your own game](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=capture)
 
 ## Why a ghost
 
@@ -107,6 +108,8 @@ A recorded playtest already is a ghost: a player who has gone, still walking the
 - **The lantern is the magnifier.** It enlarges the same patch of both versions at the same zoom.
 - **Three sounds say what the replay is doing.** Play, rewind and flagged moments sound like a sheet catching air, tape running backwards and a bell. Kiro wrote the script that synthesizes all three.
 - **Its errors keep its voice.** When something fails, the ghost says what went wrong and what to do next, in text and aloud: "Empty file. Bring me a saved JSON run." The Sound button silences it.
+- **It shows a first-time visitor the way.** On a first visit the ghost walks you through four steps, ringing each control and saying its line. **Guide me** brings it back.
+- **Its mist is the question.** Turn on **Veil the unseen** and a mist covers everything on the Belfry's map that the player's screen did not show at that moment.
 - **Haunt my run** is the button that turns your own playthrough into a ghost.
 
 ## How it was built: vibe coded, then checked with Kiro
@@ -142,19 +145,21 @@ Spec-first gave me an engine I could trust and a demo with no point. Vibe coding
 - **Kiro CLI** was the only one that worked unattended from a prompt file, through review, code and build, resuming the same session for each step. It scored the six AI playtests and matched the original study's count. Asked why recovery was slow, it read the six journals, said it couldn't open the screenshots, named the cause and wrote the ring. After the first round of new players it found its own mistake, a line from ring to roof that all three players had taken for a connection. In a second revision it removed the line and added the words "Not yet". It needed its own install and sign-in. [The count](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/kiro-review-20261127/batch-review.json) · [The prompts and answers](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/tidewire-hook-marker-20261128/kiro) · [The ring's code](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/tidewire-hook-marker-20261128/kiro/hook-drop-marker.diff)
 - **Kiro Web** starts from the repository alone, so it tests whether the instructions stand up without me. A fresh cloud session reviewed a recording held back from everything above and opened a draft pull request in TideWire with its note. Its first pass described a building that isn't in the two screenshots it cited. Checking the named files caught that, and Kiro reopened each one and corrected the same pull request. I now check its output against the files it names. [What was checked](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/kiro-review-20261127/web-review.json)
 
+**Three features on the last day.** After submitting, I asked Kiro CLI for three additions and had it work spec first each time: requirements, a design and a task list, then the code and its tests. It wrote the guided first run in six minutes and the veil in six. In eighteen it wrote a drop-in recorder: one 130-line script that lets any canvas game record what it drew, a screen that rewinds that capture with the ghost, and a way to pair two builds at the same named moment, with 105 tests. Another agent then fixed where the guide's card sat and a heading the veil had knocked out of line, and I asked for the veil to start off. [The three specs](https://github.com/bangerzai/Playtest-Poltergeist/tree/main/.kiro/specs) · [Kiro's briefs and answers](https://github.com/bangerzai/Playtest-Poltergeist/tree/main/evidence/kiro-features-20261203)
+
 ## What I don't know yet
 
 - **The playtesters were AI.** They show what the game drew along a plausible route and what an agent did next. They can't show what a person would notice. All six Archive players escaped the original room, so the measured change is how long the clue stays readable and not whether players get out.
 - **TideWire's hook is still slow to catch.** In every run with the ring, the wave took a building the player was lining up. The cause may be the level and not the hook, and I haven't tested that. Three players per build per round is a first look, and the eight-move measure swings between groups: none of three passed on 26 November, and three of six passed on the same build two days later under a different brief. [Read the study](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/tidewire-hook-marker-20261128/RESULT.md)
 - **No phone and no second team.** Touch was emulated on a desktop, and nobody outside this project has used the tool on their own game.
-- **Imported screenshots are aligned by hand.** For a game that doesn't use the recorder, the designer has to capture the same moment twice.
+- **The drop-in recorder has only met its own demo game.** It records a canvas four times a second with its inputs and named moments, and no outside game has used it yet. Screenshots imported without it are still aligned by hand.
 - **The Power reads one game's journal format.** It understands TideWire's touch journal and nothing else yet.
 
 ## What came from before the jam, and from outside Kiro
 
 Everything in the Poltergeist repository was made during the jam. TideWire is an existing game with its own repository. It supplied the missed-hook report and the screenshots. Its missed-tap message and Kiro's ring were made there, the ring on a branch of its own.
 
-Not all of it was Kiro. The Belfry, the Archive and the ghost interface were vibe coded in a second AI coding agent. That agent, and later a third, also turned my direction into the prompts Kiro received, operated Kiro's apps, wrote the MCP server and Power that Kiro then used, ran the AI playtesters as separate sessions and assembled the film. Kiro wrote the spec, the first engine and room, the fidelity checks, the save hook, the sounds and TideWire's ring, and did the reviews described above. My part was direction and judgment: I rejected the first demo, asked for the pillar room and the sheet ghost, and sent back an interface I found noisy and a film I couldn't follow.
+Not all of it was Kiro. The Belfry, the Archive and the ghost interface were vibe coded in a second AI coding agent, and the final recolour and layout pass came from outside Kiro too. That agent, and later a third, also turned my direction into the prompts Kiro received, operated Kiro's apps, wrote the MCP server and Power that Kiro then used, ran the AI playtesters as separate sessions and assembled the film. Kiro wrote the spec, the first engine and room, the fidelity checks, the save hook, the sounds, TideWire's ring and, on the last day, the guided first run, the veil and the drop-in recorder, and did the reviews described above. My part was direction and judgment: I rejected the first demo, asked for the pillar room and the sheet ghost, and sent back an interface I found noisy and a film I couldn't follow.
 
 The cover illustration and the ghost portrait were generated for this entry. The film's narration and the ghost's spoken lines in the app are synthetic voices, designed and generated with ElevenLabs.
 
@@ -173,6 +178,8 @@ This goes into Devpost's **Explain how your project meets the main technology re
 > Kiro Crew reviewed the running build and four of its findings changed the interface.
 >
 > For another game, TideWire, an MCP server gives Kiro three read-only tools over touch recordings. A custom reviewer in the IDE found a missed hook and what the pilot pressed next. Packaged as a Power in TideWire's repository, Kiro CLI answered the same question there and scored six AI playtests: 0 of 3 on each build recovered within eight moves. Asked why, Kiro CLI read the six recordings, found that players lined up the helicopter and couldn't see the hook, and wrote a ring that shows where the hook will land, on its own TideWire branch. Twelve more AI players tried it. Missed taps before the first catch fell from 2 to 5 each to at most 1. The catch came no sooner, so I claim only the first. Kiro Web reviewed a held-back recording and opened a draft pull request. Its first pass misread two screenshots, which a check against the named files caught and Kiro corrected.
+>
+> After submitting, Kiro CLI wrote three more features spec first: a guided first run, a mist over what the player's screen did not show, and a drop-in recorder that lets any canvas game record itself and pairs two builds at the same moment (105 tests).
 >
 > What Kiro didn't do: most of what you see. The Belfry, the Archive and the ghost interface were vibe coded by two other coding agents, which also wrote the prompts from my direction and ran the AI playtesters.
 

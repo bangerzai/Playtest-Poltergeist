@@ -1,6 +1,6 @@
 # Playtest Poltergeist
 
-Playtest Poltergeist helps level designers see what a player could see when they acted. A sheet ghost retraces a recording. Freeze a decision and try an edit at the same moment. In the Belfry, the player jumps when the landing is still below their screen. Lowering the camera makes the platform visible at takeoff. [Watch the 2:53 jam film](https://youtu.be/BwD1WDgOcbY) ([file](evidence/judge-film-20261128/Playtest-Poltergeist-What-Could-the-Player-See.mp4)) · [Open the same takeoff](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge)
+Playtest Poltergeist helps level designers see what a player could see when they acted. A sheet ghost retraces a recording. Freeze a decision and try an edit at the same moment. In the Belfry, the player jumps when the landing is still below their screen. Lowering the camera makes the platform visible at takeoff. [Watch the 2:53 jam film](https://youtu.be/uo5u7Q1xgNI) ([file](evidence/judge-film-20261128/Playtest-Poltergeist-What-Could-the-Player-See.mp4)) · [Open the same takeoff](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge)
 
 ## Run locally
 
@@ -15,7 +15,7 @@ Open the local address Vite prints and add `/?mode=judge`. For a production buil
 
 ## Record and replay
 
-The app opens at the takeoff in **Belfry · missed jump**. Press **Compare cameras** to inspect the landing on both versions. Select **Play** and the sheet ghost follows the player’s recorded positions. A solid trail shows where the player has been. A dotted line shows where they go next. Play, rewind and marked moments have different sounds, and the ghost says its error messages aloud. Mute carries between levels.
+The app opens at the takeoff in **Belfry · missed jump**. Press **Compare cameras** to inspect the landing on both versions. Select **Play** and the sheet ghost follows the player’s recorded positions. A solid trail shows where the player has been. A dotted line shows where they go next. Play, rewind and marked moments have different sounds, and the ghost says its error messages aloud. Mute carries between levels. On a first visit the ghost walks you through the screen in four steps, and **Guide me** brings it back. **Veil the unseen** covers the part of the map the player's screen did not show.
 
 Select **Test a sign edit on six walks** to open the Midnight Archive. Try **Move the sign**, then **Repeat the sign**. Moving the only sign erased Cedar’s three-second sightline. Repeating it preserved that view and gave Robin 1.10 seconds of clear clue during the pillar crossing. Click either finding to follow the ghost to its recorded frame and inspect the lantern lens. Expand **All six walks** to inspect the other recordings. On a phone, tap the labels to switch between the two views at the same magnification. **Save comparison image** exports the evidence as a PNG. [Open the six-walk study](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=study) · [Robin’s comparison at frame 685](evidence/lantern-demo/decision-pass/poltergeist-robin-paired-t685.png)
 

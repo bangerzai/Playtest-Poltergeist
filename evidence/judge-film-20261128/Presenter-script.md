@@ -50,7 +50,7 @@ TideWire is a separate game made before the jam. Its flight replays an AI tester
 
 The reach marker was written by Kiro CLI on a branch of TideWire. Its pictures are one 26 November player's recorded inputs replayed on that branch. Twelve further AI players tried the game with and without it. The marker did not meet the measure fixed beforehand and did not bring the first catch forward. It did cut missed taps, which is the only result the narration claims. [Reach marker study](../tidewire-hook-marker-20261128/RESULT.md)
 
-The interface shots use the production bundle `index-Dd0qshcS.js`. The **Haunt my run** shots are a run recorded in that build for this film. The brackets, labels, cursor and struck-out note are editorial marks. The two Kiro IDE shots were captured on 28 November 2026. The narration is a synthetic voice, designed and generated with ElevenLabs on 3 December 2026. A label over the opening shots and on the title card names Kiro's part. Cloth, rewind and bell sounds come from the app.
+The interface shots were captured again on 3 December 2026 from the build at commit `5e3da2f`, after the recolour and the other four changes were merged. The **Haunt my run** shots are a run recorded in that build for this film. The brackets, labels, cursor and struck-out note are editorial marks. The two Kiro IDE shots were captured on 28 November 2026. The narration is a synthetic voice, designed and generated with ElevenLabs on 3 December 2026. A label over the opening shots and on the title card names Kiro's part. Cloth, rewind and bell sounds come from the app.
 
 ## What each Kiro line rests on
 
