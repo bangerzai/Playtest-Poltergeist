@@ -124,6 +124,23 @@ body > .ghost-guide-again {
   50% { box-shadow: 0 0 0 2px var(--ink), 0 0 24px var(--ghost); }
 }
 
+/* Phone width: Guide me takes its own row so the name and Record a playtest keep theirs. */
+@media (max-width: 720px) {
+  .replay-masthead:has(.ghost-guide-again) {
+    flex-wrap: wrap;
+    row-gap: .35rem;
+    padding-bottom: .45rem;
+  }
+
+  .replay-masthead .ghost-guide-again {
+    order: 3;
+    margin: 0 0 0 auto;
+    padding: .3rem .8rem;
+    font-size: .85rem;
+    white-space: nowrap;
+  }
+}
+
 /* Phone width: dock to the bottom edge. The script scrolls a covered target back into view. */
 @media (max-width: 720px) {
   .ghost-guide,
