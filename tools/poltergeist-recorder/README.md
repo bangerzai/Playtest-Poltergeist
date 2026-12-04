@@ -123,3 +123,57 @@ Run `node tools/poltergeist-recorder/record-sample.mjs --set` to record the six-
 - Run `node tools/poltergeist-recorder/record-sample.mjs --webgl` to generate the video sample pair in `public/captures/`. Omit the flag for the original JPEG pair. Set `CHROME_PATH` to override the browser executable.
 - Against a running preview, `node tests/browser/capture-video.mjs --seconds 8` checks a real download, replay seeks and screenshots. Set `POLTERGEIST_URL` to override the preview URL, or use `--seconds 600` for a ten-minute recording.
 - Browser verification of the WebGL sampling and coded-video seeking design has been limited to Chromium. The output contains only the game canvas. It has no audio, HTML overlays or CSS effects.
+
+## Replay a recording into another build
+
+Two recordings of two builds are two different plays. To compare builds on the same play, replay one capture's recorded keys and pointer events into the other build. The command does this in headless Chrome, records that build with the same recorder and reports how closely the replay followed the original.
+
+```sh
+node tools/poltergeist-recorder/replay.mjs --capture <file> --url <page of the other build> --out <file>
+  [--build <label>] [--inject] [--canvas <selector>] [--settle <ms>]
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--capture` | The original capture, version 1 `.poltergeist.json` or version 2 `.poltergeist.zip`. |
+| `--url` | The page of the build to replay into. |
+| `--out` | Where to write the replay capture: `.json` for a frames recorder, `.zip` for a video recorder. It must not be the original. |
+| `--build` | Build label for an injected recorder (default `replay`). |
+| `--inject` | Load `poltergeist-recorder.js` into a page that has no recorder of its own. |
+| `--canvas` | CSS selector of the game canvas (default: the first `canvas`). |
+| `--settle` | Milliseconds to wait after the last input before stopping. By default the replay runs to the original's length. |
+
+Run it from this repository with Node 24: it reads captures with the capture screen's own reader in `src/capture/`. Set `CHROME_PATH` to override the browser executable.
+
+The command opens the page at the original canvas's aspect ratio and refuses a canvas more than 1% off it. It waits until the page is about two seconds old before starting the recorder; starting immediately on the Ledge Hop demo produced a spurious `fell` while the game was still finishing its first frames. The output reports the page's age at start as `replay.pageAgeAtStartMs`. Each input is then performed with real browser input at its recorded time, measured from the moment recording started in the page. Pointer positions are mapped from 0–1 onto the canvas. Keys still held and a pointer button still down at the end are released. Then the recorder stops and its file is written to `--out`.
+
+### `window.poltergeist`
+
+A page exposes the recorder it creates as `window.poltergeist`:
+
+```js
+const recorder = createRecorder(canvas, { game: 'ledge-hop', build: 'b', keyTarget: window });
+window.poltergeist = recorder;
+```
+
+The command waits up to 30 seconds for it, then calls `start()`, `stop()` and `save()` itself. Both pages in `public/recorder-demo/` follow this convention.
+
+For a game with no recorder, pass `--inject`. The command loads `poltergeist-recorder.js` into the page and creates a recorder on the `--canvas` element with keys on `window`. If the page already has `window.poltergeist`, the command stops. An injected recorder reports no marks or tracked things of its own, so only inputs are compared and the output says so.
+
+### What the comparison means
+
+The command prints one JSON line, then a short table for a person. The JSON has the overall `verdict` and `line`, both captures with their builds and start times, delivery lateness, the plan, inputs it could not perform, page errors, each difference with where it occurred, and the full comparison. The replay is labelled as a scripted run of the original's inputs, not the original play.
+
+Three parts are judged. The overall verdict is the worst of the parts that apply: "followed closely", "followed with drift" or "did not follow".
+
+| Part | Followed closely | Followed with drift | Did not follow |
+| --- | --- | --- | --- |
+| Marks: each original mark (label and occurrence) against the same mark in the replay | none missing, none extra, all within 50 ms | none missing, all within 250 ms | a mark missing, or more than 250 ms apart |
+| Positions: each world track both captures report, at the original's marks, as a share of the original camera view | at most 0.02 | at most 0.10 | more than 0.10, or reported in one capture only |
+| Inputs: key and pointer button events paired by order | all paired, within 25 ms and 0.01 of the canvas | all paired, within 100 ms and 0.05 | an input with no partner, or beyond those |
+
+Screen tracks and world tracks with no reported camera are listed but not judged: a build that moves the camera changes screen positions by design. Pointer moves are counted, not paired. When marks and positions are not judged, the line says only inputs were compared, which shows the inputs arrived and not that the game did the same thing.
+
+Exit code 0 means a comparison was made, whatever the verdict. Drift is a result, not a failure. Exit code 1 means the run failed (unreadable capture, page or recorder missing, canvas shape mismatch, save error), and 2 means a usage problem. A failure prints `{"ok":false,"reason":…}` as its JSON line.
+
+A replay reproduces a play only in a game that behaves the same way given the same inputs. A game that steps physics by frame time, uses unseeded randomness or depends on load timing will drift even between two replays into the same build, and the numbers will show it.
