@@ -1,16 +1,16 @@
 /* The Midnight Archive: ink, aged linen and lantern brass. */
 #lantern {
-  --la-ink: #101814;
-  --la-night: #121e19;
-  --la-panel: #1b2922;
-  --la-line: #405047;
-  --la-parchment: #f1e6cd;
-  --la-parchment-dim: #c4c5b4;
-  --la-lamp: #edc584;
-  --la-lamp-dim: #937952;
-  --la-ward: #a9d9c3;
-  --la-shadow: #827092;
-  --la-warn: #e58f7a;
+  --la-ink: #120f19;
+  --la-night: #1c1726;
+  --la-panel: #282231;
+  --la-line: #60536c;
+  --la-parchment: #f5ead7;
+  --la-parchment-dim: #c9bfd2;
+  --la-lamp: #f59b56;
+  --la-lamp-dim: #b58166;
+  --la-ward: #b6d795;
+  --la-shadow: #9786a5;
+  --la-warn: #ff9183;
   --la-book: 'Baskerville', 'Baskerville Old Face', Georgia, serif;
   display: flex;
   flex-direction: column;
@@ -22,28 +22,28 @@
   display: inline-block;
   width: 0.9em;
   height: 1.04em;
-  background: radial-gradient(ellipse at 39% 39%, #1b2821 8%, transparent 9%),
-    radial-gradient(ellipse at 65% 40%, #1b2821 7%, transparent 8%),
-    linear-gradient(72deg, #adbaa5 2%, #efe6cd 49%, #d3ddc6 81%, #a4b4a0);
+  background: radial-gradient(ellipse at 39% 39%, #241d2c 8%, transparent 9%),
+    radial-gradient(ellipse at 65% 40%, #241d2c 7%, transparent 8%),
+    linear-gradient(72deg, #aba0b0 2%, #f5ead7 49%, #e3d8d7 81%, #b3a7b7);
   border-radius: 49% 50% 0 0;
   clip-path: polygon(0 0, 100% 0, 100% 80%, 96% 96%, 80% 85%, 67% 100%, 52% 88%, 36% 99%, 23% 85%, 0 94%, 6% 67%);
 }
 .la-sheet-mark { margin: 0 0.4em 0 0.14em; vertical-align: -0.1em; transform: rotate(-8deg); }
 
 #lantern h2, #lantern h3 { font-family: var(--la-book); color: var(--la-parchment); }
-#lantern button { color: var(--la-parchment); background: #203028; border-color: #626e60; border-radius: 4px; }
-#lantern button:hover:not(:disabled) { background: #304236; border-color: #d7caad; }
+#lantern button { color: var(--la-parchment); background: #2c2434; border-color: #91839e; border-radius: 4px; }
+#lantern button:hover:not(:disabled) { background: #393041; border-color: #d5c4df; }
 #lantern button.la-primary, #lantern #la-haunt {
-  color: #1c241c;
+  color: #20131b;
   background: var(--la-lamp);
   border-color: var(--la-lamp);
   font-weight: 700;
 }
-#lantern button.la-primary:hover:not(:disabled), #lantern #la-haunt:hover:not(:disabled) { background: #f7d79e; color: #16211a; }
+#lantern button.la-primary:hover:not(:disabled), #lantern #la-haunt:hover:not(:disabled) { background: #ffb77a; color: #20131b; }
 #lantern button.la-alt { border: 2px dashed var(--la-ward); }
 #lantern a { color: var(--la-ward); }
 #lantern :is(a, button, input):focus-visible {
-  outline: 3px solid #ffe4ac; outline-offset: 3px;
+  outline: 3px solid var(--focus-ring); outline-offset: 3px;
 }
 
 /* ---------- play ---------- */
@@ -177,8 +177,8 @@
 }
 
 #la-pad .is-held {
-  background: var(--la-lamp);
-  color: var(--la-ink);
+  background: #38472f;
+  color: var(--la-ward);
 }
 
 #la-pad-up { grid-column: 2; grid-row: 1; }
@@ -202,9 +202,9 @@
 }
 #la-controls-title::before {
   content: ''; width: 2.4rem; height: 2.4rem; border-radius: 50%;
-  background: #18251e url('/art/sheet-ghost-portrait.webp') center / cover no-repeat;
+  background: #241d2c url('/art/sheet-ghost-portrait.webp') center / cover no-repeat;
   border: 1px solid var(--la-lamp-dim);
 }
-#la-haunt::before { content: ''; vertical-align: -.15em; margin-right: .48em; background-color: #28382c; filter: drop-shadow(0 0 1px #111b13); }
+#la-haunt::before { content: ''; vertical-align: -.15em; margin-right: .48em; background-color: #302635; filter: drop-shadow(0 0 1px #120f19); }
 #la-run-actions:has(#la-haunt:not([hidden])) #la-haunt { order: -1; flex-basis: 100%; }
 #la-side { border-top: 2px solid var(--la-lamp-dim); }
