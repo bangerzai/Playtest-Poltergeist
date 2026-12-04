@@ -29,7 +29,17 @@ function checkEncoding(flags: number, method: number) {
   if (flags & 0x41) refuse('I cannot open encrypted captures.');
   if (method !== 0 && method !== 8) refuse('I can only open stored or deflated zip entries.');
 }
-interface Entry { name: string; size: number; compressed: number; method: number; offset: number }
+const CRC_TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
+  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+  return n;
+});
+function crc32(bytes: Uint8Array, previous: number) {
+  let crc = ~previous;
+  for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
+  return (~crc) >>> 0;
+}
+function badChecksum(name: string): never { return refuse('I find that the bytes of ' + name + ' do not match the checksum this zip stores for them.'); }
+interface Entry { name: string; size: number; compressed: number; method: number; offset: number; crc: number }
 
 async function directory(file: Blob) {
   const tailStart = Math.max(0, file.size - 65557);
@@ -57,19 +67,21 @@ async function directory(file: Blob) {
     const h = await pageAt(46);
     if (u32(h, 0) !== 0x02014b50) damaged();
     const method = u16(h, 10), compressed = u32(h, 20), size = u32(h, 24), offset = u32(h, 42);
-    checkEncoding(u16(h, 8), method);
     if ([compressed, size, offset].includes(0xffffffff) || u16(h, 34) === 65535) zip64();
-    if (u16(h, 34) || (method === 0 && compressed !== size)) damaged();
+    // "Version made by", flags other than encryption, DOS time and date, attributes and the entry comment are not
+    // checked: other zip tools write them freely, and the CRC-32 of each returned entry guards its content.
     const names = u16(h, 28), extra = u16(h, 30), comment = u16(h, 32);
     at += 46;
     const fields = await pageAt(names + extra);
+    checkExtra(fields, names, extra); // ZIP64 extra fields first, so no other check pre-empts the ZIP64 sentence.
+    checkEncoding(u16(h, 8), method);
+    if (u16(h, 34) || (method === 0 && compressed !== size)) damaged();
     const name = filename(fields, 0, names);
-    checkExtra(fields, names, extra);
     if (['capture.json', 'video.webm', 'video.mp4'].includes(name)) {
       if (entries.has(name)) refuse('I found two entries with the same capture filename.');
-      entries.set(name, { name, size, compressed, offset, method });
+      entries.set(name, { name, size, compressed, offset, method, crc: u32(h, 16) });
     }
-    at += names + extra + comment;
+    at += names + extra + comment; // the next central header follows this entry's name, extra fields and comment
   }
   if (at !== start + size) damaged();
   return { entries, start };
@@ -79,30 +91,66 @@ async function entryBlob(file: Blob, entry: Entry, limit: number, directoryStart
   if (entry.size > limit) refuse(entry.name === 'capture.json' ? 'I can read up to 16 MB of capture.json.' : 'I can open up to 1 GB of video.');
   const h = await view(file, entry.offset, 30);
   if (u32(h, 0) !== 0x04034b50) damaged();
-  checkEncoding(u16(h, 6), u16(h, 8));
   if (u32(h, 18) === 0xffffffff || u32(h, 22) === 0xffffffff) zip64();
-  if (u16(h, 8) !== entry.method) damaged();
   const names = u16(h, 26), extra = u16(h, 28);
   const fields = await view(file, entry.offset + 30, names + extra);
-  if (filename(fields, 0, names) !== entry.name) damaged();
   checkExtra(fields, names, extra);
+  const flags = u16(h, 6);
+  checkEncoding(flags, u16(h, 8));
+  if (u16(h, 8) !== entry.method || filename(fields, 0, names) !== entry.name) damaged();
+  // With general purpose bit 3 the local CRC-32 and sizes are 0 and a Data_Descriptor follows the data; the central
+  // header holds the real values, so they are compared only when bit 3 is clear.
+  if (!(flags & 8) && (u32(h, 14) !== entry.crc || u32(h, 18) !== entry.compressed || u32(h, 22) !== entry.size)) damaged();
   const start = entry.offset + 30 + names + extra;
   if (start + entry.compressed > directoryStart) damaged();
   const data = file.slice(start, start + entry.compressed, type);
-  if (entry.method === 0) return data;
+  if (entry.method === 0) {
+    // Read in pieces so a long video never sits in the JS heap whole; the returned Blob is the untouched slice.
+    let crc = 0;
+    for (let at = 0; at < entry.size; at += 1 << 20)
+      crc = crc32(new Uint8Array(await data.slice(at, Math.min(at + (1 << 20), entry.size)).arrayBuffer()), crc);
+    if (crc !== entry.crc) badChecksum(entry.name);
+    return data;
+  }
   if (typeof DecompressionStream === 'undefined') refuse('I need a browser with raw deflate support to open this zip.');
   // Keep decoded chunks out of the JS heap as the browser backs the resulting Blob.
-  let size = 0;
+  let size = 0, crc = 0;
   const bounded = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
     transform(chunk, controller) {
       size += chunk.byteLength;
       if (size > entry.size) damaged();
+      crc = crc32(chunk, crc);
       controller.enqueue(chunk);
     },
-    flush() { if (size !== entry.size) damaged(); },
+    flush() {
+      if (size !== entry.size) damaged();
+      if (crc !== entry.crc) badChecksum(entry.name);
+    },
   });
-  const inflated = data.stream().pipeThrough(new DecompressionStream('deflate-raw')).pipeThrough(bounded);
-  return new Response(inflated, { headers: { 'Content-Type': type } }).blob();
+  let readFailed = false, inflateFailed = false;
+  const source = watched(data.stream(), () => { readFailed = true; });
+  const inflated = watched(source.pipeThrough(new DecompressionStream('deflate-raw')), () => { inflateFailed = true; });
+  try {
+    return await new Response(inflated.pipeThrough(bounded), { headers: { 'Content-Type': type } }).blob();
+  } catch (err) {
+    // The file was read, but its data for this entry is not a raw deflate stream, so it cannot give back bytes that
+    // match the stored CRC-32. A read error of the file itself still reaches the catch-all in readCaptureFile.
+    if (inflateFailed && !readFailed) badChecksum(entry.name);
+    throw err;
+  }
+}
+
+/** Passes a stream through unchanged and calls `failed` if reading it rejects. */
+function watched<T>(stream: ReadableStream<T>, failed: () => void): ReadableStream<T> {
+  const reader = stream.getReader();
+  return new ReadableStream<T>({
+    async pull(controller) {
+      let next: ReadableStreamReadResult<T>;
+      try { next = await reader.read(); } catch (err) { failed(); throw err; }
+      if (next.done) controller.close(); else controller.enqueue(next.value);
+    },
+    cancel: reason => reader.cancel(reason),
+  });
 }
 
 async function readZip(file: Blob): Promise<CaptureResult> {

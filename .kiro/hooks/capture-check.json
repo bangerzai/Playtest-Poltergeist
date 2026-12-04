@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Capture check on save",
+      "description": "Run the capture tests, including the recorder-checks property tests, on saves to the capture app under src/capture/ or the drop-in recorder under tools/poltergeist-recorder/.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(src[\\\\/]capture|tools[\\\\/]poltergeist-recorder)[\\\\/].+$",
+      "action": { "type": "command", "command": "node scripts/capture-check-diag.mjs" },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}

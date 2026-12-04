@@ -1,0 +1,37 @@
+started: 2026-12-04T16:37:57.488Z
+finished: 2026-12-04T16:38:01.423Z
+duration: 3.9s (limit 55s)
+exit status: 0 signal: none spawn error: none
+node: v24.22.1
+hook working-directory drive letter: uppercase
+test files (23): tests/capture/frame-code.property.test.ts tests/capture/frame-seeker.property.test.ts tests/capture/frame-seeker.regression.test.ts tests/capture/next-full-report.property.test.ts tests/capture/next-full-report.regression.test.ts tests/capture/recorder-samples.property.test.ts tests/capture/sample-index.property.test.ts tests/capture/verdict.property.test.ts tests/capture/verdict.regression.test.ts tests/capture/zip-archive.property.test.ts tests/capture/zip-archive.regression.test.ts tests/capture/zip-interop.property.test.ts tests/capture/zip-interop.regression.test.ts tests/replay/capture-desk.test.ts tests/replay/capture-format.test.ts tests/replay/capture-pair.test.ts tests/replay/capture-recorder.test.ts tests/replay/capture-report-desk.test.ts tests/replay/capture-report-format.test.ts tests/replay/capture-report-recorder.test.ts tests/replay/capture-reported.test.ts tests/replay/capture-timeline.test.ts tests/replay/capture-video.test.ts
+--- stdout (first lines) ---
+
+ RUN  v5.1.1 C:/Dev/Kiro/Production/pp-worktrees/kiro-checks-recorder
+
+
+ Test Files  23 passed (23)
+      Tests  275 passed (275)
+   Start at  08:37:57
+   Duration  3.51s (environment 62%, tests 20%, import 16%, transform 1%)
+
+Environment  jsdom was created 23 times · 22.06s total, 62% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+--- stdout (last lines) ---
+
+
+ Test Files  23 passed (23)
+      Tests  275 passed (275)
+   Start at  08:37:57
+   Duration  3.51s (environment 62%, tests 20%, import 16%, transform 1%)
+
+Environment  jsdom was created 23 times · 22.06s total, 62% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+--- stderr (first lines) ---
+

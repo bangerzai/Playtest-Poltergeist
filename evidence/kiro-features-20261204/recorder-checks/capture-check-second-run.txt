@@ -1,0 +1,45 @@
+Capture check on save: second run of the hook command, after review-1's changes
+===============================================================================
+
+Run from the command line (PowerShell 7) on 2026-12-04 at 08:37:57 -08:00 (16:37:57 UTC), from the workspace root.
+Command: node scripts/capture-check-diag.mjs
+  (the action command in .kiro/hooks/capture-check.json, hook "Capture check on save", trigger PostFileSave)
+Node: v24.22.1
+Branch: kiro-checks-recorder (read with `git branch --show-current`; not switched)
+Working-directory drive letter: uppercase (C:), as recorded by the script in .kiro/hooks/capture-check.last.txt
+
+Not verified: this run did not come from a save inside the Kiro IDE. No save has been tried there yet, so the hook's
+trigger itself (PostFileSave on src/capture/ or tools/poltergeist-recorder/, the matcher, the lowercase "c:\..."
+working directory the IDE uses) is still unverified. This file shows only that the command the hook would run passes.
+
+Why the counts differ from capture-check-first-run.txt (21 files, 267 tests): review-1's changes (task 11) added two
+test files, tests/capture/zip-interop.property.test.ts and tests/capture/zip-interop.regression.test.ts (9 tests
+between them, counted in a separate run of just those two files), and the Test_Zip_Writer helper
+tests/capture/zip-writer.ts. The writer is not a test file and is not in the list below. The same task removed the
+strict Property 6 test from tests/capture/zip-archive.property.test.ts, so the net change is +2 files and +8 tests.
+The script lists its test files at run time, so it picked up the new files without being edited.
+capture-check-first-run.txt was not changed (SHA-256 A03312F3E26D6B42D6E3ABB4A8AC6662890E46CEB7BA920314DB59C1D101777E
+before and after this run).
+
+Exit code: 0
+Wall-clock duration: 4.0 s measured around the command (the script's own record says 3.9 s; Vitest reports 3.51 s).
+  Under the script's 55 s limit for the Vitest run and the hook's 60 s timeout.
+Test files (23): tests/capture/*.test.ts (13 files) and tests/replay/capture-*.test.ts (10 files), listed in
+  .kiro/hooks/capture-check.last.txt for this run
+Summary: Test Files 23 passed (23), Tests 275 passed (275)
+
+--- full stdout + stderr (stderr was empty) ---
+
+ RUN  v5.1.1 C:/Dev/Kiro/Production/pp-worktrees/kiro-checks-recorder
+
+
+ Test Files  23 passed (23)
+      Tests  275 passed (275)
+   Start at  08:37:57
+   Duration  3.51s (environment 62%, tests 20%, import 16%, transform 1%)
+
+Environment  jsdom was created 23 times · 22.06s total, 62% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+--- end of output ---
