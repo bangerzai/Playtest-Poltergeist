@@ -1,0 +1,135 @@
+/* Ghost guide: a non-modal card and a ring. Colours come from the shared variables. */
+.ghost-guide {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  width: min(24rem, calc(100vw - 1.5rem));
+  padding: .8rem .9rem;
+  background: var(--ink-panel);
+  color: var(--ivory);
+  border: 1px solid var(--brass);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / .45);
+  font-family: var(--font-ui);
+  font-size: .95rem;
+  line-height: 1.45;
+  right: .75rem;
+  bottom: .75rem;
+}
+
+.ghost-guide[hidden] { display: none; }
+
+.ghost-guide-portrait {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+}
+
+.ghost-guide-body { min-width: 0; }
+
+.ghost-guide-count {
+  margin: 0;
+  color: var(--ivory-dim);
+  font-size: .8rem;
+}
+
+.ghost-guide-text { margin: .15rem 0 .6rem; }
+
+.ghost-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.ghost-guide-button {
+  min-height: var(--target, 44px);
+  min-width: var(--target, 44px);
+  padding: .4rem .9rem;
+  font: inherit;
+  color: var(--ivory);
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ghost-guide-next {
+  color: var(--ink);
+  background: var(--brass-bright);
+  border-color: var(--brass-bright);
+}
+
+.ghost-guide-skip { background: transparent; }
+
+.ghost-guide-button[aria-disabled='true'] {
+  opacity: .5;
+  cursor: default;
+}
+
+.ghost-guide-button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The restart button sits in the masthead, or at the top of the page when there is none. */
+.ghost-guide-again {
+  background: transparent;
+  border-color: var(--brass);
+  color: var(--ivory);
+}
+
+body > .ghost-guide-again {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+}
+
+.ghost-guide-rings {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  pointer-events: none;
+}
+
+.ghost-guide-ring {
+  position: fixed;
+  border: 3px solid var(--brass-bright);
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--ink), 0 0 14px var(--ghost);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ghost-guide:not([hidden]) { animation: ghost-guide-in .25s ease-out; }
+  .ghost-guide-ring { animation: ghost-guide-pulse 1.8s ease-in-out infinite; }
+}
+
+@keyframes ghost-guide-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ghost-guide-pulse {
+  50% { box-shadow: 0 0 0 2px var(--ink), 0 0 24px var(--ghost); }
+}
+
+/* Phone width: dock to the bottom edge. The script scrolls a covered target back into view. */
+@media (max-width: 720px) {
+  .ghost-guide,
+  .ghost-guide.is-docked {
+    left: 0 !important;
+    right: 0;
+    top: auto !important;
+    bottom: 0;
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+    border-width: 1px 0 0;
+    padding-bottom: calc(.8rem + env(safe-area-inset-bottom, 0px));
+  }
+}

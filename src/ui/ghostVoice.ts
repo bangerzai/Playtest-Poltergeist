@@ -90,3 +90,5 @@ export function startGhostVoice(root?: Node): () => void {
   stopVoice = stop;
   return stop;
 }
+
+export const isGhostVoiceMuted = muted;

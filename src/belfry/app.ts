@@ -8,6 +8,8 @@ import { inspectionLens } from '../ui/inspectionLens';
 import { belfryFixture, BelfryRun, frameOf, listBelfryRuns, newRunId, originFor, saveBelfryRun, type BelfryRecording } from './recording';
 import { BACKDROP_URL, drawFrame, drawMap, loadBackdrop } from './render';
 import type { BelfryInput } from './sim';
+import { isJudgeMode, isPlaytestMode } from '../recording';
+import { startGhostGuide } from '../ui/ghostGuide';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, id = '', text = '', cls = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -442,6 +444,7 @@ export function startBelfry(host: HTMLElement, search: string): void {
   const linkParams=new URLSearchParams(search);
   if (direct || (!linkParams.has('case') && !linkParams.has('replay'))) {
     replay(belfryFixture(), 'scripted', 'inspect');
+    if (isJudgeMode(search) && !isPlaytestMode(search)) startGhostGuide({ search });
     return;
   }
   entrance(null);
