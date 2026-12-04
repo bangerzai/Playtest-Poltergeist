@@ -1,0 +1,267 @@
+{
+  "pbtResults": {
+    "1.3 Write capture arbitrary and property tests for the plan": {
+      "status": "passed",
+      "lastRunTimestamp": 1796401762753
+    },
+    "2.3 Write property tests for the comparison": {
+      "status": "passed",
+      "lastRunTimestamp": 1796404823769
+    }
+  },
+  "executionHistory": {
+    "1.1 Implement `tools/poltergeist-recorder/replay-plan.mjs` and `replay-plan.d.mts`": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118870
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401124923
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401350982
+      }
+    ],
+    "1.2 Write unit tests `tests/replay/replay-plan.test.ts`": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118882
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401362476
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401559128
+      }
+    ],
+    "1.3 Write capture arbitrary and property tests for the plan": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118894
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401562987
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401782770
+      }
+    ],
+    "2.1 Implement `tools/poltergeist-recorder/replay-compare.mjs` and `replay-compare.d.mts`": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118905
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401125714
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401351785
+      }
+    ],
+    "2.2 Write unit tests `tests/replay/replay-compare.test.ts`": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118915
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401362959
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401559759
+      }
+    ],
+    "2.3 Write property tests for the comparison": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118926
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401785321
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401878955
+      }
+    ],
+    "3.1 Implement `tools/poltergeist-recorder/replay.mjs`": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118937
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401883595
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796402669612
+      }
+    ],
+    "3.2 Expose `window.poltergeist` on both demo pages": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118948
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401883706
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796402669627
+      }
+    ],
+    "4.1 Run the six demo replays and write the evidence file": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118960
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796402673000
+      },
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796404505305
+      }
+    ],
+    "5.1 Implement `tests/browser/replay-check.mjs`": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118970
+      },
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796404508182
+      },
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796404677741
+      }
+    ],
+    "6.1 Document the command in the READMEs": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118987
+      },
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796402673456
+      },
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796403297657
+      }
+    ],
+    "7.1 Run the full verification and fix what fails": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401118999
+      },
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796404681194
+      },
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796405066842
+      }
+    ],
+    "1. The plan, as a pure module": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401782781
+      }
+    ],
+    "2. The comparison, as a pure module": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796401878965
+      }
+    ],
+    "3. The command and the `window.poltergeist` convention": [
+      {
+        "executionId": "45bcd066-35b6-4bb9-8481-6a78c1caa0f0",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796402669637
+      }
+    ],
+    "6. Documentation": [
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796403297669
+      }
+    ],
+    "4. Demo replays and evidence": [
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796404505316
+      }
+    ],
+    "5. Browser check": [
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796404677748
+      }
+    ],
+    "7. Final verification": [
+      {
+        "executionId": "702002f1-2e15-4262-b482-820a641eed3b",
+        "chatSessionId": "sess_96488b5b-94d1-4b02-8858-19517d6f9885",
+        "timestamp": 1796405066851
+      }
+    ]
+  }
+}

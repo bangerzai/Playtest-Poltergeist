@@ -45,6 +45,7 @@
   canvas.addEventListener('takeoff', () => recorder.mark('takeoff'));
   canvas.addEventListener('landed', () => recorder.mark('landed'));
   canvas.addEventListener('fell', () => recorder.mark('fell'));
+  window.poltergeist = recorder;
   play(canvas, recorder, draw, cameraY);
 </script>
 </body>
