@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledge Hop · Poltergeist recorder demo</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: #101b17; color: #f5ebd3; font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 1rem; display: grid; gap: .75rem; }
+  h1 { margin: 0; font: 600 1.6rem Georgia, serif; }
+  p { margin: 0; color: #bdc9bb; }
+  canvas { width: 100%; height: auto; border: 1px solid #596d60; border-radius: 5px; background: #13231c; touch-action: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  button { min-height: 40px; padding: .4rem .9rem; border: 1px solid #6d8473; border-radius: 5px; background: #23372d; color: #f5ebd3; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 3px solid #ffe4ac; outline-offset: 3px; }
+  a { color: #a4e2c5; }
+  [role=status] { color: #eec58b; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ledge Hop</h1>
+  <p>A tiny canvas game for trying the Poltergeist recorder. Walk with → or D, jump with Space or ↑. On a touchscreen, hold the right of the game to walk and tap the left third to jump. The game marks “takeoff” when you jump and “landed” when you land.</p>
+  <p id="build-note"></p>
+  <canvas id="game" width="480" height="270" tabindex="0" aria-label="Ledge Hop game view"></canvas>
+  <div class="bar">
+    <button type="button" id="start">Start recording</button>
+    <button type="button" id="stop" disabled>Stop</button>
+    <button type="button" id="save" disabled>Save capture</button>
+  </div>
+  <p id="status" role="status"></p>
+  <p>Then open the file in <a href="../?mode=judge&amp;replay=capture">Poltergeist’s capture screen</a>. Record both builds to compare them. <a id="other-demo" href="webgl.html">Try the WebGL demo</a>.</p>
+</main>
+<script type="module">
+  import { createRecorder } from './poltergeist-recorder.js';
+
+  import { build, play, onStop } from './ledge-hop.js';
+
+  const canvas = document.getElementById('game');
+  const cameraY = build === 'b' ? 80 : 0;
+  const W = canvas.width, H = canvas.height;
+  const ctx = canvas.getContext('2d');
+  const recorder = createRecorder(canvas, {
+    game: 'ledge-hop', build, keyTarget: window, mode: 'frames', maxWidth: 480, maxSeconds: 60, onStop,
+  });
+  function draw(p, platforms, recording) {
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#22384a'); sky.addColorStop(1, '#0e1a22');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(0, -cameraY);
+    ctx.fillStyle = '#3b2f2a';
+    for (const s of platforms) {
+      ctx.fillRect(s.x, s.y, s.w, 500);
+      ctx.fillStyle = '#9fd08a'; ctx.fillRect(s.x, s.y, s.w, 5); ctx.fillStyle = '#3b2f2a';
+    }
+    ctx.fillStyle = '#f5ebd3';
+    ctx.fillRect(p.x, p.y - p.h, p.w, p.h);
+    ctx.fillStyle = '#101b17';
+    ctx.fillRect(p.x + 8, p.y - p.h + 5, 3, 3);
+    ctx.restore();
+    ctx.fillStyle = '#f5ebd3'; ctx.font = '13px system-ui, sans-serif';
+    ctx.fillText(`Build ${build.toUpperCase()} · camera ${build === 'b' ? 'lowered' : 'high'}`, 10, 20);
+    if (recording) { ctx.fillStyle = '#ff6b5e'; ctx.beginPath(); ctx.arc(W - 16, 15, 5, 0, 7); ctx.fill(); }
+  }
+
+  canvas.addEventListener('takeoff', () => recorder.mark('takeoff'));
+  canvas.addEventListener('landed', () => recorder.mark('landed'));
+  canvas.addEventListener('fell', () => recorder.mark('fell'));
+  play(canvas, recorder, draw, cameraY);
+</script>
+</body>
+</html>
