@@ -57,7 +57,8 @@ export function describeCapture(capture: Capture): string {
   const rate = capture.version === 2 && span > 0 ? Math.round((capture.frames.length - 1) * 10000 / span) / 10 : capture.fps;
   return [capture.game, 'build ' + capture.build, seconds(captureLength(capture)),
     (capture.version === 2 ? 'video · ' : '') + count(capture.frames.length, 'frame') + ' at ' + rate + ' fps', inputs,
-    capture.marks.length ? count(capture.marks.length, 'mark') : 'no marks'].join(' · ');
+    capture.marks.length ? count(capture.marks.length, 'mark') : 'no marks'].join(' · ')
+    + (capture.tracks?.length ? ', ' + capture.tracks.length + ' tracked' : '');
 }
 
 /** "frame 17 of 25 · 4.2 s of 6.1 s" */

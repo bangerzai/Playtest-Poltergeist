@@ -34,3 +34,39 @@ main:has(.replay-masthead):has(#capture-desk) { max-width: 1392px; padding: 0 cl
 .capture-video { position: relative; overflow: hidden; width: 100%; border-radius: 5px; background: #101c19; }
 .capture-video video { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
 .capture-views img[hidden] { display: none; }
+
+.capture-viewer, .capture-report, .capture-build { min-width: 0; }
+.capture-viewer { grid-template-columns: minmax(0, 1fr); }
+.capture-picture { position: relative; overflow: hidden; border-radius: 5px; }
+.capture-picture:has(.capture-outlines) > img { border: 0; }
+.capture-outlines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.capture-report { display: grid; gap: .6rem; grid-template-columns: minmax(0, 1fr); }
+.capture-report > button { justify-self: start; padding: .4rem .7rem; }
+.capture-report > button[aria-pressed=true] { border-color: var(--desk-mint); color: var(--desk-mint); }
+.capture-report p, .capture-report small { color: var(--desk-soft); }
+.capture-report p { margin: 0; font-size: .9rem; }
+.capture-table-scroll { max-width: 100%; overflow-x: auto; }
+#capture-reported { width: 100%; border-collapse: collapse; text-align: left; }
+#capture-reported caption, .capture-reported-map figcaption { text-align: left; color: var(--desk-linen); font: 1.1rem/1.45 Georgia, serif; }
+#capture-reported :is(td, th) { vertical-align: top; padding: .4rem .65rem; border-bottom: 1px solid var(--desk-line); overflow-wrap: anywhere; }
+#capture-reported td { min-width: 12rem; }
+#capture-reported small { display: block; }
+.capture-viewer [data-state] { --report-color: var(--desk-soft); }
+.capture-viewer :is([data-state=fully-drawn], [data-state=in-view]) { --report-color: var(--desk-mint); }
+.capture-viewer :is([data-state=partly-drawn], [data-state=partly-in-view], [data-state=outside]) { --report-color: var(--desk-brass); }
+#capture-reported strong { color: var(--report-color); }
+.capture-reported-map { margin: .7rem 0 0; }
+.capture-reported-map svg { display: block; width: 100%; max-height: 18rem; background: var(--desk-ink); border-radius: 5px; }
+:is(.capture-outlines, .capture-reported-map) rect, .capture-trail path, .capture-edge-pointer {
+  fill: none; stroke: var(--report-color, var(--desk-mint)); stroke-width: 1.5; vector-effect: non-scaling-stroke;
+}
+.capture-outlines .capture-stroke-backing { stroke: var(--desk-ink); stroke-width: 4.5px; stroke-linejoin: round; }
+.capture-outlines :is([data-state=partly-drawn], [data-state=partly-in-view], [data-state=fully-covered]) rect { stroke-dasharray: 4 3; }
+:is(.capture-outlines, .capture-reported-map) text {
+  fill: var(--report-color, var(--desk-linen)); stroke: var(--desk-ink); stroke-width: .16em;
+  stroke-linejoin: round; paint-order: stroke; font-family: var(--font-ui);
+}
+.capture-outlines text { stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.capture-map-shade { fill: var(--desk-line); opacity: .47; }
+.capture-trail .trail-future { stroke: var(--desk-soft); stroke-dasharray: 2 4; }
+.capture-map-ghost { clip-path: circle(50%) fill-box; }

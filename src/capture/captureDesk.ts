@@ -2,6 +2,7 @@ import type { Capture } from './format';
 import { readCaptureFile } from './readFile';
 export { readCaptureFile } from './readFile';
 import { videoFigure } from './videoFigure';
+import { outlinePreference, reportTable } from './reportTable';
 import { matchMoment, sameShape, shapeMismatch } from './pair';
 import { captureLength, describeCapture, frameIndexAt, occurrence, ordinal, positionText, seconds, stepFrame } from './timeline';
 import { mountReplayMasthead, recordingPicker } from '../ui/replayDesk';
@@ -113,10 +114,16 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     const img = node('img');
     img.id = 'capture-frame-' + 'ab'[slot];
     img.alt = '';
-    fig.append(caption, img);
+    const picture = node('div', '', 'capture-picture');
+    picture.append(img);
+    fig.append(caption, picture);
     fig.hidden = slot === 1;
-    views.append(fig);
-    return { fig, name, where, img };
+    const column = node('div', '', 'capture-build');
+    column.dataset.build = 'ab'[slot];
+    column.hidden = fig.hidden;
+    column.append(fig);
+    views.append(column);
+    return { fig, name, where, img, picture, column };
   });
   const match = node('p', '', 'capture-match');
   match.id = 'capture-match';
@@ -164,6 +171,9 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   const opened: [Opened | null, Opened | null] = [null, null];
   const videos: (ReturnType<typeof videoFigure> | null)[] = [null, null];
   const displayTime = [0, 0];
+  let reports: ReturnType<typeof reportTable>;
+  let outlines: ReturnType<typeof outlinePreference> | undefined;
+  let reportsChanged = false;
   let closed = false;
   let loadGeneration = 0;
   let time = 0;
@@ -198,6 +208,16 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     where.textContent = positionText(capture, t);
     if (fig.dataset.requested === String(index) && fig.dataset.exact === 'false')
       where.textContent += missedFrame(fig.dataset.frame);
+    paintReport(slot, capture, t);
+  }
+
+  function paintReport(slot: Slot, capture: Capture, t: number) {
+    if (!reports) return;
+    const frame = Number(figures[slot].fig.dataset.frame);
+    const shown = capture.frames[frame]?.t;
+    const desired = frameIndexAt(capture, t);
+    const pictureTime = frame === desired && shown <= t ? t : shown ?? -Infinity;
+    reports.paint(slot, t, pictureTime);
   }
 
   function missedFrame(frame?: string) {
@@ -207,6 +227,12 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   function paint(): void {
     const a = opened[0];
     if (!a) return;
+    if (reportsChanged) {
+      reports?.remove();
+      const build = (slot: Slot) => ({ capture: opened[slot]!.capture, picture: figures[slot].picture, figure: figures[slot].fig });
+      reports = reportTable(build(0), opened[1] ? build(1) : undefined, timeline, ghost.src, outlines ??= outlinePreference());
+      reportsChanged = false;
+    }
     slider.value = String(Math.round(time));
     track.style.setProperty('--progress', pct(time));
     ghost.style.left = at(time);
@@ -360,18 +386,21 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
         fig.dataset.exact = String(exact);
         if (requested === frameIndexAt(capture, displayTime[slot]))
           where.textContent = positionText(capture, displayTime[slot]) + (exact ? '' : missedFrame(String(frame)));
+        paintReport(slot, capture, displayTime[slot]);
       }, message => { status.textContent = message; });
       videos[slot] = player;
       img.hidden = true;
-      fig.append(player.wrapper);
+      figures[slot].picture.append(player.wrapper);
     }
     inputs[1].disabled = false;
     if (!opened[1]) describe(1);
     figures[1].fig.hidden = !opened[1];
+    figures[1].column.hidden = !opened[1];
     match.hidden = !opened[1];
     views.dataset.count = opened[1] ? '2' : '1';
     viewer.hidden = false;
     if (slot === 0) layout();
+    reportsChanged = true;
     pause();
     return true;
   }
@@ -430,6 +459,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     destroy() {
       closed = true;
       pause();
+      reports?.remove();
       release(0); release(1);
       document.removeEventListener('visibilitychange', onVisibility);
       sound.dispose();

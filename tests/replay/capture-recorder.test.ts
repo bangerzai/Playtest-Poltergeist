@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createRecorder } from '../../tools/poltergeist-recorder/poltergeist-recorder.js';
 import { parseCapture } from '../../src/capture/format';
+import { verdictAt } from '../../src/capture/reported';
 import { JPEG } from './capture-fixture';
 
 let toDataURL: ReturnType<typeof vi.fn>;
@@ -144,11 +145,40 @@ describe('poltergeist recorder', () => {
 
   it('ships the demo game the same recorder the README documents', async () => {
     const { readFileSync } = await vi.importActual<{ readFileSync(path: string, enc: string): string }>('node:fs');
-    expect(readFileSync('public/recorder-demo/poltergeist-recorder.js', 'utf8'))
-      .toBe(readFileSync('tools/poltergeist-recorder/poltergeist-recorder.js', 'utf8'));
+    for (const file of ['poltergeist-recorder.js', 'poltergeist-recorder.d.ts']) {
+      expect(readFileSync('public/recorder-demo/' + file, 'utf8')).toBe(readFileSync('tools/poltergeist-recorder/' + file, 'utf8'));
+    }
     const demo = readFileSync('public/recorder-demo/index.html', 'utf8');
     expect(demo).toContain("import { createRecorder } from './poltergeist-recorder.js';");
     expect(demo).toContain("recorder.mark('takeoff')");
     expect(demo.split('\n').length).toBeLessThan(200);
+  });
+
+  it.each([
+    [0, 'outside the view', '30 px below the screen'],
+    [80, 'fully drawn', 'on screen'],
+  ] as const)('records the demo player and landing with known cover at camera y=%i', async (cameraY, state, text) => {
+    document.body.innerHTML = '<p id="build-note"></p><a id="other-demo"></a><p id="status"></p>'
+      + '<button id="start"></button><button id="stop"></button><button id="save"></button>';
+    const { play } = await vi.importActual<{
+      play(canvas: HTMLCanvasElement, recorder: ReturnType<typeof createRecorder>, draw: () => void, cameraY: number): void;
+    }>('../../public/recorder-demo/ledge-hop.js');
+    const canvas = gameCanvas();
+    const recorder = createRecorder(canvas, { mode: 'frames' });
+    const frames = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1);
+    vi.spyOn(window, 'addEventListener').mockImplementation(() => {});
+    play(canvas, recorder, () => {}, cameraY);
+    try {
+      recorder.start();
+      frames.mock.calls[0][0](performance.now());
+      vi.advanceTimersByTime(250);
+      const saved = recorder.stop();
+      expect(saved.tracks?.map(track => [track.name, track.samples[0]])).toEqual([
+        ['player', expect.objectContaining({ covered: 0 })], ['landing', expect.objectContaining({ covered: 0 })],
+      ]);
+      expect(verdictAt(saved, saved.tracks![1], 250)).toMatchObject({ state, text });
+    } finally {
+      Reflect.deleteProperty(window, 'ledgeHop');
+    }
   });
 });

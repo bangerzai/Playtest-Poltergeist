@@ -64,9 +64,40 @@ If every frame is empty or black for two seconds, the recorder sets `recorder.wa
 | `file()` | Resolves to `{ name, blob }` for upload or storage. In video mode this finalizes an active recording. |
 | `save(filename?)` | Triggers the download and returns the filename, asynchronously in video mode. |
 | `mode`, `recording`, `error` | Report the selected mode, whether new frames are being grabbed, and the reason for a recording error. |
-| `warning` | Set while every frame so far has been empty or black. Recording carries on. |
+| `warning` | Set for sustained empty or black pictures, or when position samples reach their limit. Recording carries on. |
 
 The optional `onStop({ reason, error, capture })` fires once on completion, after the last video chunk arrives. Reasons are `'stopped'`, `'time limit'` and `'error'`. TypeScript declarations ship alongside the module.
+
+## Tell the ghost what matters
+
+After `start()`, a 2D game can name its world units once. Report the camera and the rectangles used for the current draw before the recorder samples it.
+
+```js
+recorder.world({ unit: 'px', yUp: false });
+function drawFrame() {
+  drawGame();
+  recorder.camera({ x: cameraX, y: cameraY, width: 480, height: 270 });
+  recorder.track('player', playerBounds, { trail: true });
+  recorder.track('landing', landingBounds);
+  recorder.frame(); // when using manual sampling
+}
+```
+
+World coordinates default to pixels measured from the top left, with y increasing downward. With `yUp: true`, give the bottom-left corner of each rectangle. The map uses these units for the recorded view, track outlines and trails. Call `untrack('landing')` when the landing leaves the game. The same name can return in the same space.
+
+A 3D game can report a projected rectangle directly. Here `ndc` is the projected centre of a target in front of the camera, and its projected width and height are measured in canvas fractions. Keep off-screen coordinates unclamped so the ghost can measure the gap.
+
+```js
+const x = (ndc.x + 1) / 2;
+const y = (1 - ndc.y) / 2;
+recorder.track('hook', { screen: {
+  x: x - width / 2, y: y - height / 2, width, height,
+} }, { covered: wallCoverage });
+```
+
+The recorder accepts rectangles only. Leave `covered` out and the capture screen will only say whether the thing was inside the view. Pass `0` when nothing can be in front of it. If the game can measure cover, pass the share of the on-screen portion hidden behind something in front. The ghost multiplies the share inside the screen by the uncovered share. It records `false` as zero and `true` as one (fully covered).
+
+Each listed frame stores only changed positions, including the latest values from video startup on the first listed frame. Both formats allow 64 named tracks, up to 60 characters per name, and 200,000 camera and track samples combined. At the limit, position sampling stops and `recorder.warning` explains why. Starting another recording clears the reports.
 
 ## File formats and replay
 

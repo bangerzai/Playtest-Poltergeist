@@ -27,6 +27,11 @@
  * - `x` and `y` run from 0 (left, top) to 1 (right, bottom) across the canvas. `key` is `KeyboardEvent.key`.
  * - `marks` are moments the game named, such as "takeoff" or "tapped Hook".
  *
+ * Both versions may include world: { unit, yUp } (defaults to pixels growing downward),
+ * camera: [{ t, x, y, width, height }], and tracks: [{ name, space, trail?, samples }].
+ * World rectangles start at their bottom left with yUp, otherwise at their top left.
+ * Screen rectangles use top-left canvas fractions. A track sample adds optional covered (0..1)
+ * to a timed rectangle, or is { t, gone: true }. Reports hold until the next change.
  * A capture shows what the game drew and which inputs reached the canvas. It says nothing about what a player noticed.
  */
 
@@ -38,7 +43,17 @@ export const MAX_CAPTURE_BYTES = 64 * 1024 * 1024;
 export interface CaptureFrame { t: number; image: string }
 export interface CaptureInput { t: number; kind: string; x?: number; y?: number; key?: string }
 export interface CaptureMark { t: number; label: string }
+export interface ReportRect { x: number; y: number; width: number; height: number }
+export interface ReportWorld { unit: string; yUp: boolean }
+export interface CameraSample extends ReportRect { t: number }
+export interface PositionSample extends CameraSample { covered?: number }
+export type TrackSample = PositionSample | { t: number; gone: true };
+export interface ReportTrack { name: string; space: 'world' | 'screen'; trail?: boolean; samples: TrackSample[] }
+
 interface CaptureBase {
+  world?: ReportWorld;
+  camera?: CameraSample[];
+  tracks?: ReportTrack[];
   format: typeof CAPTURE_FORMAT;
   game: string;
   build: string;
@@ -97,6 +112,73 @@ function byTime<T extends { t: number }>(items: T[]): T[] {
   return items.map((item, i) => ({ item, i })).sort((a, b) => a.item.t - b.item.t || a.i - b.i).map(e => e.item);
 }
 
+function reportedFields(doc: Record<string, unknown>, frames: { t: number }[]): Pick<CaptureBase, 'world' | 'camera' | 'tracks'> {
+  const result: Pick<CaptureBase, 'world' | 'camera' | 'tracks'> = {};
+  const refuse = (reason: string): never => fail('I ' + reason + '. Record the capture again.');
+  let frameTimes: Set<number> | undefined;
+  let count = 0;
+  function samples(value: unknown, label: string): unknown[] {
+    if (!Array.isArray(value)) return refuse('need a sample list for ' + label);
+    count += value.length;
+    if (count > 200_000) return refuse('can read up to 200,000 reported samples');
+    return value;
+  }
+  function timed(value: unknown, label: string) {
+    if (!isObject(value) || !isTime(value.t)) return refuse('need a non-negative sample time for ' + label);
+    frameTimes ??= new Set(frames.map(frame => frame.t));
+    if (!frameTimes.has(value.t)) return refuse('cannot match a sample for ' + label + ' to a listed frame');
+    return value as Record<string, unknown> & { t: number };
+  }
+  function rectangle(value: Record<string, unknown> & { t: number }, label: string): CameraSample {
+    const { t, x, y, width, height } = value;
+    if (typeof x !== 'number' || !Number.isFinite(x) || typeof y !== 'number' || !Number.isFinite(y)
+      || typeof width !== 'number' || !Number.isFinite(width) || width <= 0
+      || typeof height !== 'number' || !Number.isFinite(height) || height <= 0)
+      return refuse('need a finite rectangle with positive width and height for ' + label);
+    return { t, x, y, width, height };
+  }
+  if ('world' in doc) {
+    const w = doc.world;
+    if (!isObject(w) || !isText(w.unit) || typeof w.yUp !== 'boolean') return refuse('need a world unit and a boolean yUp');
+    result.world = { unit: w.unit, yUp: w.yUp };
+  }
+  if ('camera' in doc) {
+    result.camera = byTime(samples(doc.camera, 'the camera').map(item => {
+      const value = timed(item, 'the camera');
+      if ('gone' in value || 'covered' in value) return refuse('only expect positions for the camera');
+      return rectangle(value, 'the camera');
+    }));
+  }
+  if ('tracks' in doc) {
+    if (!Array.isArray(doc.tracks)) return refuse('need a list of tracks');
+    if (doc.tracks.length > 64) return refuse('can follow up to 64 tracks');
+    const names = new Set<string>();
+    result.tracks = doc.tracks.map((track: unknown): ReportTrack => {
+      if (!isObject(track) || !isText(track.name) || track.name.length > 60)
+        return refuse('need a track name of 1 to 60 characters');
+      const { name, space, trail } = track;
+      if (names.has(name)) return refuse('found two tracks named ' + name);
+      names.add(name);
+      if (space !== 'world' && space !== 'screen') return refuse('need world or screen coordinates for ' + name);
+      if (trail !== undefined && typeof trail !== 'boolean') return refuse('need a boolean trail setting for ' + name);
+      const positions = samples(track.samples, name).map((item): TrackSample => {
+        const value = timed(item, name);
+        if ('gone' in value) {
+          if (value.gone !== true || ['x', 'y', 'width', 'height', 'covered'].some(k => k in value))
+            return refuse('need only a time and gone set to true when ' + name + ' leaves');
+          return { t: value.t, gone: true };
+        }
+        const rect = rectangle(value, name);
+        if (value.covered === undefined) return rect;
+        if (!isUnit(value.covered)) return refuse('need a covered share from 0 to 1 for ' + name);
+        return { ...rect, covered: value.covered };
+      });
+      return { name, space, ...(trail !== undefined && { trail }), samples: byTime(positions) };
+    });
+  }
+  return result;
+}
+
 function check(doc: unknown, zipped: boolean): FramesCapture | VideoManifest {
   if (!isObject(doc) || doc.format !== CAPTURE_FORMAT)
     fail('This isn’t one of my captures. Choose a file saved by the Poltergeist recorder, ending in .poltergeist.json or .poltergeist.zip.');
@@ -144,6 +226,7 @@ function check(doc: unknown, zipped: boolean): FramesCapture | VideoManifest {
     format: CAPTURE_FORMAT as typeof CAPTURE_FORMAT, game: d.game as string, build: d.build as string,
     startedAt: d.startedAt as string, size: { width: size.width as number, height: size.height as number },
     fps: d.fps as number, inputs: byTime(inputs), marks: byTime(marks),
+    ...reportedFields(d, timed),
   };
   if (d.version === 2) {
     const video = d.video;

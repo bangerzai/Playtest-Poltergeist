@@ -16,7 +16,7 @@ export function onStop({ reason, error }) {
     ? 'Stopped at the time limit. Save capture to keep it.' : 'Stopped. Save capture to keep it.');
 }
 
-export function play(canvas, recorder, draw) {
+export function play(canvas, recorder, draw, cameraY) {
   const platforms = [{ x: 0, y: 200, w: 200 }, { x: 290, y: 300, w: 130 }];
   const keys = new Set();
   let pointerWalk = false, jumpQueued = false;
@@ -58,6 +58,12 @@ export function play(canvas, recorder, draw) {
     last = now;
     step(dt);
     draw(p, platforms, recorder.recording);
+    if (recorder.recording) {
+      recorder.camera({ x: 0, y: cameraY, width: 480, height: 270 });
+      recorder.track('player', { x: p.x, y: p.y - p.h, width: p.w, height: p.h }, { trail: true, covered: 0 });
+      const landing = platforms[1];
+      recorder.track('landing', { x: landing.x, y: landing.y, width: landing.w, height: 5 }, { covered: 0 });
+    }
     requestAnimationFrame(frame);
   }
 

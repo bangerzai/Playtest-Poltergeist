@@ -90,6 +90,98 @@ function drainFrames() {
   });
 }
 
+// The game can draw many times between recorded frames. Keep just its latest report.
+function reportedPositions() {
+  let world = { unit: 'px', yUp: false }, camera, count = 0;
+  const tracks = new Map(), cameras = [], warned = new Set();
+  const limit = 200_000;
+  function report(name, read) {
+    try { read(); }
+    catch (error) {
+      if (!warned.has(name)) {
+        warned.add(name);
+        const reason = error instanceof Error ? error.message : 'Could not read this report.';
+        console.warn('[poltergeist-recorder] ' + (typeof name === 'string' ? name : '(unnamed)') + ': ' + reason);
+      }
+    }
+  }
+  function checkName(name) {
+    if (typeof name !== 'string' || !name.trim() || name.length > 60)
+      throw new Error('Use a non-empty track name of up to 60 characters.');
+  }
+  function rectangle(value, places) {
+    const { x, y, width, height } = value ?? {};
+    if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0)
+      throw new Error('A rectangle needs finite coordinates and positive width and height.');
+    // At very large magnitudes the float already has no fractional precision.
+    const atPrecision = n => Math.abs(n) >= Number.MAX_SAFE_INTEGER ? n : round(n, places);
+    return { x: atPrecision(x), y: atPrecision(y), width: Math.max(10 ** -places, atPrecision(width)),
+      height: Math.max(10 ** -places, atPrecision(height)) };
+  }
+  function write(samples, value, t) {
+    if (!value || count >= limit) return;
+    const last = samples.at(-1);
+    if (last && last.gone === value.gone && last.x === value.x && last.y === value.y
+      && last.width === value.width && last.height === value.height && last.covered === value.covered) return;
+    samples.push({ t, ...value });
+    count++;
+  }
+  return {
+    world(value) {
+      report('world', () => {
+        if (typeof value?.unit !== 'string' || !value.unit.trim() || typeof value.yUp !== 'boolean')
+          throw new Error('Give the world a unit and a boolean yUp.');
+        world = { unit: value.unit, yUp: value.yUp };
+      });
+    },
+    camera(value) { report('camera', () => { camera = rectangle(value, 2); }); },
+    track(name, value, options = {}) {
+      report(name, () => {
+        checkName(name);
+        const space = value && 'screen' in value ? 'screen' : 'world';
+        const rect = space === 'screen' ? rectangle(value.screen, 4) : rectangle(value, 2);
+        const cover = options.covered;
+        if (cover !== undefined) {
+          if (typeof cover !== 'boolean' && (!Number.isFinite(cover) || cover < 0 || cover > 1))
+            throw new Error('covered must be between 0 and 1.');
+          rect.covered = round(Number(cover), 4);
+        }
+        if (options.trail !== undefined && typeof options.trail !== 'boolean') throw new Error('trail must be a boolean.');
+        let track = tracks.get(name);
+        if (!track) {
+          if (tracks.size >= 64) throw new Error('A capture can hold up to 64 tracks.');
+          tracks.set(name, track = { name, space, samples: [] });
+        }
+        if (track.space !== space) throw new Error('A track must stay in the same coordinate space.');
+        if (options.trail) track.trail = true;
+        track.latest = rect;
+      });
+    },
+    untrack(name) {
+      report(name, () => {
+        checkName(name);
+        const track = tracks.get(name);
+        if (track) track.latest = { gone: true };
+      });
+    },
+    sample(t) {
+      if (count >= limit) return;
+      write(cameras, camera, t);
+      for (const track of tracks.values()) write(track.samples, track.latest, t);
+    },
+    fields() {
+      const saved = Array.from(tracks.values()).filter(track => track.samples.length)
+        .map(({ name, space, trail, samples }) => ({ name, space, ...(trail && { trail }), samples: samples.slice() }));
+      return {
+        ...((cameras.length || saved.some(track => track.space === 'world')) ? { world: { ...world } } : {}),
+        ...(cameras.length ? { camera: cameras.slice() } : {}),
+        ...(saved.length ? { tracks: saved } : {}),
+      };
+    },
+    get warning() { return count >= limit ? 'I reached 200,000 reported samples. The pictures keep recording.' : null; },
+  };
+}
+
 export function createRecorder(canvas, options = {}) {
   if (!canvas || typeof canvas.getContext !== 'function') throw new TypeError('createRecorder needs a canvas element.');
   const requested = options.mode ?? 'auto';
@@ -110,6 +202,7 @@ export function createRecorder(canvas, options = {}) {
   const probe = document.createElement('canvas');
   probe.width = probe.height = 8;
   let frames = [], inputs = [], marks = [], chunks = [];
+  let reports = reportedPositions();
   let startedAt, origin = 0, size = { width: 0, height: 0 };
   let recording = false, manual = false, error = null, warning = null, lastMove, lastGrab, lastProbe, firstBlank, seenPicture;
   let cancelSchedule = () => {}, limitTimer, encoder, stream, requestFrame, encoderStarted, encoderStopped, stopping;
@@ -181,6 +274,7 @@ export function createRecorder(canvas, options = {}) {
         if (!image.startsWith('data:image/jpeg')) throw new Error('This browser cannot encode JPEG frames.');
         frames.push({ t, image });
       }
+      if (!video || encoderStarted) reports.sample(t);
     } catch (cause) {
       finish(cause?.name === 'SecurityError'
         ? 'The canvas is tainted by a cross-origin image, so the browser will not let the recorder read it. '
@@ -302,6 +396,7 @@ export function createRecorder(canvas, options = {}) {
     }
     wipe = transparent ?? null;
     frames = []; inputs = []; marks = []; chunks = []; error = null; warning = null;
+    reports = reportedPositions();
     lastGrab = lastMove = lastProbe = -Infinity;
     firstBlank = null;
     seenPicture = false;
@@ -320,6 +415,7 @@ export function createRecorder(canvas, options = {}) {
       startedAt: startedAt || new Date().toISOString(), size: { ...size }, fps,
       ...(video && { video: { file: videoFile, mimeType, codeRows: 8, codeBits: 20 } }),
       frames: frames.slice(), inputs: inputs.map(e => ({ ...e })), marks: marks.map(m => ({ ...m })),
+      ...reports.fields(),
     };
   }
 
@@ -332,6 +428,10 @@ export function createRecorder(canvas, options = {}) {
 
   return {
     start, stop: () => finish('stopped'), capture, file,
+    world(value) { if (recording) reports.world(value); },
+    camera(value) { if (recording) reports.camera(value); },
+    track(name, value, options) { if (recording) reports.track(name, value, options); },
+    untrack(name) { if (recording) reports.untrack(name); },
     frame() {
       if (!manual) { manual = true; cancelSchedule(); }
       grab();
@@ -345,7 +445,6 @@ export function createRecorder(canvas, options = {}) {
     get mode() { return video ? 'video' : 'frames'; },
     get recording() { return recording; },
     get error() { return error; },
-    /** Set while every frame so far has been empty or black; cleared once a picture is seen. */
-    get warning() { return warning; },
+    get warning() { return reports.warning ?? warning; },
   };
 }

@@ -88,3 +88,5 @@ A capture shows what the game drew, when, and which inputs and named moments wer
 - Keep inputs and marks on the recording clock during encoder startup. Provide a downloadable or uploadable ZIP containing metadata and video.
 - Open, scrub, play and pair either format at named marks. Identify the frame actually shown and indicate an inexact seek when an encoded frame is missing.
 - Provide a raw WebGL Ledge Hop demo, a video sample pair generator and a headless Chromium check for short and ten-minute recordings.
+- Let games report a camera and up to 64 named rectangles. Preserve captures without reports in both formats. Compare what was fully drawn, partly drawn, fully covered or outside the view at the matched times, with distances and time to the next fully drawn report.
+- Outline the reported rectangles on each picture and show off-screen directions. For captures with camera samples, show the recorded view on a world map with optional trails. Attribute cover to the game and make no claim about player attention.

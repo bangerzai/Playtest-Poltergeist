@@ -1,7 +1,20 @@
 export declare const CAPTURE_FORMAT: 'poltergeist-capture';
 export declare const CAPTURE_VERSION: 1;
 
+export interface ReportRect { x: number; y: number; width: number; height: number }
+export interface ReportWorld { unit: string; yUp: boolean }
+export interface CameraSample extends ReportRect { t: number }
+export interface PositionSample extends CameraSample {
+  /** Reported share of the on-screen area hidden by cover, from 0 to 1. Absent when unknown. */
+  covered?: number;
+}
+export type TrackSample = PositionSample | { t: number; gone: true };
+export interface ReportTrack { name: string; space: 'world' | 'screen'; trail?: boolean; samples: TrackSample[] }
+
 interface CaptureBase {
+  world?: ReportWorld;
+  camera?: CameraSample[];
+  tracks?: ReportTrack[];
   format: 'poltergeist-capture';
   game: string;
   build: string;
@@ -49,11 +62,16 @@ export interface RecorderOptions {
 interface RecorderBase {
   start(): void;
   frame(): void;
+  world(value: ReportWorld): void;
+  camera(value: ReportRect): void;
+  /** Omit covered for a position-only report. Pass 0 or false for clear, 1 or true for fully covered. */
+  track(name: string, rect: ReportRect | { screen: ReportRect }, options?: { trail?: boolean; covered?: number | boolean }): void;
+  untrack(name: string): void;
   mark(label: string): void;
   file(): Promise<{ name: string; blob: Blob }>;
   readonly recording: boolean;
   readonly error: string | null;
-  /** Set while every frame so far has been empty or black; cleared once a picture is seen. Recording carries on. */
+  /** Empty pictures or the reported-sample limit. Recording carries on. */
   readonly warning: string | null;
 }
 export interface FramesRecorder extends RecorderBase {
