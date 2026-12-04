@@ -1,6 +1,6 @@
 # Poltergeist recorder
 
-Copy `poltergeist-recorder.js` beside your browser game. This dependency-free ES module records the game canvas, inputs and named moments. Open the saved file in the capture screen at `?mode=judge&replay=capture`. Recording, saving and replay all run locally.
+Copy `poltergeist-recorder.js` beside your browser game. This dependency-free ES module records the game canvas, inputs and named moments. Open the saved file in the capture screen at `?mode=judge&replay=capture`. Recording, saving and replay all run locally. To have Kiro or another MCP agent review a saved capture, use the Playtest Poltergeist Power in `tools/playtest-poltergeist/`.
 
 ## Record a game
 

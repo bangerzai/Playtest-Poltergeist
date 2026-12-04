@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "playtest-poltergeist",
-  "version": "1.0.0",
-  "description": "Review a game's recorded touch playtest, inspect a missed hook on screen and compare recovery across builds.",
+  "version": "1.1.0",
+  "description": "Read a capture from any game recorded with the Poltergeist recorder (.poltergeist.json or .poltergeist.zip) or a TideWire touch playtest, inspect a missed hook on screen and compare recovery across builds.",
   "author": {
     "name": "bangerzai"
   },
@@ -11,6 +11,11 @@
     "TideWire",
     "missed hook",
     "touch recording",
-    "playtest-poltergeist"
+    "playtest-poltergeist",
+    "poltergeist capture",
+    "poltergeist recorder",
+    ".poltergeist.json",
+    ".poltergeist.zip",
+    "capture"
   ]
 }
