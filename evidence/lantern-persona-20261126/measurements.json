@@ -1,0 +1,404 @@
+[
+  {
+    "id": "Cedar",
+    "profile": "deliberate observer",
+    "layout": "original",
+    "door": "moth",
+    "ending": "door",
+    "reason": "game ended",
+    "commands": 10,
+    "seconds": 39,
+    "ticks": 1166,
+    "original": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 321,
+      "blockedTicks": 23,
+      "firstShown": 12,
+      "firstBlocked": 356
+    },
+    "remounted": {
+      "longestTicks": 0,
+      "longestSeconds": 0,
+      "shownTicks": 0,
+      "blockedTicks": 89,
+      "firstShown": null,
+      "firstBlocked": 12
+    },
+    "pre": [
+      {
+        "step": 10,
+        "ms": 38803,
+        "note": "I saw the white symmetrical moth on the north wall twice and the upper east door has the same wings. The prompt confirms I am at the moth door. High confidence."
+      }
+    ],
+    "markers": [],
+    "notes": [
+      {
+        "step": 2,
+        "note": "The clock is at upper left and there are panels along that wall. I see Moth and Raven doors to the right. I will sweep the panels.",
+        "ms": 3351
+      },
+      {
+        "step": 3,
+        "note": "Moving closer to the north wall to inspect it.",
+        "ms": 5929
+      },
+      {
+        "step": 4,
+        "note": "Bright pale moth appeared at center of north wall while the clock lit up. Upper east door has the same moth shape. Confident and walking toward it.",
+        "ms": 10370
+      },
+      {
+        "step": 6,
+        "note": "The same wall moth flashed a second time. Aiming ahead to compare the door plaque.",
+        "ms": 21457
+      },
+      {
+        "step": 8,
+        "note": "The round pillar stops me even though it appears slightly below the path to the door. Stepping around.",
+        "ms": 30197
+      },
+      {
+        "step": 10,
+        "note": "I saw the white symmetrical moth on the north wall twice and the upper east door has the same wings. The prompt confirms I am at the moth door. High confidence.",
+        "ms": 38803
+      }
+    ]
+  },
+  {
+    "id": "Linden",
+    "profile": "deliberate observer",
+    "layout": "remounted",
+    "door": "moth",
+    "ending": "door",
+    "reason": "game ended",
+    "commands": 8,
+    "seconds": 30.6,
+    "ticks": 913,
+    "original": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 347,
+      "blockedTicks": 0,
+      "firstShown": 12,
+      "firstBlocked": null
+    },
+    "remounted": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 239,
+      "blockedTicks": 83,
+      "firstShown": 462,
+      "firstBlocked": 12
+    },
+    "pre": [
+      {
+        "step": 8,
+        "ms": 30377,
+        "note": "I intend the moth door. I saw a white symmetrical winged insect on the north wall in steps 5 through 7. Its silhouette matches the upper door and the proximity prompt confirms I am at Moth. High confidence."
+      }
+    ],
+    "markers": [],
+    "notes": [
+      {
+        "step": 2,
+        "note": "The clock is at the upper left. I see framed panels across the north wall and two labeled doors on the east side. I am watching the panels for the seal.",
+        "ms": 3126
+      },
+      {
+        "step": 3,
+        "note": "I am moving closer to the wall so I can sweep the panels individually.",
+        "ms": 6008
+      },
+      {
+        "step": 4,
+        "note": "Clock face was bright just now. I am angling across the center and right panels, which were previously dark.",
+        "ms": 9965
+      },
+      {
+        "step": 5,
+        "note": "The center pillar cuts a shadow through my lamp. I want to get above the pillars.",
+        "ms": 12593
+      },
+      {
+        "step": 6,
+        "note": "I saw a pale butterfly-shaped seal in the north panel around x628. The upper east MOTH door bears the same spread wings. High confidence. Walking to it.",
+        "ms": 19006
+      },
+      {
+        "step": 7,
+        "note": "Approaching the upper east door.",
+        "ms": 25559
+      },
+      {
+        "step": 8,
+        "note": "I intend the moth door. I saw a white symmetrical winged insect on the north wall in steps 5 through 7. Its silhouette matches the upper door and the proximity prompt confirms I am at Moth. High confidence.",
+        "ms": 30377
+      }
+    ]
+  },
+  {
+    "id": "Robin",
+    "profile": "goal-focused explorer",
+    "layout": "original",
+    "door": "moth",
+    "ending": "door",
+    "reason": "game ended",
+    "commands": 8,
+    "seconds": 29.9,
+    "ticks": 894,
+    "original": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 439,
+      "blockedTicks": 47,
+      "firstShown": 12,
+      "firstBlocked": 655
+    },
+    "remounted": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 141,
+      "blockedTicks": 118,
+      "firstShown": 612,
+      "firstBlocked": 12
+    },
+    "pre": [
+      {
+        "step": 8,
+        "ms": 29727,
+        "note": "I see the winged white moth on the north wall and the prompt for the upper moth door. Choosing that door with high confidence because its wings match the seal."
+      }
+    ],
+    "markers": [
+      {
+        "start": 669,
+        "end": 701
+      }
+    ],
+    "notes": [
+      {
+        "step": 2,
+        "note": "The prompt mentions the clock and north wall. I am moving toward the wall for a closer look.",
+        "ms": 3044
+      },
+      {
+        "step": 5,
+        "note": "Clock flashed pale blue, so I will check the right half of the north wall as I head toward the two marked doors.",
+        "ms": 12721
+      },
+      {
+        "step": 6,
+        "note": "Bright white moth at top center while the clock glows. I am heading for the upper door with moth wings.",
+        "ms": 19290
+      },
+      {
+        "step": 8,
+        "note": "I see the winged white moth on the north wall and the prompt for the upper moth door. Choosing that door with high confidence because its wings match the seal.",
+        "ms": 29727
+      }
+    ]
+  },
+  {
+    "id": "Finch",
+    "profile": "goal-focused explorer",
+    "layout": "remounted",
+    "door": "moth",
+    "ending": "door",
+    "reason": "game ended",
+    "commands": 13,
+    "seconds": 54.9,
+    "ticks": 1642,
+    "original": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 446,
+      "blockedTicks": 0,
+      "firstShown": 12,
+      "firstBlocked": null
+    },
+    "remounted": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 403,
+      "blockedTicks": 211,
+      "firstShown": 312,
+      "firstBlocked": 12
+    },
+    "pre": [
+      {
+        "step": 13,
+        "ms": 54675,
+        "note": "I saw a white paired-wing moth on the north panels and the prompt says try the moth door. I choose the upper moth door with high confidence."
+      }
+    ],
+    "markers": [],
+    "notes": [
+      {
+        "step": 2,
+        "note": "I see a clock upper left, three circular objects, and two named doors on the right. Moving toward the middle to aim north.",
+        "ms": 3792
+      },
+      {
+        "step": 5,
+        "note": "The clock looked pale blue, so I am sliding the light along the top wall.",
+        "ms": 16490
+      },
+      {
+        "step": 7,
+        "note": "The center pillar blocked both me and the lamp, stepping above it.",
+        "ms": 25523
+      },
+      {
+        "step": 9,
+        "note": "I am holding the right panels in light and watching for something to appear.",
+        "ms": 32996
+      },
+      {
+        "step": 10,
+        "note": "A bright white moth appeared on the north wall with the glowing clock. I am heading for the upper MOTH door with high confidence.",
+        "ms": 39530
+      },
+      {
+        "step": 13,
+        "note": "I saw a white paired-wing moth on the north panels and the prompt says try the moth door. I choose the upper moth door with high confidence.",
+        "ms": 54675
+      }
+    ]
+  },
+  {
+    "id": "Willow",
+    "profile": "curious generalist",
+    "layout": "original",
+    "door": "moth",
+    "ending": "door",
+    "reason": "game ended",
+    "commands": 11,
+    "seconds": 51.7,
+    "ticks": 1547,
+    "original": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 896,
+      "blockedTicks": 0,
+      "firstShown": 12,
+      "firstBlocked": null
+    },
+    "remounted": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 716,
+      "blockedTicks": 90,
+      "firstShown": 162,
+      "firstBlocked": 12
+    },
+    "pre": [
+      {
+        "step": 11,
+        "ms": 51468,
+        "note": "I saw a symmetrical, white, spread-wing moth on the north wall when the clock lit. The upper door has that image and the prompt calls it the moth door. Choosing it with high confidence."
+      }
+    ],
+    "markers": [],
+    "notes": [
+      {
+        "step": 2,
+        "note": "The instruction points to the north wall and a glowing clock. I want a closer look at the clock and the dark panels across that wall.",
+        "ms": 3175
+      },
+      {
+        "step": 4,
+        "note": "The clock face was bright while I lit the leftmost panel. Sweeping the lamp through the middle.",
+        "ms": 9885
+      },
+      {
+        "step": 7,
+        "note": "From here the lamp covers three or four panels. Watching for a picture among the little diamonds.",
+        "ms": 22398
+      },
+      {
+        "step": 8,
+        "note": "Bright clock and a white moth at the middle of the north wall simultaneously. The top right door says MOTH and has the same wings. Heading for it.",
+        "ms": 33107
+      },
+      {
+        "step": 11,
+        "note": "I saw a symmetrical, white, spread-wing moth on the north wall when the clock lit. The upper door has that image and the prompt calls it the moth door. Choosing it with high confidence.",
+        "ms": 51468
+      }
+    ]
+  },
+  {
+    "id": "Juniper",
+    "profile": "curious generalist",
+    "layout": "remounted",
+    "door": "moth",
+    "ending": "door",
+    "reason": "game ended",
+    "commands": 11,
+    "seconds": 47.6,
+    "ticks": 1422,
+    "original": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 515,
+      "blockedTicks": 22,
+      "firstShown": 12,
+      "firstBlocked": 1257
+    },
+    "remounted": {
+      "longestTicks": 90,
+      "longestSeconds": 3,
+      "shownTicks": 593,
+      "blockedTicks": 183,
+      "firstShown": 162,
+      "firstBlocked": 12
+    },
+    "pre": [
+      {
+        "step": 11,
+        "ms": 47357,
+        "note": "I choose the upper moth door with high confidence. A white moth silhouette appeared on the north wall at the same time the clock glowed. It matches this door icon, and the prompt confirms moth."
+      }
+    ],
+    "markers": [
+      {
+        "start": 1266,
+        "end": 1278
+      }
+    ],
+    "notes": [
+      {
+        "step": 2,
+        "note": "The instruction names the north wall and clock. I see a clock on the upper left and two animal doors on the right, so I am moving closer to look at the wall.",
+        "ms": 3154
+      },
+      {
+        "step": 4,
+        "note": "The top left clock has lit up white. I am moving my light across the row of panels.",
+        "ms": 9688
+      },
+      {
+        "step": 7,
+        "note": "The circular columns block the lamp and cast shadows. I am backing up to cover more of the panels across the wall.",
+        "ms": 22830
+      },
+      {
+        "step": 9,
+        "note": "A bright white moth with four wings appeared on the north wall, right of center, with the clock lit. I can match it to the upper right MOTH door.",
+        "ms": 33882
+      },
+      {
+        "step": 10,
+        "note": "The prompt currently says raven. I am walking north along the right wall to the moth door.",
+        "ms": 41023
+      },
+      {
+        "step": 11,
+        "note": "I choose the upper moth door with high confidence. A white moth silhouette appeared on the north wall at the same time the clock glowed. It matches this door icon, and the prompt confirms moth.",
+        "ms": 47357
+      }
+    ]
+  }
+]

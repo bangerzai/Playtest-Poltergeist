@@ -1,0 +1,16 @@
+Your reach marker is committed on this branch as 018638a. I replayed two of the old recordings on it and the ring, the diamond, the line, both height labels and the green state all drew in real flight. Then six new first-time AI players tried Canal Wave: three on the build without your marker (Moss, Tarn, Vale) and three on your build (Pike, Rill, Sedge). Same level, seed, limits and brief for both.
+
+The journals are in evidence/gameplay/hook-marker-round1/<pilot>/gestures.json, in the same format as before, with build.txt beside each. Every step's screenshot is at C:/Dev/Kiro/Production/tidewire-second-fix-20261128/frames/<pilot>/<step as three digits>.jpg. Open the screenshots you need.
+
+The measure was fixed before play: attach a building within eight gestures of the first missed Hook tap, or attach without ever missing. Result: without the marker 1 of 3 (Tarn, 3 gestures; Moss 17; Vale 10). With your marker 0 of 3 (Pike 15, Rill 15, Sedge 10). Missed taps before the first attachment: Moss 4, Tarn 2, Vale 5 without the marker; Pike 1, Rill 1, Sedge 1 with it. Gesture count at first attachment: 24, 10, 16 without; 20, 20, 17 with. So your marker cut missed taps and did not get anyone hooked sooner.
+
+Read all six journals in full, and look at the screenshots around the moments below. Then answer briefly:
+
+1. For each first miss on your build, what did the pilot say they were looking at when they tapped? Quote the notes.
+2. On your build, for each roof a pilot lined up with and did not hook, what happened between the ring reaching that roof and the roof being lost? Give steps and quotes.
+3. What did Tarn do that recovered in three gestures?
+4. What did your marker fix, what did it not fix, and did any part of it mislead?
+
+Then revise the marker so that a first-time player hooks a building sooner. Make the smallest change that answers what you found. The same constraints apply as before: change only what the player can see; do not change reach distances, physics, attach rules, the Hook button, the level, the seed, timing, or window.tidewire.state() and its gameplay fields; keep #touch-hook-feedback; no new dependencies; no per-frame allocations; edit src/ and index.html only and then run `npm run build`; do not commit, push, switch branches or edit the evidence folder.
+
+Finish by telling me your four answers, exactly what you changed and why, what the player now sees in each state, and what you could not verify.

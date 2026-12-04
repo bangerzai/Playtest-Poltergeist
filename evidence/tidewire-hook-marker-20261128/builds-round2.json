@@ -1,0 +1,7 @@
+{
+  "recorded": "2026-11-28, before the first round-2 session",
+  "control": {"commit": "d04d3a9", "script": "index-W6zx9IjE.js", "served_from": "C:/Dev/Kiro/Production/TideWire-Hook-Review/game", "port": 4393, "players": ["alder", "birch", "cairn"]},
+  "treatment": {"branch": "kiro/hook-drop-marker", "commit": "0a6e1b9", "script": "index-CXToWfuU.js", "served_from": "C:/Dev/Kiro/Production/TideWire-Kiro-Hook/game", "port": 4394, "players": ["dune", "esker", "fell"]},
+  "player_model": "gpt-6.2-astra, reasoning effort max, Codex CLI 0.169.0",
+  "driver_sha256_prefix": "16A2AD2325425A1D"
+}

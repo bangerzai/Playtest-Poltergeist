@@ -1,0 +1,18 @@
+started: 2026-11-26T10:47:37.096Z
+finished: 2026-11-26T10:47:50.236Z
+exit status: 0 signal: none spawn error: none
+node: v24.22.1
+hook working-directory drive letter: lowercase
+--- stdout (first lines) ---
+
+ RUN  v5.1.1 C:/Dev/Kiro/Playtest-Poltergeist
+
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  21:47:37
+   Duration  12.44s (tests 47%, import 35%, environment 17%, transform 1%)
+
+
+--- stderr (first lines) ---
+

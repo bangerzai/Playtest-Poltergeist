@@ -1,0 +1,428 @@
+[
+ {
+  "step": 1,
+  "gesture": 0,
+  "activeMs": 0,
+  "control": null,
+  "touch": {
+   "type": "start",
+   "touch": true
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 2,
+  "gesture": 1,
+  "activeMs": 100,
+  "control": "Canal WaveFly with the tug and catch buildings as their banks pass.",
+  "touch": {
+   "type": "tap",
+   "x": 490,
+   "y": 338,
+   "note": "Sinking Island is selected. Canal Wave says to fly with the tug and catch buildings as their banks pass. I will tap Canal Wave."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 3,
+  "gesture": 2,
+  "activeMs": 200,
+  "control": "Start Canal Wave",
+  "touch": {
+   "type": "tap",
+   "x": 833,
+   "y": 586,
+   "note": "Canal Wave is outlined and the yellow button now says Start Canal Wave. I will tap it to begin."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 4,
+  "gesture": 3,
+  "activeMs": 1300,
+  "control": "Fly right",
+  "touch": {
+   "type": "touch",
+   "x": 152,
+   "y": 661,
+   "ms": 1000,
+   "note": "The red hook hangs over the empty barge. A small orange building sits near the water on the right bank. I will hold the right arrow to fly toward it."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 5,
+  "gesture": 4,
+  "activeMs": 1750,
+  "control": "Fly right",
+  "touch": {
+   "type": "touch",
+   "x": 153,
+   "y": 659,
+   "ms": 350,
+   "note": "The helicopter has reached the right shoreline. The hook is swinging behind it and the orange roof is still to the right. I will keep moving right briefly."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 6,
+  "gesture": 4,
+  "activeMs": 2400,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 550,
+   "note": "The helicopter is nearly lined up sideways with the orange roof, but the cable still stretches far to the left. I will let the hook swing in."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 7,
+  "gesture": 5,
+  "activeMs": 3700,
+  "control": "Fly back",
+  "touch": {
+   "type": "touch",
+   "x": 106,
+   "y": 662,
+   "ms": 1200,
+   "note": "The orange roof is slipping toward the bottom of the screen as the tug passes it. I will hold the down arrow to follow it along the bank."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 8,
+  "gesture": 6,
+  "activeMs": 5050,
+  "control": "Fly back",
+  "touch": {
+   "type": "touch",
+   "x": 106,
+   "y": 661,
+   "ms": 1250,
+   "note": "Moving down brought the orange roof back toward the hook. The roof is still lower on the screen, so I will continue down to close the gap."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 9,
+  "gesture": 7,
+  "activeMs": 5150,
+  "control": "Grab or release cargo",
+  "touch": {
+   "type": "tap",
+   "x": 1218,
+   "y": 657,
+   "note": "The orange roof is just below the helicopter now, and I can see white water coming up behind it. I will tap Hook to try to grab it before the wave arrives."
+  },
+  "priorMessage": "",
+  "screenMessage": "Missed · Lower the hook",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": true,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 10,
+  "gesture": 8,
+  "activeMs": 6050,
+  "control": "Lower",
+  "touch": {
+   "type": "touch",
+   "x": 1167,
+   "y": 660,
+   "ms": 800,
+   "note": "A message says “Missed · Lower the hook.” I will hold Lower to bring it down toward the orange roof."
+  },
+  "priorMessage": "Missed · Lower the hook",
+  "screenMessage": "Missed · Lower the hook",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 11,
+  "gesture": 9,
+  "activeMs": 6150,
+  "control": "Grab or release cargo",
+  "touch": {
+   "type": "tap",
+   "x": 1219,
+   "y": 660,
+   "note": "I have lowered the helicopter. The orange roof is still visible just above the crest of the wave, so I will try Hook again."
+  },
+  "priorMessage": "Missed · Lower the hook",
+  "screenMessage": "Missed · Lower the hook",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": true,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 12,
+  "gesture": 10,
+  "activeMs": 6250,
+  "control": "Grab or release cargo",
+  "touch": {
+   "type": "tap",
+   "x": 1217,
+   "y": 659,
+   "note": "The hook under the skids has just changed from red to green. I will tap Hook while it shows green."
+  },
+  "priorMessage": "Missed · Lower the hook",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": true,
+  "release": false,
+  "carrying": "canal-01-0-O01",
+  "aboard": 0
+ },
+ {
+  "step": 13,
+  "gesture": 11,
+  "activeMs": 7350,
+  "control": "Rise",
+  "touch": {
+   "type": "touch",
+   "x": 1098,
+   "y": 661,
+   "ms": 1000,
+   "note": "Hook has changed to Release. The wave hides most of the building, so I will hold Rise to lift my load clear of the bank."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-0-O01",
+  "aboard": 0
+ },
+ {
+  "step": 14,
+  "gesture": 12,
+  "activeMs": 10050,
+  "control": "Fly forward",
+  "touch": {
+   "type": "touch",
+   "x": 107,
+   "y": 611,
+   "ms": 2600,
+   "note": "The cable is taut and the barge is ahead of me, just left of the bank. I will hold the up arrow to catch up with the deck."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-0-O01",
+  "aboard": 0
+ },
+ {
+  "step": 15,
+  "gesture": 13,
+  "activeMs": 11700,
+  "control": "Fly forward",
+  "touch": {
+   "type": "touch",
+   "x": 107,
+   "y": 612,
+   "ms": 1550,
+   "note": "I can now see the orange building hanging from the cable. The barge deck has come closer but is still ahead and left. I will fly forward a little longer."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-0-O01",
+  "aboard": 0
+ },
+ {
+  "step": 16,
+  "gesture": 14,
+  "activeMs": 13700,
+  "control": "Fly left",
+  "touch": {
+   "type": "touch",
+   "x": 59,
+   "y": 660,
+   "ms": 1900,
+   "note": "The deck is now alongside me on the left. I will hold the left arrow to carry the building out over the canal toward the deck."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-0-O01",
+  "aboard": 0
+ },
+ {
+  "step": 17,
+  "gesture": 15,
+  "activeMs": 14750,
+  "control": "Fly left",
+  "touch": {
+   "type": "touch",
+   "x": 58,
+   "y": 660,
+   "ms": 950,
+   "note": "The building is still swinging over the water just beyond the right edge of the deck. I will keep moving left toward the middle."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-0-O01",
+  "aboard": 0
+ },
+ {
+  "step": 18,
+  "gesture": 16,
+  "activeMs": 15900,
+  "control": "Fly forward",
+  "touch": {
+   "type": "touch",
+   "x": 107,
+   "y": 612,
+   "ms": 1050,
+   "note": "The load is centered left to right, but the bottom of the building still hangs past the near edge of the barge. I will fly forward so more of the deck is under it."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-0-O01",
+  "aboard": 0
+ },
+ {
+  "step": 19,
+  "gesture": 16,
+  "activeMs": 16650,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 650,
+   "note": "The cable is over the wooden deck and the lowest corner of the building is level with the near rim. I will stop flying briefly to see where the load settles."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-0-O01",
+  "aboard": 0
+ },
+ {
+  "step": 20,
+  "gesture": 17,
+  "activeMs": 16750,
+  "control": "Grab or release cargo",
+  "touch": {
+   "type": "tap",
+   "x": 1209,
+   "y": 662,
+   "note": "I can see deck planks below the whole building, with room inside the rim. The cable is almost straight. I will tap Release to place it on the barge."
+  },
+  "priorMessage": "",
+  "screenMessage": "In reach · Tap Hook",
+  "lastHookResult": "released",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": true,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 21,
+  "gesture": 17,
+  "activeMs": 17950,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 1100,
+   "note": "Release has switched back to Hook. The building is still tilted above the planks, so I will leave it alone for a moment to see where it lands."
+  },
+  "priorMessage": "In reach · Tap Hook",
+  "screenMessage": "In reach · Tap Hook",
+  "lastHookResult": "released",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 1
+ }
+]

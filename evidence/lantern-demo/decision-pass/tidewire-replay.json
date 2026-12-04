@@ -1,0 +1,185 @@
+{
+  "sourceRevision": "76a863d3a04dd5814c12dd4f4d16e8591fe08d7b",
+  "source": "evidence/gameplay/persona-playtests/canal-nia/inputs.json",
+  "browser": "158.0.8127.37",
+  "viewport": [
+    1280,
+    720
+  ],
+  "input": "Original first 36 journal entries. Emulated touch. Fresh isolated profiles. The same 16 ms presentation clock drives both captures.",
+  "originalScript": "index-CeOrZ6jK.js",
+  "revisedScript": "index-W6zx9IjE.js",
+  "samples": {
+    "034": {
+      "shared": {
+        "inputFrame": 1683,
+        "mode": "canal",
+        "hero": [
+          3.480412797122391,
+          8.437859446184843,
+          -9.916664800480584
+        ],
+        "camera": [
+          3.47844483613434,
+          14.207628777028088,
+          -33.40836830629196
+        ],
+        "heading": -3.141592653589793,
+        "hook": [
+          0.4063580704298917,
+          -0.3099186393795321,
+          -10.885211315095631
+        ],
+        "target": [
+          1.75,
+          2.78625,
+          -13.634999999999195
+        ],
+        "seconds": 24.799999999999873,
+        "attached": null,
+        "ready": false,
+        "action": "out-of-reach",
+        "button": "Hook",
+        "hit": "touch-hook"
+      },
+      "originalMessage": "",
+      "revisedMessage": "",
+      "maxDifferenceAboveHudIn8BitChannel": 0,
+      "allChangedPixels": 0,
+      "changedPixelBoundsOverTwoOf255": null,
+      "jpegSha256": [
+        "ee459e7c3e8f04636e9987da14e4dce49f79bb67de128928105b6287586f3d31",
+        "ee459e7c3e8f04636e9987da14e4dce49f79bb67de128928105b6287586f3d31"
+      ]
+    },
+    "beforeTap": {
+      "shared": {
+        "inputFrame": 1683,
+        "mode": "canal",
+        "hero": [
+          3.480412797122391,
+          8.437859446184843,
+          -9.916664800480584
+        ],
+        "camera": [
+          3.47844483613434,
+          14.207628777028088,
+          -33.40836830629196
+        ],
+        "heading": -3.141592653589793,
+        "hook": [
+          0.4063580704298917,
+          -0.3099186393795321,
+          -10.885211315095631
+        ],
+        "target": [
+          1.75,
+          2.78625,
+          -13.634999999999195
+        ],
+        "seconds": 24.799999999999873,
+        "attached": null,
+        "ready": false,
+        "action": "out-of-reach",
+        "button": "Hook",
+        "hit": "touch-hook"
+      },
+      "originalMessage": "",
+      "revisedMessage": ""
+    },
+    "035": {
+      "shared": {
+        "inputFrame": 1689,
+        "mode": "canal",
+        "hero": [
+          3.48112603954876,
+          8.400121657056863,
+          -9.916665256233571
+        ],
+        "camera": [
+          3.479575185045326,
+          14.148915039512241,
+          -33.40836902859138
+        ],
+        "heading": -3.141592653589793,
+        "hook": [
+          0.6232267840834296,
+          -0.43584532994563663,
+          -10.842494564510352
+        ],
+        "target": [
+          1.75,
+          2.78625,
+          -14.264999999999162
+        ],
+        "seconds": 24.899999999999867,
+        "attached": null,
+        "ready": false,
+        "action": "out-of-reach",
+        "button": "Hook",
+        "hit": "touch-hook"
+      },
+      "originalMessage": "",
+      "revisedMessage": "Missed · Move over the roof",
+      "maxDifferenceAboveHudIn8BitChannel": 2,
+      "allChangedPixels": 9752,
+      "changedPixelBoundsOverTwoOf255": [
+        1040,
+        592,
+        1248,
+        640
+      ],
+      "jpegSha256": [
+        "445929c1079decff9f92b4465c80dbc87369afa6c82c611480dea3757053c4bf",
+        "0fb9daa4f4b9c5c72fa448addf6c36b2f1f54fe61febfbcd50c8da96ef946a41"
+      ]
+    },
+    "036": {
+      "shared": {
+        "inputFrame": 1724,
+        "mode": "canal",
+        "hero": [
+          3.4828817066820843,
+          10.195342301792644,
+          -9.916666378082912
+        ],
+        "camera": [
+          3.482550579875803,
+          15.286041832062493,
+          -33.40837092985462
+        ],
+        "heading": -3.141592653589793,
+        "hook": [
+          2.255635103970055,
+          0.913765989166988,
+          -10.479980363825195
+        ],
+        "target": [
+          1.75,
+          2.78625,
+          -17.834999999998956
+        ],
+        "seconds": 25.4666666666665,
+        "attached": null,
+        "ready": false,
+        "action": "out-of-reach",
+        "button": "Hook",
+        "hit": "touch-hook"
+      },
+      "originalMessage": "",
+      "revisedMessage": "Missed · Move over the roof",
+      "maxDifferenceAboveHudIn8BitChannel": 0,
+      "allChangedPixels": 9658,
+      "changedPixelBoundsOverTwoOf255": [
+        1040,
+        592,
+        1248,
+        641
+      ],
+      "jpegSha256": [
+        "af5ba90e0e6ef9347bc51760355a5c6cafbdda63a7e076b4d2f8f29007a77493",
+        "2b9f876687f08b21676447a1b69d6da00068b885e4340321902decc93023cc61"
+      ]
+    }
+  }
+}

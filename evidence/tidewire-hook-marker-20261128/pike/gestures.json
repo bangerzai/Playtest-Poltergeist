@@ -1,0 +1,656 @@
+[
+ {
+  "step": 1,
+  "gesture": 0,
+  "activeMs": 0,
+  "control": null,
+  "touch": {
+   "type": "start",
+   "touch": true
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 2,
+  "gesture": 1,
+  "activeMs": 100,
+  "control": "Canal WaveFly with the tug and catch buildings as their banks pass.",
+  "touch": {
+   "type": "tap",
+   "x": 460,
+   "y": 337,
+   "note": "I see Canal Wave under Choose a rescue. I will tap that card to select it."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 3,
+  "gesture": 2,
+  "activeMs": 200,
+  "control": "Start Canal Wave",
+  "touch": {
+   "type": "tap",
+   "x": 838,
+   "y": 585,
+   "note": "The yellow button now says Start Canal Wave. I will tap it to launch."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 4,
+  "gesture": 3,
+  "activeMs": 1300,
+  "control": "Fly right",
+  "touch": {
+   "type": "touch",
+   "x": 154,
+   "y": 660,
+   "ms": 1000,
+   "note": "The hook hangs over the empty deck, and an orange building stands on the bank to its right. I will hold the right arrow to fly toward it."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 5,
+  "gesture": 4,
+  "activeMs": 1950,
+  "control": "Fly right",
+  "touch": {
+   "type": "touch",
+   "x": 154,
+   "y": 660,
+   "ms": 550,
+   "note": "The helicopter moved right, but the swinging hook and the gold ring are still over the edge of the deck. I will hold right a little longer."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 6,
+  "gesture": 4,
+  "activeMs": 2600,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 550,
+   "note": "A gold diamond appeared on the orange roof. The helicopter is nearly above it and the hook trails to the left. I will let the hook swing toward the diamond."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": null,
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 7,
+  "gesture": 5,
+  "activeMs": 2700,
+  "control": "Grab or release cargo",
+  "touch": {
+   "type": "tap",
+   "x": 1218,
+   "y": 661,
+   "note": "The line still points from the ring to the orange roof as it passes. I will tap Hook while the roof is marked."
+  },
+  "priorMessage": "",
+  "screenMessage": "Missed · Move the hook over the roof",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": true,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 8,
+  "gesture": 6,
+  "activeMs": 3480,
+  "control": "Fly back",
+  "touch": {
+   "type": "touch",
+   "x": 107,
+   "y": 659,
+   "ms": 680,
+   "note": "The message says I missed. The roof diamond is lower on the screen than the ring, so I will hold the down arrow to move back toward it."
+  },
+  "priorMessage": "Missed · Move the hook over the roof",
+  "screenMessage": "Missed · Move the hook over the roof",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 9,
+  "gesture": 7,
+  "activeMs": 4730,
+  "control": "Fly back",
+  "touch": {
+   "type": "touch",
+   "x": 107,
+   "y": 660,
+   "ms": 1150,
+   "note": "The deck moved farther up the screen, and the orange roof is still in view behind me. I will keep flying back to give the hook time to follow."
+  },
+  "priorMessage": "Missed · Move the hook over the roof",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 10,
+  "gesture": 8,
+  "activeMs": 5310,
+  "control": "Fly left",
+  "touch": {
+   "type": "touch",
+   "x": 60,
+   "y": 661,
+   "ms": 480,
+   "note": "The roof diamond is now just below and to the left of the ring. I will ease left toward the building."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 11,
+  "gesture": 9,
+  "activeMs": 6060,
+  "control": "Lower",
+  "touch": {
+   "type": "touch",
+   "x": 1166,
+   "y": 660,
+   "ms": 650,
+   "note": "The helicopter is lined up with the roof, but its red hook is high and swinging out to the right. I will hold Lower to bring it closer."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 12,
+  "gesture": 9,
+  "activeMs": 6810,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 650,
+   "note": "The wave is coming up behind the orange building. I will let the hook swing back toward the roof and watch the markers."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 13,
+  "gesture": 10,
+  "activeMs": 7360,
+  "control": null,
+  "touch": {
+   "type": "touch",
+   "x": 295,
+   "y": 402,
+   "toX": 296,
+   "toY": 164,
+   "ms": 450,
+   "note": "The wave broke up the orange building. The title screen said dragging the water aims the camera, so I will try for a clearer view of the next roof."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 14,
+  "gesture": 11,
+  "activeMs": 7860,
+  "control": null,
+  "touch": {
+   "type": "touch",
+   "x": 394,
+   "y": 310,
+   "toX": 394,
+   "toY": 705,
+   "ms": 400,
+   "note": "Dragging up brought more sky into view, and the wave hides the bank. I will drag down to look more directly at the ground."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 15,
+  "gesture": 12,
+  "activeMs": 9560,
+  "control": "Fly right",
+  "touch": {
+   "type": "touch",
+   "x": 153,
+   "y": 659,
+   "ms": 1600,
+   "note": "From above I can see a wide green roof ahead on the right. I will fly right toward its row while the bank passes underneath."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 16,
+  "gesture": 13,
+  "activeMs": 10570,
+  "control": "Fly right",
+  "touch": {
+   "type": "touch",
+   "x": 153,
+   "y": 660,
+   "ms": 910,
+   "note": "The green roof is coming level with me. The hook is trailing behind the helicopter again, so I will keep moving right to pull it across the roof."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 17,
+  "gesture": 14,
+  "activeMs": 11120,
+  "control": "Lower",
+  "touch": {
+   "type": "touch",
+   "x": 1165,
+   "y": 662,
+   "ms": 450,
+   "note": "The ring is at the corner of the green roof and a prompt says Lower hook. I will hold Lower now."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 18,
+  "gesture": 15,
+  "activeMs": 13740,
+  "control": "Fly left",
+  "touch": {
+   "type": "touch",
+   "x": 60,
+   "y": 660,
+   "ms": 2520,
+   "note": "The wave reached the green roof before I could hook it. I will move left toward the row closest to the canal so I can line up before the next building arrives."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 19,
+  "gesture": 16,
+  "activeMs": 15590,
+  "control": "Fly forward",
+  "touch": {
+   "type": "touch",
+   "x": 107,
+   "y": 612,
+   "ms": 1750,
+   "note": "I have reached the row next to the water. The wave is close behind and the boat is ahead, so I will fly up the canal to catch up."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 20,
+  "gesture": 16,
+  "activeMs": 17690,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 2000,
+   "note": "The deck is visible again on my left. I will stop steering, let the hook settle and watch for the next roof in this row."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 21,
+  "gesture": 17,
+  "activeMs": 18050,
+  "control": "Fly right",
+  "touch": {
+   "type": "touch",
+   "x": 154,
+   "y": 660,
+   "ms": 260,
+   "note": "The helicopter has settled a little left of the centers of the empty plots. I will nudge right so a building in this row will pass under the hook."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 22,
+  "gesture": 17,
+  "activeMs": 20400,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 2250,
+   "note": "The nearby pale roof is one row farther inland. I will hold my course and watch the plots coming down the row beneath me."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 23,
+  "gesture": 17,
+  "activeMs": 22160,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 1660,
+   "note": "An orange-and-blue roof is coming straight down my row. I will let it approach the hook without making it swing again."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 24,
+  "gesture": 18,
+  "activeMs": 22680,
+  "control": "Rise",
+  "touch": {
+   "type": "touch",
+   "x": 1114,
+   "y": 661,
+   "ms": 420,
+   "note": "The ring overlaps the end of the striped roof, and the prompt says Raise hook. I will hold Rise as the middle of the roof reaches me."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 25,
+  "gesture": 19,
+  "activeMs": 23080,
+  "control": "Rise",
+  "touch": {
+   "type": "touch",
+   "x": 1113,
+   "y": 660,
+   "ms": 300,
+   "note": "The ring and the roof diamond are side by side, and Raise hook is still showing. I will rise a little farther."
+  },
+  "priorMessage": "",
+  "screenMessage": "In reach · Tap Hook",
+  "lastHookResult": "out-of-reach",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": null,
+  "aboard": 0
+ },
+ {
+  "step": 26,
+  "gesture": 20,
+  "activeMs": 23180,
+  "control": "Grab or release cargo",
+  "touch": {
+   "type": "tap",
+   "x": 1219,
+   "y": 661,
+   "note": "The ring turned green and the screen says In reach · Tap Hook. I will tap the green Hook button now."
+  },
+  "priorMessage": "In reach · Tap Hook",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": true,
+  "release": false,
+  "carrying": "canal-01-54-C02",
+  "aboard": 0
+ },
+ {
+  "step": 27,
+  "gesture": 21,
+  "activeMs": 24330,
+  "control": "Fly forward",
+  "touch": {
+   "type": "touch",
+   "x": 107,
+   "y": 613,
+   "ms": 1050,
+   "note": "Hook changed to Release. The empty wooden deck is ahead and to my left, so I will fly forward to bring the striped building alongside it."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-54-C02",
+  "aboard": 0
+ },
+ {
+  "step": 28,
+  "gesture": 22,
+  "activeMs": 26380,
+  "control": "Fly left",
+  "touch": {
+   "type": "touch",
+   "x": 60,
+   "y": 660,
+   "ms": 1950,
+   "note": "I can see the building dangling from the red hook, and the deck is directly left of the helicopter. I will fly left over the deck."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-54-C02",
+  "aboard": 0
+ },
+ {
+  "step": 29,
+  "gesture": 23,
+  "activeMs": 27180,
+  "control": "Fly left",
+  "touch": {
+   "type": "touch",
+   "x": 60,
+   "y": 659,
+   "ms": 700,
+   "note": "The helicopter has reached the right edge of the deck, but the building is still swinging over the water. I will move left toward the middle."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-54-C02",
+  "aboard": 0
+ },
+ {
+  "step": 30,
+  "gesture": 23,
+  "activeMs": 28380,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 1100,
+   "note": "The load is over the right rim and the helicopter is over the middle. I will let the building swing farther inboard before releasing it."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-54-C02",
+  "aboard": 0
+ },
+ {
+  "step": 31,
+  "gesture": 23,
+  "activeMs": 29380,
+  "control": null,
+  "touch": {
+   "type": "wait",
+   "ms": 900,
+   "note": "The whole building is above the planks now, but one end is close to the rim. I will give the cable another moment to settle."
+  },
+  "priorMessage": "",
+  "screenMessage": "",
+  "lastHookResult": "attached",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": false,
+  "carrying": "canal-01-54-C02",
+  "aboard": 0
+ },
+ {
+  "step": 32,
+  "gesture": 24,
+  "activeMs": 29480,
+  "control": "Grab or release cargo",
+  "touch": {
+   "type": "tap",
+   "x": 1210,
+   "y": 660,
+   "note": "The building has steadied over the wooden deck. I will tap Release to leave it on the moving barge."
+  },
+  "priorMessage": "",
+  "screenMessage": "In reach · Tap Hook",
+  "lastHookResult": "released",
+  "eligibleMiss": false,
+  "newAttachment": false,
+  "release": true,
+  "carrying": null,
+  "aboard": 0
+ }
+]

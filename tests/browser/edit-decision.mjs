@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve, join } from 'node:path';
+import puppeteer from 'puppeteer-core';
+
+const base=process.env.POLTERGEIST_URL || 'http://127.0.0.1:4173/';
+const out=resolve(process.argv[2] || 'evidence/lantern-demo/decision-pass');
+await mkdir(out,{recursive:true});
+const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--no-first-run']});
+const page=await browser.newPage();
+const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+const text=sel=>page.$eval(sel,n=>n.textContent);
+const snap=name=>page.screenshot({path:join(out,name),type:'jpeg',quality:92});
+const settle=async(name,tick)=>{
+  await page.waitForFunction((s,t)=>document.querySelector('#study-map')&&document.querySelector('.study-route figcaption')?.textContent===s+'’s ghost · frame '+t&&document.querySelector('#study-controls')?.dataset.playing==='false',{},name,tick);
+};
+const hash=async selector=>page.$eval(selector,async c=>{
+  const bytes=new TextEncoder().encode(c.toDataURL());
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(s=>s.toString(16).padStart(2,'0')).join('');
+});
+const report={browser:await browser.version(),cases:{}};
+try {
+  await page.setViewport({width:1440,height:900});
+  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+  await page.goto(base+'?mode=judge',{waitUntil:'networkidle0'});
+  await page.waitForSelector('#belfry-tick');
+  assert.equal(await page.$eval('#belfry-tick',r=>r.value),'125');
+  report.asset=await page.$eval('script[type=module]',s=>s.src.split('/').pop());
+  const belfryOriginal=await hash('#belfry-recorded');
+  await page.click('#belfry-preview');
+  assert.equal(await hash('#belfry-recorded'),belfryOriginal);
+  assert.equal(await text('#belfry-preview-state'),'Landing visible');
+  await page.click('#belfry-lens-save');
+  await page.waitForFunction(()=>document.querySelector('#belfry-lens output')?.textContent.includes('saved'));
+  await snap('belfry-lens.jpg');
+  report.cases.belfry={takeoff:125,originalHash:belfryOriginal};
+  await page.click('#belfry-next-case');
+  await page.waitForSelector('#study-find-cedar');
+  assert.equal(await text('#study-find-cedar'),'Cedar loses 3.00 s');
+  const originalCedar=await hash('#study-original');
+  await page.click('.study-all summary');
+  const rows=await page.$$eval('.study-all tbody tr',all=>all.map(r=>[...r.cells].map(c=>c.innerText)));
+  assert.equal(rows.length,6);
+  assert.deepEqual(rows.find(r=>r[0]==='Cedar')?.slice(1,3),['3.00 s','0.00 s']);
+  await page.click('.study-all summary'); await snap('cedar-moved.jpg');
+  await page.click('#study-edit-paired'); await settle('Cedar',56);
+  assert.equal(await text('#study-find-cedar'),'Cedar keeps 3.00 s');
+  assert.equal(await hash('#study-original'),originalCedar);
+  await snap('cedar-repeated.jpg');
+  await page.click('#study-find-robin'); await settle('Robin',685);
+  assert.equal(await text('#study-find-robin'),'Robin gains 1.10 s');
+  const robinHash=await hash('#study-original');
+  assert.equal(robinHash,'66e547d628294685752d448d6faa8ff096ac2ce5c8aea851ba27f18b02b785ab');
+  const cdp=await page.createCDPSession(); await cdp.send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:out});
+  await page.click('#study-lens-save');
+  await page.waitForFunction(()=>document.querySelector('#study-lens output')?.textContent.includes('saved'));
+  const filename='poltergeist-robin-paired-t685.png';
+  await page.waitForFunction(()=>document.querySelector('#study-lens output')?.textContent==='Comparison image saved.');
+  let bytes;
+  for(let i=0;i<30;i++) {try {bytes=await readFile(join(out,filename));break;}catch{await new Promise(r=>setTimeout(r,80));}}
+  assert.ok(bytes?.includes(Buffer.from('Description'))&&bytes.includes(Buffer.from('frame 685')));
+  await snap('robin-repeated.jpg');
+  await page.click('#study-play-pause');await page.waitForFunction(()=>+document.querySelector('#study-tick').value>688);await page.click('#study-play-pause');
+  await page.click('#study-find-robin');await settle('Robin',685);
+  report.cases.archive={rows,robinHash,movedCedarOriginalHash:originalCedar,exported:filename,exportBytes:bytes.length};
+  await page.setViewport({width:390,height:844});
+  const side=()=>page.$$eval('.lens-glass figure',figs=>figs.map(f=>f.checkVisibility()));
+  assert.deepEqual(await side(),[false,true]);
+  await page.click('.lens-switch button:first-child');assert.deepEqual(await side(),[true,false]);
+  assert.equal(await page.$eval('#study-tick',r=>r.value),'685');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  await page.$eval('#study-lens',n=>n.scrollIntoView({block:'start'}));await snap('phone-lens.jpg');
+  report.cases.phone={width:390,tick:685,switchesAtSameMagnification:true};
+  assert.deepEqual(errors,[]);
+  report.pageErrors=errors;
+  await writeFile(join(out,'browser.json'),JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify(report));
+} finally {await browser.close();}

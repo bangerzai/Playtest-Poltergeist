@@ -1,0 +1,336 @@
+Kiro's reach marker for TideWire ("the ring"): the two commits Kiro CLI made on the TideWire branch kiro/hook-drop-marker on 28 November 2026.
+Source files only. The rebuilt bundles under game/ that the same commits touched are left out.
+Produced with: git log -p --reverse 1052755..0a6e1b9 -- index.html src/main.js src/rescue.js src/style.css
+
+commit 018638a32a80671f9986bb2c925af9d303332f2e
+Author: Kiro CLI
+Date:   2026-11-28 18:11:42 +1100
+
+    Mark where the hook will land, and name the hook in the missed-tap message
+
+    Six recorded first-time touch runs of Canal Wave showed players tapping Hook
+    when the helicopter, not the hook, was over a roof. They wrote that they could
+    not judge depth or see the hook tip behind buildings and foam, and "Move over
+    the roof" was read as an instruction for the helicopter.
+    
+    This adds a reach marker to the normal touch game while nothing is carried:
+    - a ring at the hook's plan position, drawn at the roof's grab height and
+      above the canvas, so roofs, walls and foam cannot hide it
+    - a diamond on the nearest roof's grab point and a line to it within 10 m
+    - "Raise hook" / "Lower hook" beside the ring when plan is close and height is off
+    - green with "In reach" on the game's existing ready condition
+    
+    The missed-tap lines that read as being about the helicopter now name the hook.
+    Reach distances, physics, attach rules, the Hook button and state() are unchanged.
+    game/ is the rebuilt playable build.
+    
+    Written by Kiro CLI 3.6.2 (session sess_ce0611d7-2f9d-48de-b592-b55ab122959a)
+    from its own review of the six journals. Prompted, checked by replaying two of
+    the recorded runs on this build, and committed from a Claude Code session.
+    
+    Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+
+diff --git a/index.html b/index.html
+index 7de4e22..2490027 100644
+--- a/index.html
++++ b/index.html
+@@ -56,6 +56,9 @@
+       <div id="target-marker" aria-hidden="true" hidden>
+         <span class="target-pin"></span><span id="target-label"></span>
+       </div>
++      <div id="reach-marker" aria-hidden="true" hidden>
++        <span id="reach-line" hidden></span><span id="reach-roof" hidden></span><span id="reach-ring"></span><span id="reach-label" hidden></span>
++      </div>
+       <footer id="flight-controls" hidden>
+         <label id="building-finder-label">Find a building<select id="building-finder"><option value="">Nearest building</option></select></label>
+         <div id="building-details" hidden>
+diff --git a/src/main.js b/src/main.js
+index d21fd9e..965c666 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -30,6 +30,11 @@ const attachLabel = byId('attach-label')
+ const flightHint = byId('flight-hint')
+ const targetMarker = byId('target-marker')
+ const targetLabel = byId('target-label')
++const reachMarker = byId('reach-marker')
++const reachRing = byId('reach-ring')
++const reachRoof = byId('reach-roof')
++const reachLine = byId('reach-line')
++const reachLabel = byId('reach-label')
+ const cameraSelect = byId('camera')
+ const modeDialog = byId('mode-dialog')
+ const upgradeDialog = byId('upgrade-dialog')
+@@ -113,6 +118,11 @@ const cameraForward = new THREE.Vector3()
+ const renderedHeroForward = new THREE.Vector3()
+ const markerWorld = new THREE.Vector3()
+ const markerScreen = new THREE.Vector3()
++const reachHook = new THREE.Vector3()
++const reachPoint = new THREE.Vector3()
++// Latest hook-reach facts from the 110 ms HUD tick. The ring itself follows the hook every frame.
++const reach = { show: false, ready: false, hasRoof: false, roofX: 0, roofY: 0, roofZ: 0 }
++const reachDrawn = { ringX: NaN, ringY: NaN, roofX: NaN, roofY: NaN, lineX: NaN, lineY: NaN, lineAngle: NaN, lineLength: NaN, labelX: NaN, labelY: NaN, label: '' }
+ const worldUp = new THREE.Vector3(0, 1, 0)
+ const lastRenderInfo = new THREE.Vector2()
+ const hemisphere = new THREE.HemisphereLight('#fff2da', '#577f88', 2.4)
+@@ -544,9 +554,9 @@ function touchAttemptMessage(gameplay) {
+   if (gameplay.action === 'bracing') return 'Release brace to hook'
+   if (gameplay.action !== 'out-of-reach') return ''
+   const roof = gameplay.pickup?.position
+-  if (!roof) return 'Missed · Fly closer to a roof'
++  if (!roof) return 'Missed · Bring the hook to a roof'
+   const [x,y,z] = gameplay.hookPosition
+-  if (Math.hypot(roof[0]-x,roof[2]-z) > 2.5) return 'Missed · Move over the roof'
++  if (Math.hypot(roof[0]-x,roof[2]-z) > 2.5) return 'Missed · Move the hook over the roof'
+   if (roof[1]-y > 1.6) return 'Missed · Raise the hook'
+   if (y-roof[1] > 1.6) return 'Missed · Lower the hook'
+   return 'Missed · Steady the hook'
+@@ -560,6 +570,10 @@ function updateFlightHud(gameplay, now) {
+     lastReadyCue = now
+   }
+   previousReady = ready
++  reach.show = !attachedId
++  reach.ready = ready
++  reach.hasRoof = Boolean(pickup?.position)
++  if (reach.hasRoof) [reach.roofX, reach.roofY, reach.roofZ] = pickup.position
+   if (!diagnosticEntry) {
+     guide = ready && nearbyPickup ? {position:nearbyPickup.position,label:'',ready:true} : null
+     hud.classList.toggle('hook-ready',ready)
+@@ -625,7 +639,88 @@ function updateFlightHud(gameplay, now) {
+   attachButton.classList.toggle('primary', ready)
+ }
+ 
++function setHidden(element, hidden) {
++  if (element.hidden !== hidden) element.hidden = hidden
++}
++
++// Projects a world point to whole CSS pixels. False when it is behind the camera or well outside the view.
++function reachScreenPoint(world, out) {
++  out.copy(world).applyMatrix4(camera.matrixWorldInverse)
++  if (out.z >= 0) return false
++  out.copy(world).project(camera)
++  if (!(Math.abs(out.x) <= 1.05 && Math.abs(out.y) <= 1.05)) return false
++  out.x = Math.round((1 + out.x) * window.innerWidth / 2)
++  out.y = Math.round((1 - out.y) * window.innerHeight / 2)
++  return true
++}
++
++// Ring: where the hook tip lands, drawn over buildings and foam. Diamond and line: the roof grab point and the way to it.
++function placeReachMarker() {
++  if (!reach.show || flightControls.hidden || hud.hidden) {
++    setHidden(reachMarker, true)
++    return
++  }
++  rescue.copyHookPoint(reachHook)
++  const hookHeight = reachHook.y
++  reachHook.y = reach.hasRoof ? reach.roofY : config.waterLevel
++  if (!reachScreenPoint(reachHook, reachPoint)) {
++    setHidden(reachMarker, true)
++    return
++  }
++  const ringX = reachPoint.x
++  const ringY = reachPoint.y
++  const plan = reach.hasRoof ? Math.hypot(reach.roofX - reachHook.x, reach.roofZ - reachHook.z) : Infinity
++  const rise = reach.hasRoof ? reach.roofY - hookHeight : 0
++  setHidden(reachMarker, false)
++  reachMarker.classList.toggle('ready', reach.ready)
++  reachMarker.classList.toggle('aligned', plan <= 2.5)
++  if (ringX !== reachDrawn.ringX || ringY !== reachDrawn.ringY) {
++    reachDrawn.ringX = ringX
++    reachDrawn.ringY = ringY
++    reachRing.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0)'
++  }
++  let label = ''
++  if (reach.ready) label = 'In reach'
++  else if (plan <= 4 && Math.abs(rise) > 1.6) label = rise > 0 ? '▲ Raise hook' : '▼ Lower hook'
++  let showRoof = false
++  if (!reach.ready && plan <= 10) {
++    reachHook.set(reach.roofX, reach.roofY, reach.roofZ)
++    showRoof = reachScreenPoint(reachHook, reachPoint)
++  }
++  setHidden(reachRoof, !showRoof)
++  const lineLength = showRoof ? Math.round(Math.hypot(reachPoint.x - ringX, reachPoint.y - ringY)) : 0
++  setHidden(reachLine, lineLength < 22)
++  if (showRoof) {
++    if (reachPoint.x !== reachDrawn.roofX || reachPoint.y !== reachDrawn.roofY) {
++      reachDrawn.roofX = reachPoint.x
++      reachDrawn.roofY = reachPoint.y
++      reachRoof.style.transform = 'translate3d(' + reachPoint.x + 'px,' + reachPoint.y + 'px,0) rotate(45deg)'
++    }
++    const angle = Math.round(Math.atan2(reachPoint.y - ringY, reachPoint.x - ringX) * 100) / 100
++    if (lineLength >= 22 && (ringX !== reachDrawn.lineX || ringY !== reachDrawn.lineY || angle !== reachDrawn.lineAngle || lineLength !== reachDrawn.lineLength)) {
++      reachDrawn.lineX = ringX
++      reachDrawn.lineY = ringY
++      reachDrawn.lineAngle = angle
++      reachDrawn.lineLength = lineLength
++      reachLine.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0) rotate(' + angle + 'rad) translateX(15px) scaleX(' + (lineLength - 15) + ')'
++    }
++  }
++  setHidden(reachLabel, !label)
++  if (label) {
++    if (label !== reachDrawn.label) {
++      reachDrawn.label = label
++      reachLabel.textContent = label
++    }
++    if (ringX !== reachDrawn.labelX || ringY !== reachDrawn.labelY) {
++      reachDrawn.labelX = ringX
++      reachDrawn.labelY = ringY
++      reachLabel.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0) translateX(-50%)'
++    }
++  }
++}
++
+ function placeTargetMarker() {
++  placeReachMarker()
+   if (!guide || flightControls.hidden || hud.hidden) {
+     targetMarker.hidden = true
+     return
+@@ -660,6 +755,7 @@ function updateHud(force = false) {
+   if (manual) updateFlightHud(gameplay, started)
+   else {
+     guide = null
++    reach.show = false
+     setText(mission, playback === 'manual' ? 'Inspection camera' : 'Scripted flight')
+   }
+   if (!settings.hidden) {
+diff --git a/src/rescue.js b/src/rescue.js
+index cad335b..e1380d4 100644
+--- a/src/rescue.js
++++ b/src/rescue.js
+@@ -875,6 +875,7 @@ export function createRescue(scene, renderer, district, settings, harborModels)
+   return {
+     step, render, toggleAttach, reset, gameplayState, attemptState, incomingWave, heroPosition, heroRotation, loadPosition, setHeroHeading,
+     get heroHeading() { return yaw; },
++    copyHookPoint(target) { return target.copy(hook.position); },
+     get bracing() { return isBracing(); },
+     get braceAvailable() { return braceAvailable(); },
+     renderedHeroRotation: helicopter.quaternion,
+diff --git a/src/style.css b/src/style.css
+index 3becd90..b3795d0 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -34,7 +34,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
+ .primary:hover { background: #ffdc92; }
+ button:disabled { opacity: .55; cursor: default; }
+ footer { margin-top: auto; display: flex; align-items: flex-start; flex-direction: column; gap: 9px; }
+-body:has(dialog[open]) :is(#flight-controls,#target-marker) { display:none; }
++body:has(dialog[open]) :is(#flight-controls,#target-marker,#reach-marker) { display:none; }
+ #flight-hint { margin: 0; padding: 7px 10px; border-radius: 7px; background: var(--panel); font-size: 13px; max-width: min(410px, 90vw); }
+ #building-finder-label { pointer-events: auto; padding: 6px 8px; max-width: min(320px, 90vw); border-radius: 7px; background: var(--panel); }
+ #building-finder { font-size: 13px; }
+@@ -48,6 +48,16 @@ kbd { font-family: inherit; font-size: 11px; padding: 3px 5px; border-radius: 3p
+ #target-marker.ready { color: #aeef9e; }
+ .target-pin { position: absolute; width: 13px; height: 13px; transform: translate(-50%,-50%) rotate(45deg); border: 2px solid currentColor; background: #152b3266; box-shadow: 0 0 0 1px #12252b99; }
+ #target-marker.offscreen .target-pin { border: 0; background: currentColor; width: 13px; height: 15px; transform: translate(-50%,-50%) rotate(var(--bearing)); clip-path: polygon(0 0,100% 50%,0 100%,25% 50%); }
++#reach-marker { position: absolute; top: 0; left: 0; width: 0; height: 0; color: var(--yellow); pointer-events: none; }
++#reach-marker.ready { color: #aeef9e; }
++#reach-marker > * { position: absolute; top: 0; left: 0; }
++#reach-ring { box-sizing: border-box; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 3px dashed currentColor; border-radius: 50%; box-shadow: 0 0 0 2px #12252bcc, inset 0 0 0 2px #12252bcc; }
++#reach-ring::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: currentColor; }
++#reach-marker.aligned #reach-ring { border-style: solid; }
++#reach-marker.ready #reach-ring { background: #aeef9e66; }
++#reach-roof { box-sizing: border-box; width: 13px; height: 13px; margin: -7px 0 0 -7px; border: 2px solid currentColor; background: #152b3266; box-shadow: 0 0 0 1px #12252b99; }
++#reach-line { width: 1px; height: 3px; margin-top: -1px; background: currentColor; box-shadow: 0 0 0 1px #12252b99; transform-origin: 0 50%; }
++#reach-label { margin-top: 22px; width: max-content; padding: 4px 8px; border: 1px solid #fff3; border-radius: 5px; background: var(--panel); color: inherit; font: 700 13px/1.2 system-ui,sans-serif; }
+ #target-label { position: absolute; bottom: 12px; width: max-content; max-width: 160px; transform: translateX(-50%); padding: 4px 8px; border: 1px solid #fff3; border-radius: 5px; background: var(--panel); color: inherit; font-size: 12px; font-weight: 700; text-align: center; }
+ #settings { pointer-events: auto; position: absolute; top: calc(clamp(14px, 3vw, 48px) + 46px); right: clamp(14px, 3vw, 48px); z-index: 1; width: min(360px, calc(100vw - 28px)); max-height: calc(100dvh - 120px); overflow: auto; padding: 13px; border: 1px solid #fff3; border-radius: 10px; background: var(--panel); }
+ #quality { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+commit 0a6e1b9d61d4b3f155f82a9c7725f70151b08f6d
+Author: Kiro CLI
+Date:   2026-11-28 18:34:17 +1100
+
+    Say "Not yet" at a near roof, and show how far to raise or lower sooner
+
+    Three first-time AI players tried the reach marker. Each tapped Hook once
+    before it was in reach, and each said why: the amber line joining the ring to
+    the roof's diamond looked like a tether. After that they waited for green and
+    never missed again, but none hooked a building sooner than players without the
+    marker. The height label only appeared once the ring was on the roof, gave no
+    size, and the roof slid past or the wave took it while they corrected.
+    
+    - The line is gone. A small pale arrow on the ring points toward the roof.
+    - The roof's grab point is a pale, dashed, hollow diamond.
+    - The label reads "Not yet" whenever a roof is within 10 m and a tap would miss.
+    - The raise/lower hint shows from 10 m instead of 4 m, with one to three arrows
+      for how far the hook is from the reach band.
+    
+    The ring, the green in-reach state, reach distances, physics, attach rules,
+    the Hook button and state() are unchanged. game/ is the rebuilt playable build.
+    
+    Written by Kiro CLI 3.6.2 (session sess_ce0611d7-2f9d-48de-b592-b55ab122959a)
+    from the six round-one journals and their screenshots. Prompted, checked by
+    replaying two recorded runs on this build, and committed from a Claude Code session.
+    
+    Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+
+diff --git a/src/main.js b/src/main.js
+index 965c666..bd8e9db 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -122,7 +122,9 @@ const reachHook = new THREE.Vector3()
+ const reachPoint = new THREE.Vector3()
+ // Latest hook-reach facts from the 110 ms HUD tick. The ring itself follows the hook every frame.
+ const reach = { show: false, ready: false, hasRoof: false, roofX: 0, roofY: 0, roofZ: 0 }
+-const reachDrawn = { ringX: NaN, ringY: NaN, roofX: NaN, roofY: NaN, lineX: NaN, lineY: NaN, lineAngle: NaN, lineLength: NaN, labelX: NaN, labelY: NaN, label: '' }
++const reachRaiseLabels = ['Not yet · ▲ Raise hook', 'Not yet · ▲▲ Raise hook', 'Not yet · ▲▲▲ Raise hook']
++const reachLowerLabels = ['Not yet · ▼ Lower hook', 'Not yet · ▼▼ Lower hook', 'Not yet · ▼▼▼ Lower hook']
++const reachDrawn = { ringX: NaN, ringY: NaN, roofX: NaN, roofY: NaN, lineX: NaN, lineY: NaN, lineAngle: NaN, labelX: NaN, labelY: NaN, label: '' }
+ const worldUp = new THREE.Vector3(0, 1, 0)
+ const lastRenderInfo = new THREE.Vector2()
+ const hemisphere = new THREE.HemisphereLight('#fff2da', '#577f88', 2.4)
+@@ -654,7 +656,8 @@ function reachScreenPoint(world, out) {
+   return true
+ }
+ 
+-// Ring: where the hook tip lands, drawn over buildings and foam. Diamond and line: the roof grab point and the way to it.
++// Ring: where the hook tip lands, drawn over buildings and foam. Hollow dashed diamond: the roof grab point, not yet reached.
++// Chevron beside the ring: the direction to it. Neither is a tether, so nothing joins the ring to the roof.
+ function placeReachMarker() {
+   if (!reach.show || flightControls.hidden || hud.hidden) {
+     setHidden(reachMarker, true)
+@@ -681,7 +684,13 @@ function placeReachMarker() {
+   }
+   let label = ''
+   if (reach.ready) label = 'In reach'
+-  else if (plan <= 4 && Math.abs(rise) > 1.6) label = rise > 0 ? '▲ Raise hook' : '▼ Lower hook'
++  else if (plan <= 10) {
++    // A roof is near and the tap would still miss. Say so, and size the height gap: one arrow per 1.6, up to three.
++    if (Math.abs(rise) > 1.6) {
++      const steps = Math.min(2, Math.floor((Math.abs(rise) - 1.6) / 1.6))
++      label = rise > 0 ? reachRaiseLabels[steps] : reachLowerLabels[steps]
++    } else label = 'Not yet'
++  }
+   let showRoof = false
+   if (!reach.ready && plan <= 10) {
+     reachHook.set(reach.roofX, reach.roofY, reach.roofZ)
+@@ -697,12 +706,11 @@ function placeReachMarker() {
+       reachRoof.style.transform = 'translate3d(' + reachPoint.x + 'px,' + reachPoint.y + 'px,0) rotate(45deg)'
+     }
+     const angle = Math.round(Math.atan2(reachPoint.y - ringY, reachPoint.x - ringX) * 100) / 100
+-    if (lineLength >= 22 && (ringX !== reachDrawn.lineX || ringY !== reachDrawn.lineY || angle !== reachDrawn.lineAngle || lineLength !== reachDrawn.lineLength)) {
++    if (lineLength >= 22 && (ringX !== reachDrawn.lineX || ringY !== reachDrawn.lineY || angle !== reachDrawn.lineAngle)) {
+       reachDrawn.lineX = ringX
+       reachDrawn.lineY = ringY
+       reachDrawn.lineAngle = angle
+-      reachDrawn.lineLength = lineLength
+-      reachLine.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0) rotate(' + angle + 'rad) translateX(15px) scaleX(' + (lineLength - 15) + ')'
++      reachLine.style.transform = 'translate3d(' + ringX + 'px,' + ringY + 'px,0) rotate(' + angle + 'rad) translateX(24px)'
+     }
+   }
+   setHidden(reachLabel, !label)
+diff --git a/src/style.css b/src/style.css
+index b3795d0..a7433f8 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -55,8 +55,8 @@ kbd { font-family: inherit; font-size: 11px; padding: 3px 5px; border-radius: 3p
+ #reach-ring::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: currentColor; }
+ #reach-marker.aligned #reach-ring { border-style: solid; }
+ #reach-marker.ready #reach-ring { background: #aeef9e66; }
+-#reach-roof { box-sizing: border-box; width: 13px; height: 13px; margin: -7px 0 0 -7px; border: 2px solid currentColor; background: #152b3266; box-shadow: 0 0 0 1px #12252b99; }
+-#reach-line { width: 1px; height: 3px; margin-top: -1px; background: currentColor; box-shadow: 0 0 0 1px #12252b99; transform-origin: 0 50%; }
++#reach-roof { box-sizing: border-box; width: 13px; height: 13px; margin: -7px 0 0 -7px; border: 2px dashed #dfe8e3; background: transparent; opacity: .6; }
++#reach-line { width: 10px; height: 12px; margin: -6px 0 0 -5px; background: #dfe8e3; opacity: .75; clip-path: polygon(0 0,100% 50%,0 100%,30% 50%); }
+ #reach-label { margin-top: 22px; width: max-content; padding: 4px 8px; border: 1px solid #fff3; border-radius: 5px; background: var(--panel); color: inherit; font: 700 13px/1.2 system-ui,sans-serif; }
+ #target-label { position: absolute; bottom: 12px; width: max-content; max-width: 160px; transform: translateX(-50%); padding: 4px 8px; border: 1px solid #fff3; border-radius: 5px; background: var(--panel); color: inherit; font-size: 12px; font-weight: 700; text-align: center; }
+ #settings { pointer-events: auto; position: absolute; top: calc(clamp(14px, 3vw, 48px) + 46px); right: clamp(14px, 3vw, 48px); z-index: 1; width: min(360px, calc(100vw - 28px)); max-height: calc(100dvh - 120px); overflow: auto; padding: 13px; border: 1px solid #fff3; border-radius: 10px; background: var(--panel); }

@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:01,511
+The player jumped.
+
+2
+00:00:01,511 --> 00:00:03,720
+Where was the landing?
+
+3
+00:00:03,720 --> 00:00:06,432
+At takeoff, it was below the screen.
+
+4
+00:00:06,432 --> 00:00:10,120
+Lower the camera, and the landing is already visible.
+
+5
+00:00:10,120 --> 00:00:13,673
+Playtest Poltergeist lets level designers try an edit
+
+6
+00:00:13,673 --> 00:00:15,757
+on walks they already recorded.
+
+7
+00:00:15,757 --> 00:00:18,760
+These six are blind AI playtests.
+
+8
+00:00:18,760 --> 00:00:20,844
+Move the exit sign.
+
+9
+00:00:20,844 --> 00:00:23,680
+Cedar loses three clear seconds.
+
+10
+00:00:23,680 --> 00:00:25,280
+Repeat the sign.
+
+11
+00:00:25,280 --> 00:00:27,640
+Cedar keeps that view.
+
+12
+00:00:27,640 --> 00:00:29,830
+Follow Robin through the pillar’s shadow.
+
+13
+00:00:29,830 --> 00:00:34,600
+The second sign gives them just over a second to see the clue.
+
+14
+00:00:34,600 --> 00:00:37,979
+With Kiro, we specified and tested the rule.
+
+15
+00:00:37,979 --> 00:00:41,640
+A level edit must preserve the original recording.
+
+16
+00:00:41,640 --> 00:00:44,991
+In TideWire, a pilot tapped Hook and nothing happened.
+
+17
+00:00:44,991 --> 00:00:48,960
+The same missed tap now tells them where to fly.
+
+18
+00:00:48,960 --> 00:00:51,400
+Six fresh AI players tried the rescue.
+
+19
+00:00:51,400 --> 00:00:53,000
+Lark read “Lower the hook”
+
+20
+00:00:53,000 --> 00:00:56,040
+and held Lower on the very next gesture.
+
+21
+00:00:56,040 --> 00:00:59,120
+All three used the new ready prompt.
+
+22
+00:00:59,120 --> 00:01:00,760
+All six eventually latched.
+
+23
+00:01:00,760 --> 00:01:04,960
+Nobody recovered within eight gestures of their first miss.
+
+24
+00:01:04,960 --> 00:01:08,599
+Both views went back to the original playtest report.
+
+25
+00:01:08,599 --> 00:01:12,520
+A designer can open their own screenshots here, too.

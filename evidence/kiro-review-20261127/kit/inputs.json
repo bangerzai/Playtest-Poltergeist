@@ -1,0 +1,533 @@
+[
+  {
+    "phase": "original",
+    "step": "001",
+    "input": {
+      "type": "start",
+      "touch": true
+    },
+    "activeMs": null
+  },
+  {
+    "phase": "original",
+    "step": "002",
+    "input": {
+      "type": "tap",
+      "x": 469,
+      "y": 349
+    },
+    "activeMs": 112
+  },
+  {
+    "phase": "original",
+    "step": "003",
+    "input": {
+      "type": "tap",
+      "x": 836,
+      "y": 597
+    },
+    "activeMs": 320
+  },
+  {
+    "phase": "original",
+    "step": "004",
+    "input": {
+      "type": "touch",
+      "x": 154,
+      "y": 662,
+      "ms": 850
+    },
+    "activeMs": 1203
+  },
+  {
+    "phase": "original",
+    "step": "005",
+    "input": {
+      "type": "touch",
+      "x": 154,
+      "y": 662,
+      "ms": 500
+    },
+    "activeMs": 750
+  },
+  {
+    "phase": "original",
+    "step": "006",
+    "input": {
+      "type": "touch",
+      "x": 154,
+      "y": 660,
+      "ms": 340
+    },
+    "activeMs": 563
+  },
+  {
+    "phase": "original",
+    "step": "007",
+    "input": {
+      "type": "touch",
+      "x": 1165,
+      "y": 660,
+      "ms": 660
+    },
+    "activeMs": 919
+  },
+  {
+    "phase": "original",
+    "step": "008",
+    "input": {
+      "type": "touch",
+      "x": 1218,
+      "y": 659,
+      "ms": 650
+    },
+    "activeMs": 946
+  },
+  {
+    "phase": "original",
+    "step": "009",
+    "input": {
+      "type": "wait",
+      "ms": 780
+    },
+    "activeMs": 888
+  },
+  {
+    "phase": "original",
+    "step": "010",
+    "input": {
+      "type": "wait",
+      "ms": 1600
+    },
+    "activeMs": 1720
+  },
+  {
+    "phase": "original",
+    "step": "011",
+    "input": {
+      "type": "wait",
+      "ms": 260
+    },
+    "activeMs": 382
+  },
+  {
+    "phase": "original",
+    "step": "012",
+    "input": {
+      "type": "touch",
+      "x": 1112,
+      "y": 661,
+      "ms": 240
+    },
+    "activeMs": 446
+  },
+  {
+    "phase": "original",
+    "step": "013",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 122
+  },
+  {
+    "phase": "original",
+    "step": "014",
+    "input": {
+      "type": "wait",
+      "ms": 890
+    },
+    "activeMs": 1009
+  },
+  {
+    "phase": "original",
+    "step": "015",
+    "input": {
+      "type": "wait",
+      "ms": 475
+    },
+    "activeMs": 592
+  },
+  {
+    "phase": "original",
+    "step": "016",
+    "input": {
+      "type": "touch",
+      "x": 1114,
+      "y": 660,
+      "ms": 225
+    },
+    "activeMs": 391
+  },
+  {
+    "phase": "original",
+    "step": "017",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 122
+  },
+  {
+    "phase": "original",
+    "step": "018",
+    "input": {
+      "type": "touch",
+      "x": 1114,
+      "y": 660,
+      "ms": 650
+    },
+    "activeMs": 944
+  },
+  {
+    "phase": "original",
+    "step": "019",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 136
+  },
+  {
+    "phase": "original",
+    "step": "020",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 126
+  },
+  {
+    "phase": "original",
+    "step": "021",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 124
+  },
+  {
+    "phase": "original",
+    "step": "022",
+    "input": {
+      "type": "touch",
+      "x": 1218,
+      "y": 661,
+      "ms": 375
+    },
+    "activeMs": 568
+  },
+  {
+    "phase": "original",
+    "step": "023",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 123
+  },
+  {
+    "phase": "original",
+    "step": "024",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 122
+  },
+  {
+    "phase": "original",
+    "step": "025",
+    "input": {
+      "type": "touch",
+      "x": 480,
+      "y": 450,
+      "toX": 480,
+      "toY": 635,
+      "ms": 300
+    },
+    "activeMs": 605
+  },
+  {
+    "phase": "original",
+    "step": "026",
+    "input": {
+      "type": "touch",
+      "x": 1165,
+      "y": 661,
+      "ms": 380
+    },
+    "activeMs": 578
+  },
+  {
+    "phase": "original",
+    "step": "027",
+    "input": {
+      "type": "wait",
+      "ms": 160
+    },
+    "activeMs": 281
+  },
+  {
+    "phase": "original",
+    "step": "028",
+    "input": {
+      "type": "touch",
+      "x": 60,
+      "y": 661,
+      "ms": 530
+    },
+    "activeMs": 822
+  },
+  {
+    "phase": "original",
+    "step": "029",
+    "input": {
+      "type": "touch",
+      "x": 60,
+      "y": 661,
+      "ms": 180
+    },
+    "activeMs": 403
+  },
+  {
+    "phase": "original",
+    "step": "030",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 119
+  },
+  {
+    "phase": "original",
+    "step": "031",
+    "input": {
+      "type": "wait",
+      "ms": 365
+    },
+    "activeMs": 480
+  },
+  {
+    "phase": "original",
+    "step": "032",
+    "input": {
+      "type": "wait",
+      "ms": 405
+    },
+    "activeMs": 528
+  },
+  {
+    "phase": "original",
+    "step": "033",
+    "input": {
+      "type": "wait",
+      "ms": 445
+    },
+    "activeMs": 558
+  },
+  {
+    "phase": "original",
+    "step": "034",
+    "input": {
+      "type": "wait",
+      "ms": 95
+    },
+    "activeMs": 217,
+    "image": "original-034.jpg"
+  },
+  {
+    "phase": "original",
+    "step": "035",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 126,
+    "image": "original-035.jpg"
+  },
+  {
+    "phase": "original",
+    "step": "036",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 123
+  },
+  {
+    "phase": "original",
+    "step": "037",
+    "input": {
+      "type": "wait",
+      "ms": 145
+    },
+    "activeMs": 267
+  },
+  {
+    "phase": "original",
+    "step": "038",
+    "input": {
+      "type": "wait",
+      "ms": 1
+    },
+    "activeMs": 112
+  },
+  {
+    "phase": "original",
+    "step": "039",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 129
+  },
+  {
+    "phase": "original",
+    "step": "040",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 127
+  },
+  {
+    "phase": "original",
+    "step": "041",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 125
+  },
+  {
+    "phase": "original",
+    "step": "042",
+    "input": {
+      "type": "touch",
+      "x": 1218,
+      "y": 661,
+      "ms": 400
+    },
+    "activeMs": 641
+  },
+  {
+    "phase": "original",
+    "step": "043",
+    "input": {
+      "type": "wait",
+      "ms": 390
+    },
+    "activeMs": 500
+  },
+  {
+    "phase": "original",
+    "step": "044",
+    "input": {
+      "type": "wait",
+      "ms": 420
+    },
+    "activeMs": 539
+  },
+  {
+    "phase": "original",
+    "step": "045",
+    "input": {
+      "type": "wait",
+      "ms": 420
+    },
+    "activeMs": 532
+  },
+  {
+    "phase": "original",
+    "step": "046",
+    "input": {
+      "type": "wait",
+      "ms": 600
+    },
+    "activeMs": 721
+  },
+  {
+    "phase": "original",
+    "step": "047",
+    "input": {
+      "type": "wait",
+      "ms": 460
+    },
+    "activeMs": 579
+  },
+  {
+    "phase": "original",
+    "step": "048",
+    "input": {
+      "type": "tap",
+      "x": 1218,
+      "y": 661
+    },
+    "activeMs": 125
+  },
+  {
+    "phase": "original",
+    "step": "049",
+    "input": {
+      "type": "touch",
+      "x": 1165,
+      "y": 661,
+      "ms": 200
+    },
+    "activeMs": 396
+  },
+  {
+    "phase": "original",
+    "step": "050",
+    "input": {
+      "type": "wait",
+      "ms": 440
+    },
+    "activeMs": 558
+  },
+  {
+    "phase": "original",
+    "step": "051",
+    "input": {
+      "type": "wait",
+      "ms": 650
+    },
+    "activeMs": 766
+  },
+  {
+    "phase": "original",
+    "step": "052",
+    "input": {
+      "type": "wait",
+      "ms": 530
+    },
+    "activeMs": 653,
+    "image": "original-052.jpg"
+  },
+  {
+    "phase": "original",
+    "step": "053",
+    "input": {
+      "type": "touch",
+      "x": 1218,
+      "y": 661,
+      "ms": 225
+    },
+    "activeMs": 371,
+    "image": "original-053.jpg"
+  }
+]

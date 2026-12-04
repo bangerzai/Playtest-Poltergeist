@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Replay check on save",
+      "description": "Run the deterministic replay, seek and edit-fidelity checks on saves to the replay core, the Archive and Belfry, or their shared viewer, controls, sound, inspection lens, screenshot pair and comparison export.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])src[\\\\/](ui[\\\\/](viewer|replayDesk|replaySound|comparisonImage|inspectionLens|framePair)\\.ts|replay[\\\\/].+|lantern[\\\\/].+|belfry[\\\\/].+)$",
+      "action": { "type": "command", "command": "node scripts/replay-check-diag.mjs" },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}

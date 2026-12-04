@@ -1,0 +1,1593 @@
+/* Playtest Poltergeist: haunted manor field notebook. System fonts only. */
+:root {
+  --ink: #0f1117;
+  --ink-raised: #151822;
+  --ink-panel: #1e2330;
+  --ink-line: #3a4156;
+  --ivory: #efe6d0;
+  --ivory-dim: #c9c0aa;
+  --brass: #b08d4a;
+  --brass-bright: #cfa95c;
+  --ghost: #8fb8d8;
+  --danger: #ff9f93;
+  --focus-ring: #efe6d0;
+  --font-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  --measure: 960px;
+  --target: 44px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--ink-raised), var(--ink) 70%) var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ivory);
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--brass);
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--ghost);
+}
+
+code,
+kbd,
+output,
+.tick {
+  font-family: var(--font-mono);
+}
+
+/* Play screen: room first and largest, then objective, then controls. */
+#game {
+  display: block;
+  width: 100%;
+  max-width: var(--measure);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border: 2px solid var(--brass);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--ink), 0 8px 24px rgb(0 0 0 / 0.5);
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+#objective {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--ivory);
+}
+
+#controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+}
+
+#instructions {
+  color: var(--ivory-dim);
+  font-size: 0.9rem;
+}
+
+#run-status:empty {
+  display: none;
+}
+
+#run-status {
+  color: var(--ghost);
+}
+
+#run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#reviewer-mode {
+  align-self: flex-start;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ghost);
+  border: 1px dashed var(--ghost);
+  border-radius: 2px;
+}
+
+#save-error,
+#unsupported,
+#viewer-error:not(:empty) {
+  padding: 0.5rem 0.75rem;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  background: rgb(255 159 147 / 0.08);
+}
+
+#viewer-error:not(:empty) {
+  font-weight: bold;
+}
+
+/* Shared form controls (reused by the viewer, task 12.2). */
+button,
+select,
+input {
+  font: inherit;
+  color: var(--ivory);
+}
+
+button {
+  min-height: var(--target);
+  min-width: var(--target);
+  padding: 0.5rem 1rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--ivory-dim);
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    transform 80ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: #2a3144;
+  border-color: var(--ivory);
+}
+
+button:active:not(:disabled) {
+  background: var(--ink);
+  transform: translateY(1px);
+}
+
+button:disabled {
+  color: #9aa0b0;
+  border-color: var(--ink-line);
+  background: var(--ink-raised);
+  cursor: not-allowed;
+}
+
+/* Haunt my run is the primary action on the play screen. */
+button.primary,
+#run-actions button:nth-child(2) {
+  background: var(--brass);
+  border-color: var(--brass-bright);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled),
+#run-actions button:nth-child(2):hover:not(:disabled) {
+  background: var(--brass-bright);
+  border-color: var(--ivory);
+}
+
+button.primary:active:not(:disabled),
+#run-actions button:nth-child(2):active:not(:disabled) {
+  background: var(--brass);
+}
+
+select,
+input:not([type='range']) {
+  min-height: var(--target);
+  padding: 0.4rem 0.6rem;
+  background: var(--ink);
+  border: 1px solid var(--ivory-dim);
+  border-radius: 4px;
+}
+
+select:hover:not(:disabled),
+input:hover:not(:disabled) {
+  border-color: var(--ivory);
+}
+
+select:disabled,
+input:disabled {
+  color: #9aa0b0;
+  border-color: var(--ink-line);
+}
+
+input[type='range'] {
+  accent-color: var(--brass);
+  min-height: var(--target);
+  width: 100%;
+}
+
+label {
+  color: var(--ivory);
+}
+
+/* Panels shared with the viewer. */
+.panel,
+#viewer-inspector {
+  padding: 0.5rem 0.75rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+}
+
+/*
+ * Focus ring: 3px ivory with a 2px gap that shows the dark surround, giving a
+ * dark inner ring. Ivory on ink is about 14:1; on brass buttons the ring sits
+ * outside the button, against the dark surround.
+ */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+canvas:focus-visible,
+[tabindex='0']:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Replay viewer (task 12.2). DOM order is visual order: no `order`.   */
+/* ------------------------------------------------------------------ */
+
+/* The replay needs more width than the play screen. */
+main:has(#viewer-host:not([hidden])) {
+  max-width: 1280px;
+}
+
+#viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+#viewer > * {
+  min-width: 0;
+}
+
+/* Header strip: run select, actions and run metadata. */
+#viewer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--ink-line);
+  border-left: 4px solid var(--brass);
+  border-radius: 4px;
+}
+
+#viewer-header h2 {
+  flex: 1 0 100%;
+}
+
+#viewer-header label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+#viewer-header select {
+  max-width: 100%;
+}
+
+#viewer-meta,
+#viewer-notice:not(:empty) {
+  flex: 1 0 100%;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+  overflow-wrap: anywhere;
+}
+
+#viewer-notice:empty {
+  display: none;
+}
+
+/* Comparison controls (Requirement 15). */
+#viewer-ghost-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.5rem;
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+}
+
+/* Image row: the ghost switch on top, then the Original view and the plan. */
+#viewer-image-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+#viewer-image-row > * {
+  min-width: 0;
+}
+
+#viewer-ghost-select .ghost-name {
+  color: var(--brass-bright);
+}
+
+#viewer-ghost-select .ghost-detail {
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+}
+
+#viewer-ghost-select input[type='radio']:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+#viewer-ghost-select > legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+  color: var(--brass-bright);
+}
+
+#viewer-ghost-select .ghost-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--target);
+  overflow-wrap: anywhere;
+}
+
+#viewer-ghost-select input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  accent-color: var(--brass);
+}
+
+#viewer-legend:not([hidden]) {
+  margin: 0;
+  padding: 0.4rem 0.75rem 0.4rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Unavailable playback: prominent but calm (amber, not red). */
+#viewer-unavailable:not([hidden]) {
+  flex: 1 0 100%;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--ivory);
+  background: rgb(176 141 74 / 0.18);
+  border: 2px solid var(--brass-bright);
+  border-radius: 4px;
+}
+
+/* Titled regions. */
+.region {
+  padding: 0.5rem 0.75rem 0.75rem;
+  background: var(--ink-raised);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.region > h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brass-bright);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+#viewer-original,
+#viewer-plan {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  border-radius: 2px;
+}
+
+#viewer-original {
+  aspect-ratio: 16 / 9;
+  border-color: var(--brass);
+}
+
+#viewer-plan {
+  aspect-ratio: 32 / 9;
+  border-color: var(--ghost);
+}
+
+#viewer-build,
+#viewer-plan-note {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+  overflow-wrap: anywhere;
+}
+
+#viewer-region-plan > h3 {
+  color: var(--ghost);
+}
+
+/* Timeline: time controls, then marker chips. */
+#viewer-region-timeline {
+  background: var(--ink-panel);
+}
+
+#viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+#viewer-controls label[for='viewer-tick'] {
+  display: flex;
+  flex: 1 1 16rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-family: var(--font-mono);
+}
+
+#viewer-controls input[type='range'] {
+  flex: 1 1 auto;
+  min-width: 8rem;
+  height: var(--target);
+  margin: 0;
+}
+
+#viewer-controls input[type='range']::-webkit-slider-runnable-track {
+  height: 10px;
+  background: var(--ink-line);
+  border-radius: 5px;
+}
+
+#viewer-controls input[type='range']::-moz-range-track {
+  height: 10px;
+  background: var(--ink-line);
+  border-radius: 5px;
+}
+
+#viewer-controls input[type='range']::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -7px;
+}
+
+#viewer-controls input[type='range']::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+}
+
+#viewer-tick-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#viewer-tick-input {
+  width: 6rem;
+  font-family: var(--font-mono);
+}
+
+#viewer-tick-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+
+#viewer-error:not(:empty) {
+  padding: 0.4rem 0.6rem;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  background: rgb(255 159 147 / 0.08);
+}
+
+#viewer-error:empty {
+  display: none;
+}
+
+#viewer-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#viewer-timeline:empty {
+  display: none;
+}
+
+.marker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.marker-row > span {
+  min-width: 7rem;
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+}
+
+button.marker {
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  background: var(--ink);
+}
+
+/* Door: brass, squared chip, triangle glyph. */
+button.marker-door {
+  color: var(--brass-bright);
+  border: 2px solid var(--brass);
+  border-radius: 2px;
+}
+
+/* Key drawing change: ghost blue, pill chip, diamond glyph, dashed edge. */
+button.marker-key {
+  color: var(--ghost);
+  border: 2px dashed var(--ghost);
+  border-radius: 999px;
+}
+
+button.marker-door:hover:not(:disabled) {
+  border-color: var(--brass-bright);
+}
+
+button.marker-key:hover:not(:disabled) {
+  border-color: var(--ivory);
+}
+
+/* Selected tick: filled chip, bold text and an underline (not colour alone). */
+button.marker.is-selected {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-style: solid;
+}
+
+button.marker-door.is-selected {
+  background: var(--brass);
+  color: var(--ink);
+}
+
+button.marker-key.is-selected {
+  background: var(--ghost);
+  color: var(--ink);
+}
+
+/* Inspector: field-notebook page. */
+#viewer-region-inspector {
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: var(--brass);
+  border-left: 6px double var(--brass);
+}
+
+#viewer-region-inspector > h3 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  border-bottom: 1px solid #8a7a52;
+}
+
+#viewer-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  background: repeating-linear-gradient(to bottom, transparent 0 1.9rem, rgb(15 17 23 / 0.12) 1.9rem calc(1.9rem + 1px));
+  border: 1px solid #8a7a52;
+  border-radius: 2px;
+}
+
+#viewer-inspector p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.9rem;
+  overflow-wrap: anywhere;
+}
+
+#viewer-inspector .tick-line {
+  font-weight: 700;
+}
+
+/* Drawing state and the collected fact are two separate lines. */
+#viewer-inspector .key-drawing-line {
+  border-left: 4px solid #1d4f78;
+  padding-left: 0.5rem;
+}
+
+#viewer-inspector .key-collection-line {
+  border-left: 4px solid #6b4f12;
+  padding-left: 0.5rem;
+}
+
+#viewer-inspector .inspector-caveat {
+  margin-top: 0.25rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+#viewer-self-play-note {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: #3d3520;
+}
+
+/* Inspector is on an ivory page: use a dark ring that still reads on it. */
+#viewer-inspector:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--ivory);
+}
+
+/* Laptop and wider: side-by-side views, then the Timeline in normal flow below them. */
+@media (min-width: 1024px) {
+  main:has(#viewer-host:not([hidden])) {
+    max-width: 1400px;
+    padding-inline: 0.5rem;
+  }
+
+  #viewer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  #viewer-header,
+  #viewer-image-row,
+  #viewer-region-timeline,
+  #viewer-region-inspector,
+  #viewer-region-files {
+    grid-column: 1 / -1;
+  }
+
+  #viewer-image-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tighter side padding so each canvas stays about 480px or wider at 1024px. */
+  #viewer-region-original,
+  #viewer-region-plan {
+    padding-inline: 0.5rem;
+  }
+
+  #viewer-original,
+  #viewer-plan {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+}
+
+/*
+ * Short laptop screens: let the whole Original view fit the viewport when it can
+ * (width follows the available height at 16:9), never below 480px wide. If it
+ * cannot fit, the page scrolls. Nothing is clipped and the Timeline is not sticky.
+ */
+@media (min-width: 1024px) and (max-height: 820px) {
+  /* Leaves room above for the page title and run identity, and below for the scrub, play and step controls. */
+  #viewer-original {
+    max-width: max(480px, calc((100vh - 23rem) * 16 / 9));
+  }
+}
+/* Phones: one column, DOM order, 44px targets, wrapping controls. */
+@media (max-width: 639px) {
+  main {
+    padding: 0.5rem;
+  }
+
+  #viewer-controls > button,
+  #viewer-tick-form > button,
+  button.marker {
+    min-height: var(--target);
+    min-width: var(--target);
+  }
+
+  #viewer-controls label[for='viewer-tick'] {
+    flex-basis: 100%;
+  }
+
+  #viewer-tick-form,
+  #viewer-tick-form input {
+    flex: 1 1 auto;
+  }
+
+  .marker-row > span {
+    flex: 1 0 100%;
+  }
+}
+
+#viewer-shared-location[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#viewer-shared-reason,
+#viewer-compare-note,
+#viewer-shared-status {
+  margin: 0.25rem 0;
+}
+
+/* Scripted examples banner: border and text carry the meaning, colour is only a reinforcement. */
+.examples-banner {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--brass-bright);
+  border-left-width: 8px;
+  border-radius: 4px;
+  background: var(--ink-panel);
+  color: var(--ivory);
+  font-weight: 600;
+}
+.examples-banner::before {
+  content: 'Note: ';
+  color: var(--ghost);
+}
+
+/*
+ * Scripted examples: the first screen is the paired original views. The frames come first; the file hints,
+ * run metadata and shared-location text are tucked away on this screen (they remain in the DOM and below).
+ * Controls and the timeline stay below the pair in DOM and visual order.
+ */
+#viewer-pair-status {
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+#viewer-pair-status.is-warning {
+  color: var(--ivory);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--brass-bright);
+  border-radius: 4px;
+}
+
+#viewer-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+.pair-figure {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+
+/* The selected ghost is marked by a solid brass border and by the words "selected for inspection". */
+.pair-figure.is-selected {
+  border-color: var(--brass-bright);
+}
+
+.pair-figure canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  /* Keep both frames and their captions on a short laptop screen. Never narrower than 280px. */
+  max-width: max(280px, calc((100vh - 27rem) * 16 / 9));
+}
+
+.pair-caption {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--ivory-dim);
+  overflow-wrap: anywhere;
+}
+
+.pair-caption .pair-ghost {
+  color: var(--brass-bright);
+}
+
+#viewer.examples-mode #viewer-header {
+  gap: 0.25rem 0.5rem;
+  padding: 0.35rem 0.75rem;
+}
+
+#viewer.examples-mode #viewer-header h2 {
+  flex-basis: auto;
+}
+
+#viewer.examples-mode .examples-banner {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+#viewer.examples-mode #viewer-meta,
+#viewer.examples-mode #viewer-export-hint,
+#viewer.examples-mode #viewer-import-hint,
+#viewer.examples-mode #viewer-import-note,
+#viewer.examples-mode #viewer-shared-status,
+#viewer.examples-mode #viewer-import-status:empty {
+  display: none;
+}
+
+#viewer.examples-mode #viewer-region-pair {
+  padding-top: 0.25rem;
+  padding-bottom: 0.35rem;
+}
+
+@media (max-width: 639px) {
+  #viewer-pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One column: each frame gets the full width. The second frame is below the first. */
+  .pair-figure canvas {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  #viewer-region-pair {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Paired-view heading takes focus on entering the examples (tabindex -1, by script only): always show the ring. */
+#viewer-region-pair-title:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+#viewer-region-pair > #viewer-examples-return {
+  align-self: flex-start;
+}
+
+/* Judge entrance: a title card in the manor-notebook style. */
+#judge-entrance {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem) clamp(1rem, 5vw, 3.25rem);
+  background:
+    radial-gradient(ellipse 60% 45% at 80% 0%, rgb(143 184 216 / 0.12), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 0% 100%, rgb(176 141 74 / 0.12), transparent 70%),
+    var(--ink-raised);
+  border: 3px double var(--brass);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--ink), 0 12px 32px rgb(0 0 0 / 0.55);
+}
+
+#judge-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ghost);
+}
+
+#judge-heading {
+  font-size: clamp(1.6rem, 4.2vw, 2.6rem);
+  letter-spacing: 0.01em;
+  color: var(--ivory);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--brass);
+}
+
+#judge-intro {
+  max-width: 62ch;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--ivory);
+}
+
+#judge-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.judge-action {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+}
+
+.judge-action button {
+  min-height: 3.25rem;
+  font-size: 1.1rem;
+}
+
+.judge-action-note {
+  font-size: 0.92rem;
+  color: var(--ivory-dim);
+}
+
+#judge-local {
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+@media (max-width: 639px) {
+  #judge-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Judge entrance: title beside a static filmstrip of a scripted replay (no animation). */
+#judge-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: center;
+}
+
+#judge-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+#judge-filmstrip {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+#judge-filmstrip-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background: var(--ink);
+  border: 1px solid var(--brass);
+  border-radius: 3px;
+}
+
+.judge-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 176 / 264;
+  border: 1px solid var(--ink-line);
+}
+
+#judge-filmstrip-caption {
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+}
+
+@media (min-width: 760px) {
+  #judge-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+/* Key-covered shortcut and its before/after view: one recording, two adjacent saved frames.
+   Ghost blue with a dashed edge, distinct from the brass shared-position pair (two recordings). */
+#viewer-transition-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+#viewer-transition-note {
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+}
+
+#viewer-transition-open {
+  border-color: var(--ghost);
+  border-style: dashed;
+}
+
+#viewer-region-transition {
+  border: 1px solid var(--ink-line);
+  border-left: 4px dashed var(--ghost);
+}
+
+#viewer-region-transition > h3 {
+  color: var(--ghost);
+}
+
+#viewer-region-transition-title:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+#viewer-transition-back {
+  align-self: flex-start;
+}
+
+#viewer-transition-meta,
+#viewer-transition-caveat {
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+  overflow-wrap: anywhere;
+}
+
+#viewer-transition-caveat {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+#viewer-transition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+.transition-figure {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.transition-figure canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border: 1px solid var(--ghost);
+  border-radius: 2px;
+}
+
+.transition-caption {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ivory);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  #viewer-region-transition {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  #viewer-transition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Build and room revision under each pair caption (any two runs, not only the scripted examples). */
+.pair-caption .pair-source {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ivory-dim);
+}
+
+#viewer-pair-close {
+  align-self: flex-start;
+}
+
+/* On-screen controls (judge route): beside the room in the controls area, never over the image. */
+#touch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+#touch-toggle {
+  font-size: 0.9rem;
+}
+
+#touch-pad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+#touch-dirs {
+  display: grid;
+  grid-template-columns: repeat(3, 3.25rem);
+  grid-template-rows: repeat(3, 3.25rem);
+  gap: 0.25rem;
+}
+
+#touch-dirs .pad-dir,
+#touch-pickup {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#touch-dirs .pad-dir {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: 1.1rem;
+  color: var(--ivory);
+  border-color: var(--brass);
+}
+
+#touch-dirs .pad-up { grid-column: 2; grid-row: 1; }
+#touch-dirs .pad-left { grid-column: 1; grid-row: 2; }
+#touch-dirs .pad-right { grid-column: 3; grid-row: 2; }
+#touch-dirs .pad-down { grid-column: 2; grid-row: 3; }
+
+/* Held: filled brass and an inset edge, so it is not shown by colour alone. */
+#touch-dirs .pad-dir.is-held {
+  background: var(--brass);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+#touch-pickup {
+  min-height: 3.25rem;
+  min-width: 7rem;
+  font-weight: 600;
+  border-color: var(--brass-bright);
+}
+
+/* Movement reading beside the overhead plan (selected ghost). */
+#viewer-movement-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+#viewer-movement {
+  font-size: 0.9rem;
+  color: var(--ivory);
+  overflow-wrap: anywhere;
+}
+
+/* Judge entrance, secondary path: quieter than the two main choices. */
+#judge-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+#judge-open-recording {
+  min-height: var(--target);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.95rem;
+  background: transparent;
+  border: 1px dashed var(--ivory-dim);
+}
+
+/* Open a recording panel: same card as the entrance, compact contents. */
+#open-recording {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--ink-raised);
+  border: 3px double var(--brass);
+  border-radius: 6px;
+}
+
+#open-recording-heading:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+#open-recording-import-hint,
+#open-recording-consent,
+#open-recording-empty {
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+#open-recording-status:empty {
+  display: none;
+}
+
+#open-recording-status {
+  color: var(--danger);
+}
+
+#open-recording-device {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+#open-recording-device label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#open-recording-select {
+  max-width: 100%;
+}
+
+/* Own-replay first screen: identity, the original frame with its controls, then comparisons and the plan. */
+#viewer-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+#viewer-compare-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink-panel);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+}
+
+#viewer-compare-row label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+#viewer-compare-row select {
+  max-width: 100%;
+}
+
+#viewer-region-original #viewer-controls {
+  padding-top: 0.25rem;
+}
+
+#viewer-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+#viewer-files #viewer-export-hint,
+#viewer-files #viewer-import-hint,
+#viewer-files #viewer-import-note {
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+#viewer-files #viewer-import-status:empty {
+  display: none;
+}
+
+/* Header: compact identity strip. */
+#viewer-header #viewer-ending {
+  font-size: 0.95rem;
+  line-height: 1.5rem; /* whole pixels, so the views below start on a pixel boundary */
+  color: var(--ivory-dim);
+}
+
+@media (max-width: 639px) {
+  /* Phone: smaller step controls so back, play and forward share one row under the frame. */
+  #viewer-region-original #viewer-controls > button {
+    padding: 0.5rem 0.7rem;
+  }
+
+  #viewer-header {
+    gap: 0.35rem 0.5rem;
+  }
+}
+
+/* Save comparison image: secondary, after the paired frames and captions. */
+#viewer-pair-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+#viewer-pair-save-hint,
+#viewer-pair-save-status {
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+}
+
+#viewer-pair-save-status:empty {
+  display: none;
+}
+
+/* Playback position directly under the scrubber: tick and recorded time. */
+#viewer-position {
+  flex: 1 0 100%;
+  margin-top: -0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory);
+}
+
+#viewer-position:empty {
+  display: none;
+}
+
+/* Identical recorded data in a pair: stated in words beside the frames and on each caption. */
+#viewer-pair-same {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+  color: var(--ivory);
+  border: 1px solid var(--ghost);
+  border-left-width: 4px;
+  border-radius: 4px;
+}
+
+.pair-caption .pair-same {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ghost);
+}
+
+#viewer-open-notice {
+  flex: 1 0 100%;
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+/* ------------------------------------------------------------------ */
+/* The Belfry Drop                                                     */
+/* ------------------------------------------------------------------ */
+main:has(#belfry-host) {
+  max-width: 1320px;
+}
+
+#belfry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#belfry-entrance {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-height: min(70vh, 560px);
+  justify-content: flex-end;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 3px double var(--brass);
+  border-radius: 6px;
+  overflow: hidden;
+  /* Shared scenery; the gradient alone is the fallback when the image is missing. */
+  background:
+    linear-gradient(to top, rgb(15 17 23 / 0.92) 0%, rgb(15 17 23 / 0.55) 45%, rgb(15 17 23 / 0.1) 100%),
+    var(--backdrop, none) center / cover no-repeat,
+    linear-gradient(#1b2433, #2c3a49);
+  image-rendering: pixelated;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+}
+
+#belfry-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ghost);
+}
+
+#belfry-title {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  color: var(--ivory);
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+#belfry-intro {
+  max-width: 46ch;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.belfry-actions,
+#belfry-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 760px;
+}
+
+.belfry-action {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  background: rgb(30 35 48 / 0.85);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+}
+
+.belfry-action button {
+  min-height: 3.1rem;
+  font-size: 1.05rem;
+}
+
+#belfry-play-note,
+#belfry-inspect-note,
+#belfry-local,
+#belfry-archive {
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+/* Play */
+#belfry-game {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--brass);
+  border-radius: 2px;
+  image-rendering: pixelated;
+  background: var(--ink);
+}
+
+#belfry-goal {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+}
+
+#belfry-hint {
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+}
+
+#belfry-status:empty {
+  display: none;
+}
+
+#belfry-status {
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.belfry-play-actions,
+#belfry-play-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#belfry-pad-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+#belfry-pad {
+  display: flex;
+  gap: 0.6rem;
+}
+
+#belfry-pad button {
+  min-width: 4rem;
+  min-height: 3.5rem;
+  font-size: 1.15rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-color: var(--brass);
+}
+
+#belfry-pad .is-held {
+  background: var(--brass);
+  color: var(--ink);
+}
+
+#belfry-pad-jump {
+  min-width: 6rem;
+  font-weight: 700;
+}
+
+@media (max-width: 639px) {
+  .belfry-actions,
+  #belfry-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#belfry-camera-tag:not([hidden]) {
+  padding: 0.25rem 0.6rem;
+  border: 2px dashed var(--ghost);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}

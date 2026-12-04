@@ -1,0 +1,5 @@
+Good. Keep the earlier, sized height label. One review comment before anyone plays it.
+
+Your own answer 1 says the diamond and the line caused the first miss on all three runs of your build, and you left them as they were. The next round is the last one, so I want that fixed too. On this build nothing drawn on the roof or between the ring and the roof should read as "targeted", "connected" or "in reach" to a first-time player. It should read as "not yet". How you do that is your call: you have the three notes and the frames (pike 007, rill 006, sedge 010). Keep it small, keep the ring and the green in-reach state as they are, and keep the same constraints as before. Rebuild with `npm run build`. Do not commit.
+
+Tell me what you changed, what the player now sees while a roof is near but not in reach, and what you could not verify.

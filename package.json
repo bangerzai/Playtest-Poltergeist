@@ -1,0 +1,27 @@
+{
+  "name": "playtest-poltergeist",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest --run",
+    "test:replay": "vitest --run tests/replay/",
+    "test:replay:quick": "node scripts/vitest-run.mjs --run tests/replay/quick-seek.test.ts tests/replay/viewer.test.ts tests/replay/timeline-markers.test.ts tests/replay/level-edit-fidelity.test.ts tests/replay/belfry.test.ts tests/replay/lantern.test.ts",
+    "evidence:browser": "node tests/browser/live-replay-evidence.mjs",
+    "evidence:examples": "node tests/browser/examples-journey.mjs",
+    "evidence:layout": "node tests/browser/layout-evidence.mjs",
+    "evidence:import": "node tests/browser/import-evidence.mjs",
+    "evidence:playtest": "node tests/browser/playtest-evidence.mjs"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0",
+    "jsdom": "^31.0.1",
+    "puppeteer-core": "^25.18.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

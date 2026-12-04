@@ -1,0 +1,14 @@
+{
+  "name": "playtest-poltergeist-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read a TideWire touch recording and inspect the evidence for a missed hook.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}

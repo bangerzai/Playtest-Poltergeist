@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "playtest-review": {
+      "command": "node",
+      "args": [
+        "tools/playtest-poltergeist/server.mjs"
+      ]
+    }
+  }
+}

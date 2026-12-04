@@ -1,0 +1,967 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the Vite + TypeScript project with vitest, fast-check and jsdom, the `src/` module folders (`sim`, `render`, `recording`, `replay`, `ui`), and an `index.html` that draws a 640x360 canvas and shows an unsupported message when no 2D context exists": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020029
+      },
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549029131
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795550754637
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795552523295
+      }
+    ],
+    "1.2 Add the npm scripts `test` and `test:replay` (the second runs only the files under `tests/replay/`) and one passing placeholder test so that `node --run test:replay` succeeds": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020605
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795552528681
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795552592867
+      }
+    ],
+    "2.1 Add the room data (viewport 640x360, world 1280x360, key, door leaf poses, door space, exit, vantage point) and `step(state, input)` with movement, wall blocking, the 10-tick door swing, pickup within 1 step and the exit rule": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020651
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795552596263
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795553771047
+      }
+    ],
+    "3.1 Implement `PresentationState` types, `buildScene` and `drawFrame` (leaf drawn after the key), and draw the live game on the canvas with the goal text and tick counter": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020702
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795553779869
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795554182004
+      }
+    ],
+    "3.2 Implement `classifyKey` with an id-buffer rasterizer over `buildScene` output, returning `fully drawn`, `partly drawn`, `fully covered` or `outside the viewport`": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020740
+      },
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795554185420
+      },
+      {
+        "executionId": "422596c9-1a37-4928-868d-b58e5d7104da",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795554706663
+      },
+      {
+        "executionId": "422596c9-1a37-4928-868d-b58e5d7104da",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795554794227
+      }
+    ],
+    "4.1 Implement `Recorder`: one presentation state per tick, events with `seq`, `keyDrawingState` stored while uncollected and `null` after collection, `run_ended` on early end, origin tag from the build mode": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020773
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555078084
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555142042
+      }
+    ],
+    "4.2 Wire the game loop: keyboard movement, pickup, end-run action, goal text, hidden trails during a run, save the finished recording to the store (task 5.2), and show the Haunt my run button within 500 ms of the run ending": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020806
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555235551
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555328563
+      }
+    ],
+    "5.1 Implement the `Recording` types, `serialize`/`parse`, and `validate` with the ranges from Requirement 6, naming the failing field, and rejecting unsupported schema versions": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020857
+      },
+      {
+        "executionId": "422596c9-1a37-4928-868d-b58e5d7104da",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795554801941
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555077445
+      }
+    ],
+    "5.2 Implement the localStorage store, JSON export (no partial file on failure), import, and a bundled fixture recording with a door opening and a key pickup, generated by running the simulation with a scripted input list": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020889
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555145698
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555234622
+      }
+    ],
+    "6.1 Implement `stateAt(recording, tick)`, viewer state (selected tick, playing, step, seek, range errors), the playback timer at 30 Hz stopping at the final tick, and the revision and tick-gap availability checks": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020923
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555236338
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555329309
+      }
+    ],
+    "6.2 Build the viewer UI: overhead plan with full path, one Ghost, revision label, run list entry with run label and origin tag text, Original_View drawn by `drawFrame`, inspector showing the drawing state and the collected fact separately, build id, and the unavailable-playback message": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549020969
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555334549
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555454963
+      }
+    ],
+    "6.3 Add keyboard controls, focus styles, typed-tick input with errors, reduced-motion start, the `Announcer` (deliberate steps, seeks and play/pause/end only), and the focusable inspect text block": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549021004
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555527911
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555691122
+      }
+    ],
+    "7.1 Add timeline markers for door-state changes and key-drawing-state changes (visually distinct), and a seek control that works in both directions, so a user can scrub backward until the key returns to `fully drawn`": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549021056
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555460393
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555527145
+      }
+    ],
+    "8.1 Write a test under `tests/replay/` that runs the fixture scenario live, captures the draw-command log and presentation state at the ticks before and after the door crosses the key, serializes and reloads the recording, seeks forward then backward, and asserts equality with the live captures": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549021090
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555696432
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555749069
+      }
+    ],
+    "9.1 Write the fast-check test for Property 1 under `tests/replay/`: at least 100 sequences of 1 to 100 targets that always include tick 0, the final tick, and ticks adjacent to door-state and key-drawing-state changes; report the failing seed and ordered tick sequence on failure": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549021123
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555752588
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555829225
+      }
+    ],
+    "10. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "cb18e906-0adc-4ec9-96cf-0a37160be8df",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795549021157
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555833096
+      },
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555840401
+      }
+    ],
+    "1. Scaffold the project and get a local build running": [
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795552592917
+      }
+    ],
+    "2. Implement room revision A and the 30 Hz simulation": [
+      {
+        "executionId": "bda4f418-6e79-48be-a1cf-8bd8e6d0f19f",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795553771114
+      }
+    ],
+    "3. Implement the shared renderer and key drawing state": [
+      {
+        "executionId": "422596c9-1a37-4928-868d-b58e5d7104da",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795554794276
+      }
+    ],
+    "5. Implement the recording contract, storage, export and import": [
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555234668
+      }
+    ],
+    "4. Implement the recorder and the playable loop": [
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555328617
+      }
+    ],
+    "7. Implement reverse seeking across the door opening": [
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555527193
+      }
+    ],
+    "6. Implement the Haunt my run viewer": [
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555691172
+      }
+    ],
+    "8. Add the live/replay comparison test (required)": [
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555749116
+      }
+    ],
+    "9. Add the seek-order property test (required)": [
+      {
+        "executionId": "2ebe51d8-d77b-4145-9313-e6b735210f00",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795555829257
+      }
+    ],
+    "11.1 Reviewer mode on the production build and \"unverified self-play\" labeling": [
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556162838
+      },
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556169512
+      },
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556251648
+      }
+    ],
+    "11.2 Build identifier injected at build time on new runs and the fixture": [
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556162892
+      },
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556252234
+      },
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556332721
+      }
+    ],
+    "11.3 Semantic objective text and canvas accessible name": [
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556162954
+      },
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556333202
+      },
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556404207
+      }
+    ],
+    "11.4 Focused tests plus build": [
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556163003
+      },
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556404287
+      },
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556442951
+      }
+    ],
+    "11. Evidence and accessibility fix from the first browser review": [
+      {
+        "executionId": "0d8b8b14-b419-4f11-97c8-603b38ebda74",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795556443015
+      }
+    ],
+    "12.1 Local stylesheet and play screen layout": [
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795557856529
+      },
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795557859987
+      },
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795557931957
+      }
+    ],
+    "12.2 Replay screen grouping and responsive controls": [
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795557856572
+      },
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795557932037
+      },
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558057291
+      }
+    ],
+    "12.3 Affected tests, build and dated HANDOFF line": [
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795557856619
+      },
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558057365
+      },
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558127983
+      }
+    ],
+    "12. Presentation polish for play and replay screens": [
+      {
+        "executionId": "e11a5eac-eea5-4466-bcd1-b6cfd64be16c",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558128025
+      }
+    ],
+    "13.1 Presentation version field, validation and legacy dispatch": [
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558340793
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558341115
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558430182
+      }
+    ],
+    "13.2 Version 2 scene art and silhouette-based key coverage": [
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558340846
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558430866
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558621160
+      }
+    ],
+    "13.3 Wire new runs and the fixture to version 2 and remove on-canvas text for version 2": [
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558340922
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558621882
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558891127
+      }
+    ],
+    "13.4 Focused renderer, coverage and legacy tests plus build": [
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558340983
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558891224
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558996663
+      }
+    ],
+    "13.5 Reconcile HANDOFF.md Crew history": [
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558341034
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795558996745
+      },
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795559034527
+      }
+    ],
+    "13. Illustrated foyer with a versioned presentation path": [
+      {
+        "executionId": "817a8caa-b3fa-4ce7-8e1a-07cb99cd9a0a",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795559034570
+      }
+    ],
+    "14.1 Drive one developer run in an isolated local browser profile, capture live canvas frames before and after the door covers the key, replay the saved recording, compare the Original view at identical ticks, keep tagged PNG pairs and a compact result, then update the handoff and correct design.md layer order": [
+      {
+        "executionId": "a52a2577-7dd3-4fe4-9ddd-49eb2c449d95",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795559719998
+      },
+      {
+        "executionId": "a52a2577-7dd3-4fe4-9ddd-49eb2c449d95",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795559720775
+      },
+      {
+        "executionId": "a52a2577-7dd3-4fe4-9ddd-49eb2c449d95",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795560125044
+      }
+    ],
+    "14. Real-browser live/replay evidence for the one-room loop": [
+      {
+        "executionId": "a52a2577-7dd3-4fe4-9ddd-49eb2c449d95",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795560125135
+      }
+    ],
+    "15.1 Comparison model, compatibility check and shared-location finder (pure, tested)": [
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561566194
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561572633
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561825518
+      }
+    ],
+    "15.2 Second scripted fixture from the real simulator": [
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561566261
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561572692
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561825601
+      }
+    ],
+    "15.3 Comparison UI in the viewer": [
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561566303
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561825722
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795562203328
+      }
+    ],
+    "15.4 Shared-location shortcut, different durations and incompatible revisions": [
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561566357
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795562203858
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795562445379
+      }
+    ],
+    "15.5 Focused regression for run selection and the shared-location observation, plus build": [
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561566417
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795562445496
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795562754080
+      }
+    ],
+    "15.6 Handoff update": [
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795561566459
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795562754184
+      },
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795562832581
+      }
+    ],
+    "15. Two-ghost comparison (Milestone 2)": [
+      {
+        "executionId": "ef2e1389-0180-4b27-bf7a-cef0ba78e4a1",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795562832646
+      }
+    ],
+    "16.1 Compare two scripted examples action and Return to my run (state, focus, labels, origin banner)": [
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563347022
+      },
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563347926
+      },
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563572616
+      }
+    ],
+    "16.2 Single announcement and stale shared-location status": [
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563347087
+      },
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563573036
+      },
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563782765
+      }
+    ],
+    "16.3 Directly affected tests, build and an actual local-browser journey (early end, examples, return)": [
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563347167
+      },
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563782871
+      },
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563982925
+      }
+    ],
+    "16.4 Update the handoff with accurate steps and observed limitations": [
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563347207
+      },
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795563983005
+      },
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795564026478
+      }
+    ],
+    "16. Reachable scripted-example comparison": [
+      {
+        "executionId": "58ad1ed1-a71c-4411-9a32-453a3364ad12",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795564026526
+      }
+    ],
+    "17.1 Timeline in flow and canvas readability at laptop widths": [
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565132207
+      },
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565235405
+      }
+    ],
+    "17.2 Compact ghost switch beside the images and plan labels/legend": [
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565235821
+      },
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565439562
+      }
+    ],
+    "17.3 Unambiguous example-mode labels and tailored Return label": [
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565439888
+      },
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565634270
+      }
+    ],
+    "17.4 Focused tests, build and ordinary-viewport screenshots at 1366x768 and about 1280x924": [
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565634410
+      },
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565837011
+      }
+    ],
+    "17.5 Handoff update": [
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565837085
+      },
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565879992
+      }
+    ],
+    "17. Replay evidence layout fix": [
+      {
+        "executionId": "b451ca1e-aa33-4c04-abc2-37884b654b16",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795565880026
+      }
+    ],
+    "18.1 Post-run JSON file picker (next milestone, do not start with task 17)": [
+      {
+        "executionId": "0cfd831c-478e-453d-b13e-a9e8abde1c5e",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795566837669
+      },
+      {
+        "executionId": "0cfd831c-478e-453d-b13e-a9e8abde1c5e",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795567392071
+      }
+    ],
+    "18. Post-run JSON file picker for sharing playtests (Milestone 3, next; not part of this pass)": [
+      {
+        "executionId": "0cfd831c-478e-453d-b13e-a9e8abde1c5e",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795567392125
+      }
+    ],
+    "19.1 Playtest route, start screen and Begin run": [
+      {
+        "executionId": "5b208f33-47d1-4ae9-ab48-9f4f76a66dfc",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795568802181
+      },
+      {
+        "executionId": "5b208f33-47d1-4ae9-ab48-9f4f76a66dfc",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795568969925
+      }
+    ],
+    "19.2 Shared 3,600-tick limit, ending kinds and the time_limit_reached event": [
+      {
+        "executionId": "5b208f33-47d1-4ae9-ab48-9f4f76a66dfc",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795568970726
+      },
+      {
+        "executionId": "5b208f33-47d1-4ae9-ab48-9f4f76a66dfc",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795569755110
+      }
+    ],
+    "19.3 Focused tests and a scripted local browser check (idle, timeout or early end, reopen)": [
+      {
+        "executionId": "5b208f33-47d1-4ae9-ab48-9f4f76a66dfc",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795569755194
+      },
+      {
+        "executionId": "eb4663ff-680d-45d7-987d-cec3f3a914d3",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795570506591
+      },
+      {
+        "executionId": "eb4663ff-680d-45d7-987d-cec3f3a914d3",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795570867380
+      }
+    ],
+    "19.4 Handoff: facilitator script, verified build, reconcile stale Crew sentences": [
+      {
+        "executionId": "eb4663ff-680d-45d7-987d-cec3f3a914d3",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795570867488
+      },
+      {
+        "executionId": "eb4663ff-680d-45d7-987d-cec3f3a914d3",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795570937927
+      }
+    ],
+    "19. Blind playtest entry (Milestone 4)": [
+      {
+        "executionId": "eb4663ff-680d-45d7-987d-cec3f3a914d3",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795570938076
+      }
+    ],
+    "20.1 Replay quick-check script and project-local save hook (created first)": [
+      {
+        "executionId": "217e32f3-673a-4dfc-955e-cb9aea100d47",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795571104282
+      },
+      {
+        "executionId": "217e32f3-673a-4dfc-955e-cb9aea100d47",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795572219887
+      }
+    ],
+    "20.2 Viewer and welcome wording edits made through the IDE agent file-edit tool (the save matching the hook)": [
+      {
+        "executionId": "217e32f3-673a-4dfc-955e-cb9aea100d47",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795572220057
+      },
+      {
+        "executionId": "217e32f3-673a-4dfc-955e-cb9aea100d47",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795572419994
+      }
+    ],
+    "20.3 Focused tests and build": [
+      {
+        "executionId": "217e32f3-673a-4dfc-955e-cb9aea100d47",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795572419778
+      }
+    ],
+    "20.4 Hook evidence (fired vs configured vs manual) and handoff": [
+      {
+        "executionId": "217e32f3-673a-4dfc-955e-cb9aea100d47",
+        "chatSessionId": "sess_a3486255-3130-4aef-8f98-9639eef7e167",
+        "timestamp": 1795572420079
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "surface": "Kiro CLI 3.6.2, v3",
+  "workspace": "Bangerz/TideWire",
+  "agent": "playtest-reviewer",
+  "session": "sess_3b7523ab-3f21-4735-a9e0-8203e81f713a",
+  "prompt": "Use the installed Playtest Poltergeist Power's compare_touch_runs tool on these six original journals. Use windowGestures 8. Supply one row for each run with exact gesture distance from first eligible miss to first following attachment. Give eligible, attached within eight, and ever attached counts and denominators for each build. Count waits as zero gestures. Do not open existing written reports. Assignments: [{\"arm\": \"original\", \"journal\": \"evidence/gameplay/poltergeist-touch/oak/gestures.json\"}, {\"arm\": \"original\", \"journal\": \"evidence/gameplay/poltergeist-touch/cove/gestures.json\"}, {\"arm\": \"original\", \"journal\": \"evidence/gameplay/poltergeist-touch/reed/gestures.json\"}, {\"arm\": \"revised\", \"journal\": \"evidence/gameplay/poltergeist-touch/wren/gestures.json\"}, {\"arm\": \"revised\", \"journal\": \"evidence/gameplay/poltergeist-touch/lark/gestures.json\"}, {\"arm\": \"revised\", \"journal\": \"evidence/gameplay/poltergeist-touch/fern/gestures.json\"}]",
+  "calls": [
+    {
+      "tool": "Kiro Powers",
+      "input": {
+        "id": "plugin::playtest-poltergeist::skill::review-playtest"
+      }
+    },
+    {
+      "tool": "@playtest-poltergeist/playtest-review/compare_touch_runs",
+      "input": {
+        "recordings": [
+          {
+            "arm": "original",
+            "journal": "evidence/gameplay/poltergeist-touch/oak/gestures.json"
+          },
+          {
+            "arm": "original",
+            "journal": "evidence/gameplay/poltergeist-touch/cove/gestures.json"
+          },
+          {
+            "arm": "original",
+            "journal": "evidence/gameplay/poltergeist-touch/reed/gestures.json"
+          },
+          {
+            "arm": "revised",
+            "journal": "evidence/gameplay/poltergeist-touch/wren/gestures.json"
+          },
+          {
+            "arm": "revised",
+            "journal": "evidence/gameplay/poltergeist-touch/lark/gestures.json"
+          },
+          {
+            "arm": "revised",
+            "journal": "evidence/gameplay/poltergeist-touch/fern/gestures.json"
+          }
+        ],
+        "windowGestures": 8
+      },
+      "result": {
+        "windowGestures": 8,
+        "groups": {
+          "original": {
+            "runs": 3,
+            "eligibleFirstMisses": 3,
+            "observedWithinWindow": 0,
+            "everAttached": 3
+          },
+          "revised": {
+            "runs": 3,
+            "eligibleFirstMisses": 3,
+            "observedWithinWindow": 0,
+            "everAttached": 3
+          }
+        },
+        "recordings": [
+          {
+            "arm": "original",
+            "journal": "evidence/gameplay/poltergeist-touch/oak/gestures.json",
+            "missStep": 9,
+            "nextInputStep": 10,
+            "attachmentStep": 29,
+            "gesturesToRecovery": 16,
+            "gesturesObservedAfterMiss": 24,
+            "observedWithinWindow": false
+          },
+          {
+            "arm": "original",
+            "journal": "evidence/gameplay/poltergeist-touch/cove/gestures.json",
+            "missStep": 6,
+            "nextInputStep": 7,
+            "attachmentStep": 26,
+            "gesturesToRecovery": 19,
+            "gesturesObservedAfterMiss": 26,
+            "observedWithinWindow": false
+          },
+          {
+            "arm": "original",
+            "journal": "evidence/gameplay/poltergeist-touch/reed/gestures.json",
+            "missStep": 8,
+            "nextInputStep": 9,
+            "attachmentStep": 22,
+            "gesturesToRecovery": 14,
+            "gesturesObservedAfterMiss": 20,
+            "observedWithinWindow": false
+          },
+          {
+            "arm": "revised",
+            "journal": "evidence/gameplay/poltergeist-touch/wren/gestures.json",
+            "missStep": 10,
+            "nextInputStep": 11,
+            "attachmentStep": 32,
+            "gesturesToRecovery": 15,
+            "gesturesObservedAfterMiss": 22,
+            "observedWithinWindow": false
+          },
+          {
+            "arm": "revised",
+            "journal": "evidence/gameplay/poltergeist-touch/lark/gestures.json",
+            "missStep": 11,
+            "nextInputStep": 12,
+            "attachmentStep": 36,
+            "gesturesToRecovery": 17,
+            "gesturesObservedAfterMiss": 23,
+            "observedWithinWindow": false
+          },
+          {
+            "arm": "revised",
+            "journal": "evidence/gameplay/poltergeist-touch/fern/gestures.json",
+            "missStep": 10,
+            "nextInputStep": 11,
+            "attachmentStep": 21,
+            "gesturesToRecovery": 10,
+            "gesturesObservedAfterMiss": 24,
+            "observedWithinWindow": false
+          }
+        ]
+      }
+    }
+  ],
+  "answer": "**Window: 8 gestures after the first eligible miss. Waits count as zero gestures.**\n\n| Build | Eligible first misses | Attached within 8 | Ever attached |\n|---|---|---|---|\n| original | 3 of 3 runs | 0 of 3 | 3 of 3 |\n| revised | 3 of 3 runs | 0 of 3 | 3 of 3 |\n\n**Gestures from first eligible miss to first following attachment**\n\n| Run | Build | Miss step | Attachment step | Gestures |\n|---|---|---|---|---|\n| oak | original | 9 | 29 | 16 |\n| cove | original | 6 | 26 | 19 |\n| reed | original | 8 | 22 | 14 |\n| wren | revised | 10 | 32 | 15 |\n| lark | revised | 11 | 36 | 17 |\n| fern | revised | 10 | 21 | 10 |\n\n- **Within the window:** no run in either build attached within 8 gestures. The revised build shows no advantage on this measure.\n- **Gesture distance:** the original runs took 14, 16 and 19 gestures. The revised runs took 10, 15 and 17. fern recovered fastest, but with 3 runs per build and every run outside the window, this doesn't show that the revision speeds recovery.\n- **Not covered:** I didn't open screenshots or written reports, and the comparison tool doesn't return the on-screen feedback. I haven't described what the screen showed or what the pilots intended. For that, run `review_touch_run` on a single journal, fern first."
+}

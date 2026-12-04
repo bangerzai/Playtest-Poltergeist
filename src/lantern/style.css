@@ -1,0 +1,210 @@
+/* The Midnight Archive: ink, aged linen and lantern brass. */
+#lantern {
+  --la-ink: #101814;
+  --la-night: #121e19;
+  --la-panel: #1b2922;
+  --la-line: #405047;
+  --la-parchment: #f1e6cd;
+  --la-parchment-dim: #c4c5b4;
+  --la-lamp: #edc584;
+  --la-lamp-dim: #937952;
+  --la-ward: #a9d9c3;
+  --la-shadow: #827092;
+  --la-warn: #e58f7a;
+  --la-book: 'Baskerville', 'Baskerville Old Face', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  color: var(--la-parchment);
+}
+
+.la-sheet-mark, #la-haunt::before {
+  display: inline-block;
+  width: 0.9em;
+  height: 1.04em;
+  background: radial-gradient(ellipse at 39% 39%, #1b2821 8%, transparent 9%),
+    radial-gradient(ellipse at 65% 40%, #1b2821 7%, transparent 8%),
+    linear-gradient(72deg, #adbaa5 2%, #efe6cd 49%, #d3ddc6 81%, #a4b4a0);
+  border-radius: 49% 50% 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 96% 96%, 80% 85%, 67% 100%, 52% 88%, 36% 99%, 23% 85%, 0 94%, 6% 67%);
+}
+.la-sheet-mark { margin: 0 0.4em 0 0.14em; vertical-align: -0.1em; transform: rotate(-8deg); }
+
+#lantern h2, #lantern h3 { font-family: var(--la-book); color: var(--la-parchment); }
+#lantern button { color: var(--la-parchment); background: #203028; border-color: #626e60; border-radius: 4px; }
+#lantern button:hover:not(:disabled) { background: #304236; border-color: #d7caad; }
+#lantern button.la-primary, #lantern #la-haunt {
+  color: #1c241c;
+  background: var(--la-lamp);
+  border-color: var(--la-lamp);
+  font-weight: 700;
+}
+#lantern button.la-primary:hover:not(:disabled), #lantern #la-haunt:hover:not(:disabled) { background: #f7d79e; color: #16211a; }
+#lantern button.la-alt { border: 2px dashed var(--la-ward); }
+#lantern a { color: var(--la-ward); }
+#lantern :is(a, button, input):focus-visible {
+  outline: 3px solid #ffe4ac; outline-offset: 3px;
+}
+
+/* ---------- play ---------- */
+#la-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  gap: 0.75rem 1rem;
+  align-items: start;
+}
+
+#la-play-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+#la-goal {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+}
+
+#la-layout-tag:not([hidden]) {
+  align-self: flex-start;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.85rem;
+  border: 2px dashed var(--la-ward);
+  border-radius: 4px;
+  color: var(--la-ward);
+}
+
+#la-game {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 13rem);
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: contain;
+  border: 2px solid var(--la-lamp-dim);
+  border-radius: 3px;
+  background: var(--la-ink);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#la-game:focus-visible {
+  outline: 3px solid var(--la-parchment);
+  outline-offset: 2px;
+}
+
+#la-prompt {
+  min-height: 1.6rem;
+  font-weight: 700;
+  color: var(--la-lamp);
+}
+
+#la-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.7rem;
+  background: var(--la-panel);
+  border: 1px solid var(--la-line);
+  border-radius: 4px;
+}
+
+#la-keys {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--la-parchment-dim);
+}
+
+#la-keys kbd {
+  display: inline-block;
+  min-width: 1.6rem;
+  padding: 0 0.3rem;
+  margin-right: 0.2rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--la-parchment);
+  background: var(--la-ink);
+  border: 1px solid var(--la-line);
+  border-radius: 3px;
+}
+
+#la-run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+#la-status:empty {
+  display: none;
+}
+
+#la-status {
+  font-weight: 700;
+}
+
+/* Touch pad: movement cross, lamp turn and open, beside the room, never over it. */
+#la-pad-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+#la-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 3rem) 0.6rem repeat(2, 3.2rem);
+  grid-template-rows: repeat(3, 3rem);
+  gap: 0.25rem;
+}
+
+#la-pad button {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: 1rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-color: var(--la-lamp-dim);
+}
+
+#la-pad .is-held {
+  background: var(--la-lamp);
+  color: var(--la-ink);
+}
+
+#la-pad-up { grid-column: 2; grid-row: 1; }
+#la-pad-left { grid-column: 1; grid-row: 2; }
+#la-pad-right { grid-column: 3; grid-row: 2; }
+#la-pad-down { grid-column: 2; grid-row: 3; }
+#la-pad-ccw { grid-column: 5; grid-row: 1; }
+#la-pad-cw { grid-column: 6; grid-row: 1; }
+#la-pad-open { grid-column: 5 / span 2; grid-row: 2 / span 2; font-weight: 700; }
+
+#la-comparison-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+@media (max-width: 899px) {
+  #la-play { grid-template-columns: minmax(0, 1fr); }
+  #la-game { max-height: none; }
+}
+
+#la-controls-title {
+  display: flex; align-items: center; gap: .65rem;
+  font-size: 1.25rem; font-weight: 400;
+  border-bottom: 1px solid var(--la-line); padding-bottom: .6rem;
+}
+#la-controls-title::before {
+  content: ''; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: #18251e url('/art/sheet-ghost-portrait.webp') center / cover no-repeat;
+  border: 1px solid var(--la-lamp-dim);
+}
+#la-haunt::before { content: ''; vertical-align: -.15em; margin-right: .48em; background-color: #28382c; filter: drop-shadow(0 0 1px #111b13); }
+#la-run-actions:has(#la-haunt:not([hidden])) #la-haunt { order: -1; flex-basis: 100%; }
+#la-side { border-top: 2px solid var(--la-lamp-dim); }

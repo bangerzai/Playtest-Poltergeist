@@ -1,0 +1,203 @@
+[
+  {
+    "name": "Oak",
+    "arm": "original",
+    "totalGestures": 32,
+    "activeMs": 26170,
+    "eligibleMissSteps": [
+      9,
+      16,
+      25,
+      27
+    ],
+    "firstLatchSteps": [
+      29
+    ],
+    "firstMissToLatchGestures": 16,
+    "releaseSteps": [
+      38
+    ],
+    "aboardEnd": 0,
+    "seed": 20261118,
+    "pairedPersona": "Curious explorer",
+    "correctiveCueSteps": [],
+    "inReachUsedAt": null,
+    "evidence": "Original. At step 029 the player named the bright green button and green roof diamond before tapping. Released over the deck on the last gesture.",
+    "stop": "I picked up the cream-roofed bank building and released it fully inside the moving wooden deck. The button changed from Release to Hook, and a green diamond was visible on its roof. I stopped at 32 gestures. I did not see a score or a later frame confirming it stayed aboard."
+  },
+  {
+    "name": "Cove",
+    "arm": "original",
+    "totalGestures": 31,
+    "activeMs": 34790,
+    "eligibleMissSteps": [
+      6,
+      11,
+      22,
+      24
+    ],
+    "firstLatchSteps": [
+      26
+    ],
+    "firstMissToLatchGestures": 19,
+    "releaseSteps": [
+      36
+    ],
+    "aboardEnd": 1,
+    "seed": 20261118,
+    "pairedPersona": "Careful reader",
+    "correctiveCueSteps": [],
+    "inReachUsedAt": null,
+    "evidence": "Original. After a silent tap at the end of a roof, Cove waited for alignment. The central diamond and lit button prompted step 026. Cargo registered aboard after a short wait.",
+    "stop": "Achieved the requested placement. I grabbed the striped bank building when its center and Hook turned green, carried it with Release showing, and released over the barge. After the brief wait the rope end was visibly separate and the building remained on the wooden deck as the tug moved. I did not see a score or separate rescue confirmation."
+  },
+  {
+    "name": "Reed",
+    "arm": "original",
+    "totalGestures": 26,
+    "activeMs": 27340,
+    "eligibleMissSteps": [
+      8,
+      11,
+      20
+    ],
+    "firstLatchSteps": [
+      22
+    ],
+    "firstMissToLatchGestures": 14,
+    "releaseSteps": [
+      30
+    ],
+    "aboardEnd": 1,
+    "seed": 20261118,
+    "pairedPersona": "Goal-focused visual player",
+    "correctiveCueSteps": [],
+    "inReachUsedAt": null,
+    "evidence": "Original. Used the overhead view, then the existing green diamond and green button. Step 022 attached a building. The empty rope and a building aboard were visible after release.",
+    "stop": "I picked up the pale-roofed orange building from the right bank and released it onto the moving barge. After a further look it had tipped over within the deck rim and Hook was available again. I saw no delivery or score message, so my success is judged from the load remaining visibly aboard."
+  },
+  {
+    "name": "Wren",
+    "arm": "revised",
+    "totalGestures": 31,
+    "activeMs": 31380,
+    "eligibleMissSteps": [
+      10,
+      16,
+      18,
+      20,
+      24,
+      26
+    ],
+    "firstLatchSteps": [
+      32
+    ],
+    "firstMissToLatchGestures": 15,
+    "releaseSteps": [
+      43
+    ],
+    "aboardEnd": 1,
+    "seed": 20261118,
+    "pairedPersona": "Curious explorer",
+    "correctiveCueSteps": [
+      {
+        "missStep": 24,
+        "actionStep": 25,
+        "kind": "direct altitude",
+        "control": "Rise"
+      },
+      {
+        "missStep": 26,
+        "actionStep": 27,
+        "kind": "horizontal realignment toward a different roof",
+        "control": "Fly left"
+      }
+    ],
+    "inReachUsedAt": [
+      32
+    ],
+    "evidence": "Read the initial horizontal miss but lowered rather than moving horizontally. On a later miss Wren explicitly read “Raise the hook” and held Rise. At step 032 named the ready message, green button and diamond before the attachment.",
+    "stop": "Achieved the visible goal. The striped-roof shop from the right bank settled upright on the wooden barge and traveled with it while the bank scrolled. Hook is available again, with a green diamond on the roof. I saw no separate score or delivery message."
+  },
+  {
+    "name": "Lark",
+    "arm": "revised",
+    "totalGestures": 32,
+    "activeMs": 39810,
+    "eligibleMissSteps": [
+      11,
+      22,
+      24,
+      30
+    ],
+    "firstLatchSteps": [
+      36
+    ],
+    "firstMissToLatchGestures": 17,
+    "releaseSteps": [
+      43
+    ],
+    "aboardEnd": 0,
+    "seed": 20261118,
+    "pairedPersona": "Careful reader",
+    "correctiveCueSteps": [
+      {
+        "missStep": 11,
+        "actionStep": 12,
+        "kind": "direct altitude",
+        "control": "Lower"
+      },
+      {
+        "missStep": 30,
+        "actionStep": 31,
+        "kind": "direct altitude",
+        "control": "Rise"
+      }
+    ],
+    "inReachUsedAt": [
+      36
+    ],
+    "evidence": "The first miss said “Lower the hook”; the very next action was Lower. A later “Raise the hook” was followed by Rise. Lark explicitly named the ready message, green button and diamond before attaching at step 036.",
+    "stop": "On gesture 32 I released the purple-roofed building over the middle of the moving wooden deck. The final frame shows the tilted building centered inside the corner posts and the control has switched from Release to green Hook with In reach. I saw no delivery score or later settling frame before the gesture budget ended."
+  },
+  {
+    "name": "Fern",
+    "arm": "revised",
+    "totalGestures": 32,
+    "activeMs": 69580,
+    "eligibleMissSteps": [
+      10,
+      15,
+      44
+    ],
+    "firstLatchSteps": [
+      21,
+      46
+    ],
+    "firstMissToLatchGestures": 10,
+    "releaseSteps": [],
+    "aboardEnd": 0,
+    "seed": 20261118,
+    "pairedPersona": "Goal-focused visual player",
+    "correctiveCueSteps": [
+      {
+        "missStep": 15,
+        "actionStep": 16,
+        "kind": "same-roof horizontal realignment after acknowledging miss",
+        "control": "Fly back"
+      },
+      {
+        "missStep": 44,
+        "actionStep": 45,
+        "kind": "indirect attempt to raise the swinging cable, distinct from pressing Rise",
+        "control": "Fly back"
+      }
+    ],
+    "inReachUsedAt": [
+      21,
+      46
+    ],
+    "evidence": "On the first miss Fern abandoned the wave-covered roof. On a later miss Fern flew back to stay with the moving roof. At the last miss Fern explicitly read “Raise the hook” and flew back to swing the line up. The ready prompt then appeared and the next tap attached cargo. The first pickup was lost near the wave, and the second was still attached at the cap.",
+    "stop": "Gesture budget reached. The second green cottage is still attached and hanging at the left rear corner of the moving wooden deck. Release is visible. I did not release it, see it settle, or see a delivery confirmation."
+  }
+]

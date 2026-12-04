@@ -1,0 +1,19 @@
+{
+  "server": {
+    "name": "playtest-poltergeist",
+    "version": "1.0.0"
+  },
+  "tools": [
+    "compare_touch_runs",
+    "read_playtest_frame",
+    "review_touch_run"
+  ],
+  "journal": "evidence/tidewire-touch-study-20261126/lark/gestures.json",
+  "missStep": 11,
+  "nextStep": 12,
+  "nextControl": "Lower",
+  "gesturesToAttachment": 17,
+  "image": "evidence/tidewire-touch-study-20261126/lark/011.jpg",
+  "imageSha256": "41e1a0ca460c45be1d9c9fb5a663210327d6e7094b98f91add6b0f36a6720aec",
+  "missingImageReported": true
+}

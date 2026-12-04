@@ -1,0 +1,16 @@
+Thank you. Now implement your recommendation 6 in this checkout. You are on the branch kiro/hook-drop-marker, made for this change. Read the code before you design anything: src/main.js (the touch HUD, the Hook button, touchAttemptMessage, updateFlightHud, placeTargetMarker), src/rescue.js (the hook, reach and magneticReady), src/style.css and index.html.
+
+What I want the player to be able to see, in the normal touch game (not only the diagnostic entry):
+
+1. A reach marker at the hook tip's landing point, whenever the helicopter carries nothing. It must stay visible on top of roofs, walls and wave foam, so a building or the wave can never hide where the hook is. It turns green exactly when a tap on Hook would attach, using the game's existing ready condition.
+2. Whatever else your review showed the marker needs so that a first-time player can tell how far the hook is from the roof it could pick up, in plan and in height, before they tap. Decide this from the recordings and the code. Keep it to the smallest thing that works.
+3. The missed-tap message that pilots read as being about the helicopter must name the hook instead.
+
+Constraints:
+- Change only what the player can see. Do not change the reach distances, the physics, when a tap attaches, the Hook button's behaviour or whether it is enabled, the level layout, the seed or the timing.
+- Keep window.tidewire.state() and its gameplay fields as they are (action, attachedId, magneticReady, deckCargoCount, hookPosition, pickup.position) and keep the #touch-hook-feedback element. A test driver reads them.
+- No new dependencies. No per-frame allocations in the render loop.
+- Edit the source under src/ and index.html only, then run `npm run build` so the playable build in game/ is refreshed. Do not hand-edit files in game/.
+- Do not commit, push, switch branches or touch files outside this checkout. Do not edit the evidence folder.
+
+When you are done, tell me: which files you changed and why, exactly what the player now sees in each state (out of reach, wrong height, in reach, after a missed tap), anything you chose not to do, and anything you could not verify.

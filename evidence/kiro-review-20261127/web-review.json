@@ -1,0 +1,24 @@
+{
+  "surface": "Kiro Web",
+  "session": "https://app.kiro.dev/session/3f063203-e381-4f8a-b1c0-970b1ca88cf2",
+  "sourceRepository": "Bangerz/TideWire",
+  "baseBranch": "codex/poltergeist-touch-hook",
+  "sourceDirectory": "evidence/gameplay/persona-playtests/canal-kit",
+  "observedFiles": [
+    "inputs.json",
+    "original-052.jpg",
+    "original-053.jpg"
+  ],
+  "pullRequest": "https://github.com/Bangerz/TideWire/pull/1",
+  "head": "1b611c654b8f154068fe249943ee5bccf6ad6ba2",
+  "headBranch": "codex/canal-kit-web-review",
+  "draft": true,
+  "merged": false,
+  "changedFiles": [
+    "evidence/gameplay/persona-playtests/canal-kit/WEB-REVIEW.md"
+  ],
+  "firstReview": "The first pass matched an unlabelled view to the wrong file. The named 052/053 images do not show a purple L-shaped building beneath the helicopter at the Hook press.",
+  "correction": "Kiro opened each source image in a separate named call and revised the same PR. A further edit removed an unsupported statement about screenshot timing relative to touch release.",
+  "verifiedFinding": "Step 052 was a 530 ms wait. Step 053 was a 225 ms touch at (1218, 661) over Hook. The recording stops there. Check whether cargo follows the helicopter one second after release.",
+  "noteAtVerifiedHead": "https://github.com/Bangerz/TideWire/blob/1b611c654b8f154068fe249943ee5bccf6ad6ba2/evidence/gameplay/persona-playtests/canal-kit/WEB-REVIEW.md"
+}
