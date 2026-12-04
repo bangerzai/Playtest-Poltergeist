@@ -44,6 +44,8 @@ The recorder was tried on TideWire, a three.js game, by injecting it into the ru
 
 Kiro’s save hook runs six test files covering replay, seeking and edit fidelity. Its 16 new checks use two saved Archive walks and a scripted Belfry jump. An ordinary model save in Kiro passed 43/43 after two renderer checks needed a longer deadline. [Read the spec](.kiro/specs/playtest-poltergeist/requirements.md) · [Fidelity checks](tests/replay/level-edit-fidelity.test.ts) · [On-save result](evidence/lantern-demo/decision-pass/kiro-hook-verified.txt)
 
+On 4 December Kiro also checked the recorder, which other agents had written. Its 27 properties, written with fast-check, found three faults. Each is fixed, with its smallest failing case kept as a test. A second hook, **Capture check on save**, runs the properties with the other capture tests. It has run from the command line and not yet from a save in the IDE. [What Kiro found](evidence/kiro-features-20261204/recorder-checks/answer-3.md) · [The properties](tests/capture) · [Kiro's review of the sample captures with its own tools](evidence/kiro-capture-review-20261204/answer.md)
+
 ## The Belfry Drop
 
 Open `/?mode=judge&case=belfry` and choose **Play the crossing**. Move with the arrows or A/D, jump with Space, and choose **Haunt my run** to rewind your attempt. Phones have an on-screen pad.
