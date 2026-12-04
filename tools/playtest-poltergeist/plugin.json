@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Review a game's recorded touch playtest, inspect a missed hook on screen and compare recovery across builds.",
   "author": {
-    "name": "Benjamin Pettit"
+    "name": "bangerzai"
   },
   "keywords": [
     "playtest",
