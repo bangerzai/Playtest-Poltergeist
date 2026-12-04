@@ -32,3 +32,6 @@
 }
 .veil-toggle[aria-pressed='true'] { background: var(--ink-panel, #1e2330); border-color: var(--ghost, #8fb8d8); }
 .veil-toggle:focus-visible { outline: 3px solid var(--focus-ring, #efe6d0); outline-offset: 3px; }
+
+/* The toggle is taller than the heading text. Give both headings its height so the two views stay level. */
+.replay-views:has(.veil-toggle) .replay-figure figcaption { min-height: 44px; align-items: center; }
