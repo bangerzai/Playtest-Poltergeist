@@ -455,8 +455,9 @@ function pairViewer() {
 it('leaves the pair viewer ids and text as they were while no set is open', async () => {
   const before = pairViewer();
   expect(before.ids).toEqual(['capture-desk', 'capture-recording', 'capture-file-a', 'capture-summary-a', 'capture-file-b', 'capture-summary-b',
-    'capture-status', 'capture-position-a', 'capture-frame-a', 'capture-position-b', 'capture-frame-b', 'capture-match', 'capture-controls',
-    'capture-play-pause', 'capture-time', 'capture-readout']);
+    // The timeline comes before the pictures, as on every replay screen (.kiro/steering/replay-screens.md).
+    'capture-status', 'capture-controls', 'capture-play-pause', 'capture-time', 'capture-readout',
+    'capture-position-a', 'capture-frame-a', 'capture-position-b', 'capture-frame-b', 'capture-match']);
   expect(before.ids.some(id => id.startsWith('capture-set'))).toBe(false);
   expect(before.parts).toEqual(['replay-heading', 'capture-slots', 'capture-slot capture-set-zone', 'capture-start', 'capture-status',
     'capture-source', 'capture-viewer']);

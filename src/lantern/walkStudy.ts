@@ -72,7 +72,8 @@ export function createWalkStudy(params: URLSearchParams, saved: {value:string;la
   const move=button('study-edit-remounted','Move the sign',()=>selectEdit('remounted'));
   const repeat=button('study-edit-paired','Repeat the sign',()=>selectEdit('paired'));
   edits.append(el('span','study-label','Level edit'), move, repeat, el('span','study-population','6 blind AI playtests'));
-  const choices=el('div','study-findings'); choices.setAttribute('aria-label','Findings on the recorded walks');
+  // The moments row sits directly under the timeline (.kiro/steering/replay-screens.md).
+  const choices=el('div','replay-actions'); choices.id='study-findings'; choices.setAttribute('aria-label','Findings on the recorded walks');
   const clock=el('div');
   const stage=el('div','study-stage');
   const route=el('figure','replay-figure study-route');
@@ -103,7 +104,7 @@ export function createWalkStudy(params: URLSearchParams, saved: {value:string;la
   }
   frameDetails.append(el('summary','','Full views at this frame'),originals);
   all.append(detailsSummary,table);
-  screen.append(head,edits,choices,clock,stage,factText,all,frameDetails);
+  screen.append(head,edits,clock,choices,stage,factText,all,frameDetails);
 
   function draw(tick:number) {
     const walk=walks[selected.name], f:Frame=walk.frames[tick]; currentTick=tick;
@@ -123,7 +124,10 @@ export function createWalkStudy(params: URLSearchParams, saved: {value:string;la
     lens.clearStatus();
     transport=replayTransport('study',walk.frames.length-1,walk.hz,start,[{tick:target,label:finding.title}],draw);
     clock.replaceChildren(transport.element);
-    for(const b of choices.querySelectorAll<HTMLButtonElement>('button')) b.setAttribute('aria-pressed',String(b.dataset.person===finding.name));
+    for(const b of choices.querySelectorAll<HTMLButtonElement>('button')) {
+      b.setAttribute('aria-pressed',String(b.dataset.person===finding.name));
+      b.classList.toggle('at-moment',b.dataset.person===finding.name);
+    }
     transport.refresh();
     if(animate) transport.follow(target,lens.reveal);
   }
@@ -134,7 +138,7 @@ export function createWalkStudy(params: URLSearchParams, saved: {value:string;la
     lens.names(['Original sign',editName[next]]);
     choices.replaceChildren();
     for(const f of highlights) {
-      const b=button('study-find-'+f.name.toLowerCase(),f.title,()=>inspect(f,true)); b.dataset.person=f.name;
+      const b=button('study-find-'+f.name.toLowerCase(),f.title,()=>inspect(f,true)); b.dataset.person=f.name; b.className='replay-mark';
       choices.append(b);
     }
     table.replaceChildren();

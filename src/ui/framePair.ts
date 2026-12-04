@@ -47,7 +47,9 @@ export function startFramePair(host: HTMLElement, sample: boolean): void {
     const query = value === 'robin' ? 'lantern&walk=robin' : value === 'archive' ? 'lantern' : value;
     location.assign('?mode=judge&replay=' + query);
   }));
-  const controls = node('div'); controls.className = 'capture-controls';
+  // TideWire's steps are its moments row, first under the heading (.kiro/steering/replay-screens.md). The file inputs are not moments.
+  const controls = node('div'); controls.className = sample ? 'replay-actions' : 'capture-controls';
+  if (sample) controls.setAttribute('aria-label', 'Moments in Nia’s touch inputs');
   const status = node('p'); status.setAttribute('role', 'status');
   const original = 'Original screen', revised = sample ? 'With hook feedback' : 'Revised screen';
   const full = node('details');
@@ -114,7 +116,7 @@ export function startFramePair(host: HTMLElement, sample: boolean): void {
   app.append(desk);
   if (sample) {
     const stepButtons = canalMoments.map(moment => {
-      const b = node('button', moment.label); b.type = 'button'; b.id = 'capture-step-' + moment.step;
+      const b = node('button', moment.label); b.type = 'button'; b.id = 'capture-step-' + moment.step; b.className = 'replay-mark';
       b.onclick = () => { void loadMoment(moment); }; controls.append(b); return b;
     });
     const provenance = node('p', 'These three moments replay Nia’s original touch inputs in both builds.');
@@ -132,7 +134,7 @@ export function startFramePair(host: HTMLElement, sample: boolean): void {
     async function loadMoment(moment: Moment): Promise<void> {
       reset(); const ticket = generation;
       selected = moment; point = moment.step === '034' ? { x: .53, y: .51 } : { x: .89, y: .87 };
-      stepButtons.forEach((b,i) => b.setAttribute('aria-pressed',String(canalMoments[i] === moment)));
+      stepButtons.forEach((b,i) => { b.setAttribute('aria-pressed',String(canalMoments[i] === moment)); b.classList.toggle('at-moment', canalMoments[i] === moment); });
       try {
         const base = import.meta.env.BASE_URL + 'cases/tidewire/';
         const images = await Promise.all([decoded(base + 'old-' + moment.step + '.jpg'), decoded(base + 'new-' + moment.step + '.jpg')]);

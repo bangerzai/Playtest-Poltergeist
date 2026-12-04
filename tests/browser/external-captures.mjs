@@ -16,7 +16,7 @@ try {
   await page.goto(base+'?mode=judge');
   await page.select('#belfry-recording','tidewire');
   await page.waitForSelector('#capture-step-035');
-  const active = step => page.waitForFunction(n=>document.querySelector('.capture-controls + [role=status]')?.textContent.startsWith('Step '+n),{},step);
+  const active = step => page.waitForFunction(n=>document.querySelector('.capture-pair > .replay-actions + [role=status]')?.textContent.startsWith('Step '+n),{},step);
   await active('035');
   const cdp=await page.createCDPSession();
   await cdp.send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:temp});

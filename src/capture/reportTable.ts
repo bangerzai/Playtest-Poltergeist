@@ -17,7 +17,7 @@ export function outlinePreference() {
   };
 }
 
-export function reportTable(a: Build, b: Build | undefined, before: HTMLElement, portrait: string, outlines: ReturnType<typeof outlinePreference>) {
+export function reportTable(a: Build, b: Build | undefined, after: HTMLElement, portrait: string, outlines: ReturnType<typeof outlinePreference>) {
   const names = trackNames(a.capture, b?.capture);
   if (!names.length) return;
   const section = document.createElement('section');
@@ -49,7 +49,7 @@ export function reportTable(a: Build, b: Build | undefined, before: HTMLElement,
   note.textContent = 'From the camera and positions the game reported. A thing is called drawn only where the game also reported what covers it. It shows what was drawn, not what the player noticed.';
   scroll.append(table);
   section.append(toggle, scroll, note);
-  before.before(section);
+  after.after(section);
 
   function column(build: Build, id: string) {
     const { capture } = build;
