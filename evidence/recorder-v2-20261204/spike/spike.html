@@ -1,0 +1,176 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>recorder spike</title>
+<canvas id="game" width="640" height="360"></canvas>
+<script>
+// Spike: can a recorder read a WebGL canvas (no preserveDrawingBuffer) every frame, record it as video
+// through its own 2D canvas with a frame code in the picture, and seek that video to an exact frame?
+const params = new URLSearchParams(location.search);
+const recorderFirst = params.get('order') !== 'gameFirst';
+const seconds = Number(params.get('seconds') || 6);
+const game = document.getElementById('game');
+const gl = game.getContext('webgl', { preserveDrawingBuffer: false, alpha: true });
+let gameFrame = 0;
+
+const W = 320, H = 180, STRIP = 8, BITS = 20, BLOCK = W / BITS;
+const own = document.createElement('canvas'); own.width = W; own.height = H + STRIP;
+const octx = own.getContext('2d');
+const probe = document.createElement('canvas'); probe.width = 8; probe.height = 8;
+const pctx = probe.getContext('2d', { willReadFrequently: true });
+const result = { order: recorderFirst ? 'recorderFirst' : 'gameFirst', rafGrab: { blank: 0, total: 0 }, roGrab: { blank: 0, total: 0 } };
+const frames = [];
+let recording = false, started = false, lastGrab = -Infinity, origin = 0, track = null;
+const LEAD_IN = (1 << BITS) - 1;
+
+function blank() {
+  pctx.clearRect(0, 0, 8, 8);
+  pctx.drawImage(game, 0, 0, 8, 8);
+  const d = pctx.getImageData(0, 0, 8, 8).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] !== 0) return false;
+  return true;
+}
+
+function renderGame() {
+  requestAnimationFrame(renderGame);
+  gl.clearColor((gameFrame % 200) / 200, 0.4, 0.2, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gameFrame++;
+}
+
+const sentinel = document.createElement('div');
+sentinel.style.cssText = 'position:fixed;left:-10px;top:-10px;width:1px;height:1px;contain:strict;pointer-events:none;opacity:0';
+document.body.append(sentinel);
+let flip = false;
+function recorderRaf() {
+  requestAnimationFrame(recorderRaf);
+  if (gameFrame > 2) { result.rafGrab.total++; if (blank()) result.rafGrab.blank++; }
+  flip = !flip;
+  sentinel.style.width = flip ? '2px' : '1px';
+}
+new ResizeObserver(() => {
+  if (gameFrame <= 2) return;
+  result.roGrab.total++;
+  if (blank()) result.roGrab.blank++;
+  if (!recording) return;
+  const t = performance.now() - origin;
+  if (t - lastGrab < 1000 / 30 - 2) return;
+  lastGrab = t;
+  const k = started ? frames.length : LEAD_IN;
+  octx.drawImage(game, 0, 0, W, H);
+  for (let i = 0; i < BITS; i++) {
+    octx.fillStyle = (k >> i) & 1 ? '#fff' : '#000';
+    octx.fillRect(i * BLOCK, H, BLOCK, STRIP);
+  }
+  track.requestFrame();
+  if (started) frames.push(Math.round(t * 10) / 10);
+}).observe(sentinel);
+
+if (recorderFirst) { requestAnimationFrame(recorderRaf); requestAnimationFrame(renderGame); }
+else { requestAnimationFrame(renderGame); requestAnimationFrame(recorderRaf); }
+
+const once = (target, type, ms = 8000) => new Promise((done, fail) => {
+  const timer = setTimeout(() => fail(new Error('timeout waiting for ' + type)), ms);
+  target.addEventListener(type, e => { clearTimeout(timer); done(e); }, { once: true });
+});
+const wait = ms => new Promise(done => setTimeout(done, ms));
+
+async function run() {
+  await wait(500);
+  const stream = own.captureStream(0);
+  track = stream.getVideoTracks()[0];
+  const wanted = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+  const mimeType = wanted.find(m => MediaRecorder.isTypeSupported(m));
+  const rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 1_000_000, videoKeyFrameIntervalDuration: 1000 });
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const startCalled = performance.now();
+  rec.addEventListener('start', () => { result.startEventAfterMs = Math.round(performance.now() - startCalled); started = true; }, { once: true });
+  rec.start(1000);
+  origin = performance.now();
+  recording = true;
+  await wait(seconds * 1000);
+  recording = false;
+  rec.stop();
+  await once(rec, 'stop');
+  const blob = new Blob(chunks, { type: mimeType });
+  Object.assign(result, { mimeType, bytes: blob.size, frames: frames.length, seconds: frames[frames.length - 1] / 1000 });
+
+  const video = document.createElement('video');
+  video.muted = true; video.playsInline = true; video.preload = 'auto';
+  video.src = URL.createObjectURL(blob);
+  document.body.append(video);
+  await once(video, 'loadedmetadata');
+  result.durationAtLoad = String(video.duration);
+  if (!Number.isFinite(video.duration)) {
+    video.currentTime = 1e101;
+    await once(video, 'durationchange').catch(() => {});
+    await wait(100);
+  }
+  result.durationFixed = video.duration;
+  result.seekableEnd = video.seekable.length ? video.seekable.end(video.seekable.length - 1) : null;
+  result.videoSize = [video.videoWidth, video.videoHeight];
+
+  const read = document.createElement('canvas'); read.width = W; read.height = H + STRIP;
+  const rctx = read.getContext('2d', { willReadFrequently: true });
+  function decode() {
+    rctx.drawImage(video, 0, 0, W, H + STRIP);
+    const row = rctx.getImageData(0, H + STRIP / 2, W, 1).data;
+    let k = 0;
+    for (let i = 0; i < BITS; i++) {
+      const x = Math.floor(i * BLOCK + BLOCK / 2) * 4;
+      if (row[x] + row[x + 1] + row[x + 2] > 384) k |= 1 << i;
+    }
+    const mid = rctx.getImageData(W / 2, H / 2, 1, 1).data;
+    return { k, picture: [mid[0], mid[1], mid[2]] };
+  }
+  async function seek(sec) {
+    const started = performance.now();
+    video.currentTime = sec;
+    await once(video, 'seeked');
+    await Promise.race([new Promise(done => video.requestVideoFrameCallback(() => done())), wait(40)]);
+    return performance.now() - started;
+  }
+  let offset = 0;                       // seconds to add to a frame's own time to get its place in the video
+  const half = k => Math.min((frames[Math.min(k + 1, frames.length - 1)] - frames[k]) || 33, 40) / 2000;
+  async function show(k) {
+    let ms = 0, tries = 0, got = -1;
+    while (tries < 5) {
+      tries++;
+      ms += await seek(Math.max(0, frames[k] / 1000 + offset + half(k)));
+      got = decode().k;
+      if (got === k) break;
+      if (got === LEAD_IN) { offset += 0.05; continue; }
+      if (got < 0 || got >= frames.length) break;
+      offset += (frames[k] - frames[got]) / 1000 - 0;      // what we aimed at minus what we got
+      offset = offset;                                     // keep the learned correction for later seeks
+    }
+    return { got, tries, ms };
+  }
+  await seek(0);
+  result.firstFrame = decode().k;
+  const picks = [];
+  for (let i = 0; i < 60; i++) picks.push(Math.floor(Math.random() * frames.length));
+  picks.push(0, 1, frames.length - 2, frames.length - 1);
+  const tries = {}, latency = []; let exact = 0;
+  for (const k of picks) {
+    const r = await show(k);
+    tries[r.tries] = (tries[r.tries] || 0) + 1;
+    if (r.got === k) exact++;
+    latency.push(r.ms);
+  }
+  latency.sort((x, y) => x - y);
+  // Walk every frame in order to count frames the encoder did not keep.
+  let missing = 0; const firstMissing = [];
+  if (frames.length <= 400) for (let k = 0; k < frames.length; k++) {
+    const r = await show(k);
+    if (r.got !== k) { missing++; if (firstMissing.length < 8) firstMissing.push([k, r.got]); }
+  }
+  Object.assign(result, {
+    seeks: picks.length, exact, tries, learnedOffsetMs: Math.round(offset * 1000), missing, firstMissing,
+    seekMs: { median: Math.round(latency[latency.length >> 1]), max: Math.round(latency[latency.length - 1]) },
+    frameGapMs: { min: Math.round(Math.min(...frames.slice(1).map((t, i) => t - frames[i]))), max: Math.round(Math.max(...frames.slice(1).map((t, i) => t - frames[i]))) },
+  });
+  window.__result = result;
+}
+run().catch(err => { result.error = String(err && err.stack || err); window.__result = result; });
+</script>
