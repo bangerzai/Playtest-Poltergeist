@@ -1,16 +1,16 @@
 /* Playtest Poltergeist: haunted manor field notebook. System fonts only. */
 :root {
-  --ink: #0f1117;
-  --ink-raised: #151822;
-  --ink-panel: #1e2330;
-  --ink-line: #3a4156;
-  --ivory: #efe6d0;
-  --ivory-dim: #c9c0aa;
-  --brass: #b08d4a;
-  --brass-bright: #cfa95c;
-  --ghost: #8fb8d8;
-  --danger: #ff9f93;
-  --focus-ring: #efe6d0;
+  --ink: #120f19;
+  --ink-raised: #1c1726;
+  --ink-panel: #282231;
+  --ink-line: #91839e;
+  --ivory: #f5ead7;
+  --ivory-dim: #c9bfd2;
+  --brass: #f59b56;
+  --brass-bright: #ffb77a;
+  --ghost: #b6d795;
+  --danger: #ff9183;
+  --focus-ring: #fff0c9;
   --font-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
@@ -154,7 +154,7 @@ output,
   color: var(--danger);
   border: 1px solid var(--danger);
   border-radius: 4px;
-  background: rgb(255 159 147 / 0.08);
+  background: rgb(255 145 131 / 0.08);
 }
 
 #viewer-error:not(:empty) {
@@ -184,7 +184,7 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: #2a3144;
+  background: #393041;
   border-color: var(--ivory);
 }
 
@@ -194,8 +194,8 @@ button:active:not(:disabled) {
 }
 
 button:disabled {
-  color: #9aa0b0;
-  border-color: var(--ink-line);
+  color: #d9cee1;
+  border-color: #b9a9c5;
   background: var(--ink-raised);
   cursor: not-allowed;
 }
@@ -236,8 +236,8 @@ input:hover:not(:disabled) {
 
 select:disabled,
 input:disabled {
-  color: #9aa0b0;
-  border-color: var(--ink-line);
+  color: #d9cee1;
+  border-color: #b9a9c5;
 }
 
 input[type='range'] {
@@ -410,7 +410,7 @@ main:has(#viewer-host:not([hidden])) {
   padding: 0.75rem 1rem;
   font-weight: 600;
   color: var(--ivory);
-  background: rgb(176 141 74 / 0.18);
+  background: rgb(245 155 86 / 0.18);
   border: 2px solid var(--brass-bright);
   border-radius: 4px;
 }
@@ -541,7 +541,7 @@ main:has(#viewer-host:not([hidden])) {
   color: var(--danger);
   border: 1px solid var(--danger);
   border-radius: 4px;
-  background: rgb(255 159 147 / 0.08);
+  background: rgb(255 145 131 / 0.08);
 }
 
 #viewer-error:empty {
@@ -632,7 +632,7 @@ button.marker-key.is-selected {
   text-transform: none;
   letter-spacing: 0.02em;
   color: var(--ink);
-  border-bottom: 1px solid #8a7a52;
+  border-bottom: 1px solid #877387;
 }
 
 #viewer-inspector {
@@ -641,8 +641,8 @@ button.marker-key.is-selected {
   gap: 0.25rem;
   padding: 0.5rem 0.75rem;
   color: var(--ink);
-  background: repeating-linear-gradient(to bottom, transparent 0 1.9rem, rgb(15 17 23 / 0.12) 1.9rem calc(1.9rem + 1px));
-  border: 1px solid #8a7a52;
+  background: repeating-linear-gradient(to bottom, transparent 0 1.9rem, rgb(18 15 25 / 0.12) 1.9rem calc(1.9rem + 1px));
+  border: 1px solid #877387;
   border-radius: 2px;
 }
 
@@ -660,12 +660,12 @@ button.marker-key.is-selected {
 
 /* Drawing state and the collected fact are two separate lines. */
 #viewer-inspector .key-drawing-line {
-  border-left: 4px solid #1d4f78;
+  border-left: 4px solid #405635;
   padding-left: 0.5rem;
 }
 
 #viewer-inspector .key-collection-line {
-  border-left: 4px solid #6b4f12;
+  border-left: 4px solid #7b401e;
   padding-left: 0.5rem;
 }
 
@@ -680,7 +680,7 @@ button.marker-key.is-selected {
 #viewer-self-play-note {
   font-family: var(--font-serif);
   font-size: 0.9rem;
-  color: #3d3520;
+  color: #463740;
 }
 
 /* Inspector is on an ivory page: use a dark ring that still reads on it. */
@@ -830,7 +830,7 @@ button.marker-key.is-selected {
 
 /* The selected ghost is marked by a solid brass border and by the words "selected for inspection". */
 .pair-figure.is-selected {
-  border-color: var(--brass-bright);
+  border-color: var(--ghost);
 }
 
 .pair-figure canvas {
@@ -924,8 +924,8 @@ button.marker-key.is-selected {
   gap: 0.9rem;
   padding: clamp(1.25rem, 4vw, 2.75rem) clamp(1rem, 5vw, 3.25rem);
   background:
-    radial-gradient(ellipse 60% 45% at 80% 0%, rgb(143 184 216 / 0.12), transparent 70%),
-    radial-gradient(ellipse 70% 60% at 0% 100%, rgb(176 141 74 / 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 80% 0%, rgb(182 215 149 / 0.12), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 0% 100%, rgb(245 155 86 / 0.12), transparent 70%),
     var(--ink-raised);
   border: 3px double var(--brass);
   border-radius: 6px;
@@ -1449,9 +1449,9 @@ main:has(#belfry-host) {
   overflow: hidden;
   /* Shared scenery; the gradient alone is the fallback when the image is missing. */
   background:
-    linear-gradient(to top, rgb(15 17 23 / 0.92) 0%, rgb(15 17 23 / 0.55) 45%, rgb(15 17 23 / 0.1) 100%),
+    linear-gradient(to top, rgb(18 15 25 / 0.92) 0%, rgb(18 15 25 / 0.55) 45%, rgb(18 15 25 / 0.1) 100%),
     var(--backdrop, none) center / cover no-repeat,
-    linear-gradient(#1b2433, #2c3a49);
+    linear-gradient(#292132, #413445);
   image-rendering: pixelated;
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
 }
@@ -1488,7 +1488,7 @@ main:has(#belfry-host) {
   flex-direction: column;
   gap: 0.4rem;
   padding: 0.75rem;
-  background: rgb(30 35 48 / 0.85);
+  background: rgb(40 34 49 / 0.85);
   border: 1px solid var(--ink-line);
   border-radius: 4px;
 }
