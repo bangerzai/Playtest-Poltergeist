@@ -1,0 +1,32 @@
+/* Capture screen: the replay desk's variables and classes, plus the drop zones and the ghost playhead. */
+main:has(.replay-masthead):has(#capture-desk) { max-width: 1392px; padding: 0 clamp(1rem, 3.2vw, 3rem) 2rem; gap: clamp(1.05rem, 2vw, 1.8rem); }
+.capture-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 1.65vw, 1.5rem); }
+.capture-slot { display: grid; gap: .35rem; align-content: start; padding: .75rem .9rem; border: 1px dashed #657463; border-radius: 7px; background: #15261f; color: var(--desk-soft); }
+.capture-slot[data-over=true] { border-color: var(--desk-mint); background: #1b3329; }
+.capture-slot label { display: grid; gap: .35rem; color: var(--desk-linen); font: 400 1.1rem/1.3 Georgia, serif; }
+.capture-slot input { max-width: 100%; color: var(--desk-soft); font: .88rem var(--font-ui); }
+.capture-slot input:disabled { opacity: .55; }
+.capture-summary { margin: 0; font-size: .88rem; line-height: 1.45; }
+.capture-start, .capture-source, .capture-keys { margin: 0; color: var(--desk-soft); font-size: .9rem; }
+.capture-start a { color: var(--desk-mint); text-underline-offset: .23em; }
+.replay-desk .capture-sample { min-height: 36px; margin-left: .4rem; padding: .28rem .75rem; font-size: .88rem; }
+.capture-status { margin: 0; color: var(--desk-brass); min-height: 1.5em; }
+.capture-status:empty { min-height: 0; }
+.capture-viewer { display: grid; gap: clamp(.6rem, 1.2vw, 1rem); }
+.capture-views[data-count="1"] { grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
+.capture-views img { display: block; width: 100%; height: auto; border: 1px solid #596d60; border-radius: 5px; background: #101c19; }
+.capture-views .replay-figure[data-kind=preview] img { border-color: #adac84; }
+.capture-match { margin: 0; color: var(--desk-linen); font: 400 clamp(1rem, 1.4vw, 1.2rem)/1.4 Georgia, serif; }
+.capture-timeline { display: grid; gap: .3rem; }
+.capture-marks { position: relative; min-height: 2.1rem; margin: 0 .8rem; }
+.capture-marks .capture-mark { position: absolute; bottom: 0; transform: translateX(-50%); min-height: 30px; padding: .15rem .55rem; font-size: .8rem; white-space: nowrap; }
+.capture-marks .capture-mark.at-moment { border-color: var(--desk-brass); color: #fff0ce; }
+.capture-track { overflow: visible; }
+.capture-ticks { position: absolute; inset: auto 0 -2px; height: 8px; pointer-events: none; }
+.capture-ticks i { position: absolute; width: 2px; height: 8px; transform: translateX(-50%); background: #a1b99c99; }
+.capture-ticks i[data-kind=key] { background: var(--desk-brass); }
+.capture-ghost { position: absolute; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #9c977a; box-shadow: 0 0 0 2px #1a2a23, 0 0 10px #a6fbd455; object-fit: cover; pointer-events: none; }
+@media (max-width: 720px) {
+  .capture-slots { grid-template-columns: minmax(0, 1fr); }
+  .capture-marks .capture-mark { font-size: .72rem; padding: .1rem .4rem; }
+}

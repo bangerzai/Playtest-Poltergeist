@@ -38,6 +38,9 @@ function start(): void {
     if (activeCase === 'lantern' && (replay === 'frames' || replay === 'tidewire')) {
       import('./ui/framePair').then(({ startFramePair }) => startFramePair(host, replay === 'tidewire'))
         .catch(() => { host.textContent = 'The screenshot comparison slipped my grasp. Reload and I’ll fetch it.'; });
+    } else if (activeCase === 'lantern' && replay === 'capture') {
+      import('./capture/captureDesk').then(({ startCaptureDesk }) => startCaptureDesk(host))
+        .catch(() => { host.textContent = 'The capture screen slipped away from me. Reload and I’ll fetch it.'; });
     } else if (activeCase === 'lantern') startLantern(host, location.search);
     else startBelfry(host, location.search);
     return;

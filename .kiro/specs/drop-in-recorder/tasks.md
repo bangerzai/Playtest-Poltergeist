@@ -1,0 +1,30 @@
+# Tasks: drop-in recorder for other games
+
+- [x] 1. Capture format
+  - `src/capture/format.ts`: types, `parseCapture`, size limit, ghost-voice messages
+  - `src/capture/timeline.ts` and `src/capture/pair.ts`: timeline and pairing arithmetic
+  - Tests: `tests/replay/capture-format.test.ts`, `capture-timeline.test.ts`, `capture-pair.test.ts`
+  - _Requirements: 1, 4.2, 4.3, 4.5, 4.6_
+- [x] 2. Recorder
+  - `tools/poltergeist-recorder/poltergeist-recorder.js`, `.d.ts`, `README.md`
+  - Test: `tests/replay/capture-recorder.test.ts`
+  - _Requirements: 2_
+- [x] 3. Open one capture
+  - `src/capture/captureDesk.ts`, `src/capture/captureDesk.css`
+  - Test: `tests/replay/capture-desk.test.ts`
+  - _Requirements: 3_
+- [x] 4. Pair two builds
+  - Build B slot, side-by-side frames, matching sentence, shape refusal
+  - _Requirements: 4_
+- [x] 5. Find it from the tool
+  - Menu option in `src/ui/replayDesk.ts`, lazy route in `src/main.ts`
+  - _Requirements: 5_
+- [x] 6. A game to try it on
+  - `public/recorder-demo/index.html` and the recorder copy beside it; link from the capture screen
+  - _Requirements: 6_
+- [x]* 7. A sample pair (optional)
+  - `tools/poltergeist-recorder/record-sample.mjs`, `public/captures/demo-a.poltergeist.json`, `demo-b.poltergeist.json`, "Open the sample pair"
+  - _Requirements: 7_
+- [x] 8. Tell people
+  - README section "Use a capture from another game"
+  - _Requirements: 8_
