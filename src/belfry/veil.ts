@@ -23,7 +23,7 @@ export interface VeilPreference {
   set(on: boolean): void;
 }
 
-/** `?veil=0|1` wins; otherwise the stored choice; otherwise on. Storage that throws counts as on. */
+/** `?veil=0|1` wins; otherwise the stored choice; otherwise off. Storage that throws counts as off. */
 export function veilPreference(search: string, storage?: Pick<Storage, 'getItem' | 'setItem'> | null): VeilPreference {
   const store = (): Pick<Storage, 'getItem' | 'setItem'> | null => {
     if (storage !== undefined) return storage;
@@ -39,14 +39,14 @@ export function veilPreference(search: string, storage?: Pick<Storage, 'getItem'
   } catch {
     flag = null;
   }
-  let on = true;
+  let on = false;
   if (flag === '0') on = false;
   else if (flag === '1') on = true;
   else {
     try {
-      on = store()?.getItem(VEIL_KEY) !== '0';
+      on = store()?.getItem(VEIL_KEY) === '1';
     } catch {
-      on = true;
+      on = false;
     }
   }
   const pref: VeilPreference = {

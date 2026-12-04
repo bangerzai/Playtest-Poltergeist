@@ -7,7 +7,7 @@ The map figure holds a `div.veil-stage` (position: relative) that wraps the exis
 ## Module `src/belfry/veil.ts` (stylesheet `veil.css` imported from it)
 
 Pure helpers (tested):
-- `veilPreference(search, storage?)` returns `{ on, set(on) }`. Order: `?veil=0|1`, else the stored `poltergeist.veil` (`"0"` is off), else on. Any storage exception means on. `set` writes the key and swallows errors.
+- `veilPreference(search, storage?)` returns `{ on, set(on) }`. Order: `?veil=0|1`, else the stored `poltergeist.veil` (`"1"` is on), else off. Any storage exception means off. `set` writes the key and swallows errors.
 - `clearRegions(camera, proposed)` returns the map-space rectangles (world x 0.5): the recorded view, and the proposed view minus nothing (the proposed rect is cut with a lighter strength, then the recorded view is cut fully on top).
 - `captionText(on, hasProposed)` gives the caption wording.
 - `driftOffset(ms, w, h)` gives the wrapped drift of the two noise layers.

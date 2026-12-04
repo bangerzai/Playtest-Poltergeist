@@ -20,9 +20,9 @@ As a level designer reviewing a Belfry playtest, I want the part of the map outs
 8. THE overlay SHALL NOT receive pointer events, so the lantern lens and pointer interaction with the map work as before.
 9. THE map SHALL have a caption under it that says in plain words what is veiled, for example "Mist covers what the player's screen did not show at this moment." The caption SHALL NOT describe attention, noticing or intent.
 10. THE screen SHALL have a button labelled "Veil the unseen" near the map's heading, with `aria-pressed` reflecting its state.
-11. THE veil SHALL be on by default.
+11. THE veil SHALL be off by default. (Changed on review, 3 December 2026: the owner asked for the mist to be something the designer turns on.)
 12. WHEN the button is pressed, THE choice SHALL be saved in `localStorage` under `poltergeist.veil`.
-13. IF reading or writing `localStorage` throws, THEN THE veil SHALL be treated as on and the screen SHALL keep working.
+13. IF reading or writing `localStorage` throws, THEN THE veil SHALL be treated as off and the screen SHALL keep working.
 14. WHEN the URL has `?veil=0`, THE veil SHALL start off. WHEN it has `?veil=1`, THE veil SHALL start on. The URL parameter SHALL win over the stored choice.
 15. WHILE `prefers-reduced-motion: reduce` matches, OR the tab is hidden, THE drift SHALL be paused. THE veil SHALL still be drawn at the selected tick.
 16. WHEN the veil is toggled, THE page layout SHALL NOT shift.

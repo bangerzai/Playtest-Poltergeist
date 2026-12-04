@@ -19,8 +19,8 @@ const throwing = {
 };
 
 describe('veil preference', () => {
-  it('is on by default', () => {
-    expect(veilPreference('', memory()).on).toBe(true);
+  it('is off by default', () => {
+    expect(veilPreference('', memory()).on).toBe(false);
   });
   it('reads the stored choice', () => {
     expect(veilPreference('', memory('0')).on).toBe(false);
@@ -32,7 +32,8 @@ describe('veil preference', () => {
   });
   it('ignores other ?veil values', () => {
     expect(veilPreference('?veil=maybe', memory('0')).on).toBe(false);
-    expect(veilPreference('?veil=maybe', memory()).on).toBe(true);
+    expect(veilPreference('?veil=maybe', memory()).on).toBe(false);
+    expect(veilPreference('?veil=maybe', memory('1')).on).toBe(true);
   });
   it('saves the choice under poltergeist.veil', () => {
     const m = memory();
@@ -42,11 +43,11 @@ describe('veil preference', () => {
     pref.set(true);
     expect(m.data.get('poltergeist.veil')).toBe('1');
   });
-  it('treats storage that throws as on and keeps working', () => {
+  it('treats storage that throws as off and keeps working', () => {
     const pref = veilPreference('', throwing);
-    expect(pref.on).toBe(true);
-    expect(() => pref.set(false)).not.toThrow();
     expect(pref.on).toBe(false);
+    expect(() => pref.set(true)).not.toThrow();
+    expect(pref.on).toBe(true);
   });
 });
 
@@ -236,8 +237,12 @@ describe('veil on the Belfry replay screen', () => {
     return host;
   };
 
-  it('is on by default, near the map heading, with the caption under the map', () => {
-    const host = open('?mode=judge');
+  it('is off by default', () => {
+    const host = open('?mode=judge&replay=belfry');
+    expect(host.querySelector('#belfry-veil-toggle')!.getAttribute('aria-pressed')).toBe('false');
+  });
+  it('sits near the map heading when on, with the caption under the map', () => {
+    const host = open('?mode=judge&veil=1');
     const toggle = host.querySelector('#belfry-veil-toggle') as HTMLButtonElement;
     const fig = host.querySelector('#belfry-map-fig')!;
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
@@ -251,7 +256,7 @@ describe('veil on the Belfry replay screen', () => {
     expect(host.querySelector('#belfry-veil-toggle')!.getAttribute('aria-pressed')).toBe('false');
   });
   it('keeps the proposed-camera caption in step with Compare cameras', () => {
-    const host = open('?mode=judge');
+    const host = open('?mode=judge&veil=1');
     const caption = host.querySelector('.veil-caption')!;
     (host.querySelector('#belfry-preview') as HTMLButtonElement).click();
     expect(caption.textContent).toContain('lower camera');
