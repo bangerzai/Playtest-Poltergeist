@@ -1,0 +1,37 @@
+started: 2026-12-04T16:58:02.818Z
+finished: 2026-12-04T16:58:08.589Z
+duration: 5.8s (limit 55s)
+exit status: 0 signal: none spawn error: none
+node: v24.22.1
+hook working-directory drive letter: uppercase
+test files (27): tests/capture/frame-code.property.test.ts tests/capture/frame-seeker.property.test.ts tests/capture/frame-seeker.regression.test.ts tests/capture/next-full-report.property.test.ts tests/capture/next-full-report.regression.test.ts tests/capture/recorder-samples.property.test.ts tests/capture/sample-index.property.test.ts tests/capture/verdict.property.test.ts tests/capture/verdict.regression.test.ts tests/capture/zip-archive.property.test.ts tests/capture/zip-archive.regression.test.ts tests/capture/zip-interop.property.test.ts tests/capture/zip-interop.regression.test.ts tests/replay/capture-desk.test.ts tests/replay/capture-format.test.ts tests/replay/capture-many-runs.test.ts tests/replay/capture-pair.test.ts tests/replay/capture-recorder.test.ts tests/replay/capture-report-desk.test.ts tests/replay/capture-report-format.test.ts tests/replay/capture-report-recorder.test.ts tests/replay/capture-reported.test.ts tests/replay/capture-set-desk.test.ts tests/replay/capture-set-video.test.ts tests/replay/capture-timeline.test.ts tests/replay/capture-video-clip.test.ts tests/replay/capture-video.test.ts
+--- stdout (first lines) ---
+
+ RUN  v5.1.1 C:/Dev/Kiro/Production/pp-worktrees/next
+
+
+ Test Files  27 passed (27)
+      Tests  329 passed (329)
+   Start at  08:58:03
+   Duration  5.33s (environment 54%, tests 22%, import 21%, transform 2%)
+
+Environment  jsdom was created 27 times · 28.31s total, 54% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+--- stdout (last lines) ---
+
+
+ Test Files  27 passed (27)
+      Tests  329 passed (329)
+   Start at  08:58:03
+   Duration  5.33s (environment 54%, tests 22%, import 21%, transform 2%)
+
+Environment  jsdom was created 27 times · 28.31s total, 54% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+--- stderr (first lines) ---
+
