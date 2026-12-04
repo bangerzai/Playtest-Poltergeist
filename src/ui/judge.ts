@@ -4,6 +4,7 @@ import { stateAt } from '../replay';
 import { drawFrame } from '../render/scene';
 import { resolvePresentationVersion } from '../render/version';
 import { roomRevisions } from '../sim/room';
+import { HOME_HREF } from './home';
 
 export interface JudgeEntranceOptions {
   /** "Play the room": the existing play and Haunt my run flow, as a developer-tagged run. */
@@ -22,6 +23,7 @@ export interface JudgeEntrance {
 }
 
 export const JUDGE_HEADING = 'See what the player saw';
+export const JUDGE_BACK_TO_START = 'Back to the start';
 export const JUDGE_INTRO = 'Play a short room, then rewind your run and see exactly what was on screen at any moment.';
 
 /**
@@ -147,7 +149,12 @@ export function buildJudgeEntrance(opts: JudgeEntranceOptions): JudgeEntrance {
     openBtn.addEventListener('click', () => opts.onOpen!());
     openRow.append(openBtn, ' ', note);
   }
-  section.append(top, actions, ...(openBtn ? [openRow] : []), local);
+  // The way out of this earlier case, where the eye is when the three choices are not what the person wanted.
+  const earlier = el('p', 'judge-earlier', 'This is the earlier foyer case. ');
+  const backToStart = el('a', 'judge-back-to-start', JUDGE_BACK_TO_START);
+  backToStart.href = HOME_HREF;
+  earlier.append(backToStart);
+  section.append(top, actions, ...(openBtn ? [openRow] : []), earlier, local);
   section.hidden = true;
 
   return {

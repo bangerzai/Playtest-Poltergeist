@@ -11,6 +11,7 @@ import { BACKDROP_URL, drawFrame, drawMap, loadBackdrop } from './render';
 import type { BelfryInput } from './sim';
 import { isJudgeMode, isPlaytestMode } from '../recording';
 import { startGhostGuide } from '../ui/ghostGuide';
+import { setHomeCurrent } from '../ui/home';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, id = '', text = '', cls = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -92,11 +93,13 @@ export function startBelfry(host: HTMLElement, search: string): void {
   const record = button('belfry-record-run', 'Record a playtest', () => playScreen(0));
   mountReplayMasthead(host, record);
   let cleanup: (() => void) | null = null;
-  const swap = (node: HTMLElement, focus?: HTMLElement | null): void => {
+  /** `atStart`: the scripted replay is the start, so Home is marked as the current page; other screens clear it. */
+  const swap = (node: HTMLElement, focus?: HTMLElement | null, atStart = false): void => {
     cleanup?.();
     cleanup = null;
     app.replaceChildren(node);
     record.hidden = node.id !== 'belfry-replay';
+    setHomeCurrent(atStart);
     focus?.focus();
   };
 
@@ -434,7 +437,7 @@ export function startBelfry(host: HTMLElement, search: string): void {
     views.fold.addEventListener('toggle', () => { if (views.fold.open) transport.refresh(); });
     screen.append(head, transport.element, marks, lens.element, changes, views.row, views.fold, details);
     syncComparison();
-    swap(screen, title);
+    swap(screen, title, kind === 'scripted');
     cleanup = () => { veil.dispose(); transport.dispose(); };
     loadBackdrop(() => { if (screen.isConnected) transport.refresh(); });
     transport.refresh();

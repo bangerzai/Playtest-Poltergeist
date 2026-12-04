@@ -1,0 +1,92 @@
+/* The way back to the start: the name at the top links to ?mode=judge, with a Home link beside it. */
+.home-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-width: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--brass);
+}
+
+/* The bar carries the rule under the name that the <h1> drew before. */
+.home-bar h1 {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* The name looks as it did; only the focus ring shows that it is a link. */
+.home-name {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 0.8rem;
+  border: 1px solid var(--ink-line);
+  border-radius: 5px;
+  color: var(--ghost);
+  font: 600 0.95rem/1 var(--font-ui);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  white-space: nowrap;
+}
+
+.home-link:hover {
+  border-color: #d5c4df;
+}
+
+.home-name:focus-visible,
+.home-link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Already at the start: still readable and focusable, but plainly not a way somewhere else. */
+.home-link[aria-current='page'] {
+  color: var(--ivory-dim);
+  border-style: dashed;
+  text-decoration: none;
+  cursor: default;
+}
+
+/* Replay header: the name and Home on the left; Guide me and the record button stay on the right. */
+.replay-masthead {
+  flex-wrap: wrap;
+  row-gap: 0.35rem;
+}
+
+.replay-masthead .home-bar {
+  gap: 0.75rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.replay-masthead h1 .home-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2em;
+}
+
+.replay-masthead .replay-record {
+  margin-left: auto;
+}
+
+.replay-masthead .ghost-guide-again + .replay-record {
+  margin-left: 0;
+}
+
+/* Phone width: the name and Home keep the first row; Guide me and the record button share the next, on the right. */
+@media (max-width: 720px) {
+  .replay-masthead {
+    padding-bottom: 0.45rem;
+  }
+
+  .replay-masthead:has(.home-bar) .ghost-guide-again {
+    order: 0;
+  }
+}

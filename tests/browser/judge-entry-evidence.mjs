@@ -129,7 +129,12 @@ try {
   const actionsBottom = await page.evaluate(() => Math.round(document.getElementById('judge-inspect-note').getBoundingClientRect().bottom));
   check('laptop: both actions and their notes visible without scrolling', actionsBottom <= 768, actionsBottom);
 
-  // Keyboard: the first two tab stops are the two actions, in order.
+  // Keyboard: the way back to the start comes first (the name, then Home), then the two actions, in order.
+  await tab();
+  const t0a = await state();
+  await tab();
+  const t0b = await state();
+  check('Tab order: the name and Home lead to the start before the actions', t0a.focus?.text === 'Playtest Poltergeist' && t0b.focus?.id === 'home-link', [t0a.focus, t0b.focus]);
   await tab();
   const t1 = await state();
   await tab();

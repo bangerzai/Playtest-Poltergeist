@@ -6,11 +6,14 @@ import { caseFor } from './belfry/route';
 import { roomA } from './sim/room';
 import { startGame, type GameHandle } from './ui/game';
 import { startGhostVoice } from './ui/ghostVoice';
+import { mountHome } from './ui/home';
 import { buildJudgeEntrance } from './ui/judge';
 import { buildOpenRecordingPanel } from './ui/openRecording';
 import { openViewer, type ViewerHandle } from './ui/viewer';
 
 function start(): void {
+  // Before any screen is built, so every screen has the way back to the start.
+  mountHome(location.search);
   startGhostVoice();
   const activeCase = caseFor(location.search);
   if (activeCase !== 'foyer') {

@@ -987,6 +987,22 @@ button.marker-key.is-selected {
   color: var(--ivory-dim);
 }
 
+#judge-earlier {
+  color: var(--ivory-dim);
+}
+
+#judge-back-to-start {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-weight: 600;
+}
+
+#judge-back-to-start:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 @media (max-width: 639px) {
   #judge-actions {
     grid-template-columns: minmax(0, 1fr);

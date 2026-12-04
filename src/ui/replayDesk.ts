@@ -34,7 +34,9 @@ export function recordingPicker(id: string, value: string, saved: Choice[], chan
 export function mountReplayMasthead(host: HTMLElement, record: HTMLButtonElement): void {
   const mast = document.createElement('header');
   mast.className = 'replay-masthead';
-  const name = host.closest('main')?.querySelector('h1');
+  // The name and the Home link beside it (src/ui/home.ts) move together; without Home, the name alone.
+  const main = host.closest('main');
+  const name = main?.querySelector('.home-bar') ?? main?.querySelector('h1');
   if (name) {
     name.before(mast);
     mast.append(name);
