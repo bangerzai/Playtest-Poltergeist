@@ -203,17 +203,19 @@ This goes into Devpost's **Explain how your project meets the main technology re
 
 | Slot | File | Caption |
 | --- | --- | --- |
-| 1 | [rewind-and-compare.gif](evidence/judge-film-20261128/rewind-and-compare.gif) | The ghost rewinds to takeoff. Lower the camera, and the landing appears. |
-| 2 | [belfry-takeoff-cover.jpg](evidence/lantern-demo/belfry-takeoff-cover.jpg) | Same ghost, same takeoff. On the original camera the landing is below the screen. With the camera 100 px lower, its edge is visible. |
-| 3 | [poltergeist-robin-paired-t685.png](evidence/lantern-demo/decision-pass/poltergeist-robin-paired-t685.png) | A pillar's shadow hides the moth sign. A second sign stays lit on the same step of the same walk. |
-| 4 | [cedar-moved.jpg](evidence/lantern-demo/decision-pass/cedar-moved.jpg) | The obvious fix, tried on a second walk. Moving the sign takes away this player's only clear look. |
-| 5 | [poltergeist-tidewire-touch-035.png](evidence/lantern-demo/decision-pass/poltergeist-tidewire-touch-035.png) | Another game, two screenshots of one tap. Before, a silent miss. After, "Move over the roof." |
-| 6 | [kiro-ring-replay.jpg](evidence/judge-film-20261128/kiro-ring-replay.jpg) | One recorded run, replayed on Kiro's build. The house hid the hook. Kiro's ring shows where it is and how far to raise it. |
+| 1 | [rewind-and-compare-20261204.gif](evidence/judge-film-20261128/rewind-and-compare-20261204.gif) | The ghost rewinds to takeoff. Lower the camera, and the landing appears. |
+| 2 | [one-jump-two-cameras-20261204.jpg](evidence/judge-film-20261128/one-jump-two-cameras-20261204.jpg) | Same ghost, same takeoff. On the original camera the landing is below the screen. With the camera 100 px lower, its edge is visible. |
+| 3 | [robin-repeated-screen-20261204.jpg](evidence/lantern-demo/decision-pass/robin-repeated-screen-20261204.jpg) | A pillar's shadow hides the moth sign. A second sign stays lit on the same step of the same walk. |
+| 4 | [cedar-moved-20261204.jpg](evidence/lantern-demo/decision-pass/cedar-moved-20261204.jpg) | The obvious fix, tried on a second walk. Moving the sign takes away this player's only clear look. |
+| 5 | [tidewire-tap-screen-20261204.jpg](evidence/lantern-demo/decision-pass/tidewire-tap-screen-20261204.jpg) | Another game, two screenshots of one tap. Before, a silent miss. After, "Move over the roof." |
+| 6 | [kiro-ring-replay-20261204.jpg](evidence/judge-film-20261128/kiro-ring-replay-20261204.jpg) | One recorded run, replayed on Kiro's build. The house hid the hook. Kiro's ring shows where it is and how far to raise it. |
 | Gallery | [kiro-spec.png](evidence/judge-film-20261128/kiro-spec.png) | Kiro IDE: the spec's level-edit fidelity rule, in Kiro's own spec view. |
 | Gallery | [kiro-hook.png](evidence/judge-film-20261128/kiro-hook.png) | Kiro IDE: the Replay check on save hook, enabled, triggered by File Saved. |
 | Gallery | [hook-receipts.jpg](evidence/judge-film-20261128/hook-receipts.jpg) | Kiro's save hook: 41 of 43 on the first save, 43 of 43 on the next. |
 | Gallery | [kiro-reviewer-and-mcp.png](evidence/judge-film-20261128/kiro-reviewer-and-mcp.png) | Kiro IDE: the custom playtest-reviewer agent names the pilot's next input, Lower. Right: the playtest-review MCP server, connected. |
-| Thumbnail | [decision-cover.jpg](evidence/lantern-demo/decision-pass/decision-cover.jpg) | A recorded playtest is a ghost. Follow it back. |
+| Thumbnail | [decision-cover-20261204.jpg](evidence/lantern-demo/decision-pass/decision-cover-20261204.jpg) | A recorded playtest is a ghost. Follow it back. |
+
+The six story pictures and the thumbnail were retaken on 4 December 2026 in the site's current colours. Slots 1, 2 and 6 and the thumbnail are frames of the film, so they show the 3 December layout; slots 3 to 5 are screenshots of the current build. The earlier pictures are still in the same folders.
 
 ## YouTube draft
 
