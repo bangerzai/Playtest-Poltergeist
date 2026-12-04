@@ -214,7 +214,7 @@ Chapters:
 
 ## Notes
 
-1. The film on YouTube is unlisted: anyone with the link can watch it. The same cut and its captions are in this repository.
+1. The film is public on YouTube. The same cut and its captions are in this repository.
 2. The demo is this repository's build, served by GitHub Pages. Keep both available through the judging period.
 3. TideWire's repository is private, so the TideWire links in [the Kiro review record](evidence/kiro-review-20261127/RESULT.md) do not open for visitors.
 4. Kiro's reach marker is on the TideWire branch `kiro/hook-drop-marker`. Its two commits are in this repository as [a diff](evidence/tidewire-hook-marker-20261128/kiro/hook-drop-marker.diff), beside the [study](evidence/tidewire-hook-marker-20261128/RESULT.md).
