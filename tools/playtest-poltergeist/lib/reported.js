@@ -84,7 +84,8 @@ export function verdictAt(capture         , track             , t        )      
   const visible = onScreen * (1 - covered);
   const drawing = { ...geometry, visible, covered };
   if (covered >= 0.999) return { state: 'fully covered', text: 'covered on screen', ...drawing };
-  if (visible >= 0.999) return { state: 'fully drawn', text: 'on screen', ...drawing };
+  // The 0.1% tolerance is for reported cover only; a rectangle that sticks out of the view is never fully drawn.
+  if (onScreen === 1 && visible >= 0.999) return { state: 'fully drawn', text: 'on screen', ...drawing };
   if (covered) clipped.push('covered');
   return { state: 'partly drawn', text: number(visible * 100) + '% drawn, the rest ' + clipped.join(' and '), ...drawing };
 }
@@ -101,7 +102,8 @@ export function nextFullReport(capture         , track             , t        , 
     const rect = track.samples[j - 1], view = track.space === 'world' ? camera[i - 1] : unitSquare;
     if (!rect || 'gone' in rect || !view) continue;
     const share = onScreenShare(rect, view);
-    if (target === 'fully inside the view' ? share === 1 : rect.covered !== undefined && share * (1 - rect.covered) >= 0.999) return next - t;
+    // As in verdictAt: the 0.1% tolerance is for reported cover only, so fully drawn needs the whole rectangle in view.
+    if (target === 'fully inside the view' ? share === 1 : rect.covered !== undefined && share === 1 && 1 - rect.covered >= 0.999) return next - t;
   }
   return null;
 }
