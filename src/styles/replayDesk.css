@@ -1,10 +1,10 @@
-.capture-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin-top: 1rem; }
+.capture-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
 #lantern .capture-controls button[aria-pressed=true] { background: #354c3b; border-color: #c4b686; color: #fff0ce; box-shadow: inset 0 -2px #c4b686; }
 .capture-controls label, .capture-note { display: grid; gap: .35rem; color: var(--desk-soft); }
 .capture-controls input { max-width: 100%; }
-.capture-note { max-width: 40rem; margin-block: .8rem; }
+.capture-note { max-width: 40rem; }
 .capture-note input { padding: .5rem .65rem; color: var(--desk-linen); border: 1px solid var(--desk-line); background: #13231c; }
-.capture-pair details { margin: 1rem 0; }
+.capture-pair details { margin: 0; }
 .capture-pair summary { cursor: pointer; }
 .capture-pair details p, .capture-source { color: var(--desk-soft); font-size: .9rem; }
 .capture-pair .capture-full { display: block; width: 100%; cursor: crosshair; margin: 0; padding: 0; line-height: 0; }
@@ -23,7 +23,7 @@ body:has(.replay-masthead) {
   color: var(--desk-linen);
 }
 main:has(.replay-masthead):has(#belfry-host, #lantern-host) {
-  max-width: 1392px; padding: 0 clamp(1rem, 3.2vw, 3rem) 2rem; gap: clamp(1.05rem, 2vw, 1.8rem);
+  max-width: clamp(1392px, 84vw, 1600px); padding: 0 clamp(1rem, 3.2vw, 3rem) 2rem; gap: clamp(1.05rem, 2vw, 1.8rem);
 }
 .replay-masthead {
   min-height: clamp(3.8rem, 6.1vw, 5rem); display: flex; align-items: center; justify-content: space-between;
@@ -162,18 +162,26 @@ main:has(.replay-masthead):has(#belfry-host, #lantern-host) {
 .replay-desk button:hover:not(:disabled) { border-color: #b6cfb4; }
 .replay-masthead button:active, .replay-desk button:active { transform: translateY(1px); }
 @media (max-width: 720px) {
+  .replay-desk { grid-template-columns: minmax(0, 1fr); }
+  .capture-controls label { flex: 1 1 16rem; min-width: 0; }
+  .capture-controls input[type=file] { width: 100%; }
+  #lantern .study-edits button { padding-inline: .6rem; }
   .replay-heading { flex-direction: column; align-items: stretch; gap: .7rem; }
   .replay-picker { display: flex; align-items: center; gap: .55rem; }
   .replay-picker select { min-width: 0; flex: 1; }
   .replay-views { grid-template-columns: minmax(0,1fr); }
-  .replay-transport { grid-template-columns: auto minmax(2rem,1fr) auto; grid-template-areas: 'play track sound' 'time time time'; gap: .12rem .55rem; padding: .4rem .55rem; }
+  .replay-transport { grid-template-columns: auto minmax(2rem,1fr) auto; grid-template-areas: 'play track sound' 'play time sound'; gap: .25rem .55rem; padding: .4rem .55rem; }
   .replay-transport .replay-play, #lantern .replay-play { grid-area: play; min-width: 4.5rem; }
-  .replay-track { grid-area: track; }
+  .replay-track { grid-area: track; height: var(--target); }
   .replay-transport output { grid-area: time; text-align: center; font-size: .74rem; }
-  .replay-transport .replay-mute, #lantern .replay-mute { grid-area: sound; min-width: 2rem; font-size: 0; padding: .2rem .15rem .2rem .5rem; }
+  .replay-transport .replay-mute, #lantern .replay-mute { grid-area: sound; min-width: var(--target); font-size: 0; padding: .2rem .15rem .2rem .5rem; }
   .replay-mute::before { margin: 0; }
   .replay-heading p { font-size: .89rem; }
-  .replay-masthead .replay-record { min-height: 36px; padding: .3rem .55rem; font-size: .82rem; }
+  .replay-masthead .replay-record { min-height: var(--target); padding: .3rem .55rem; font-size: .82rem; }
   .replay-masthead h1 .la-sheet-mark { width: 1.3em; height: 1.3em; }
+  .replay-desk .replay-actions { display: grid; grid-template-columns: auto 1fr 1.1fr; gap: .3rem; align-items: stretch; }
+  .replay-desk .replay-actions button { padding-inline: .25rem; }
   .replay-actions .replay-compare { margin-left: 0; }
+  :is(#belfry, #lantern) .replay-desk :is(button, select, summary), #lantern #la-compare, #lantern .study-all td button { min-height: var(--target); }
+  .replay-camera-actions a { display: inline-flex; align-items: center; min-height: var(--target); }
 }
