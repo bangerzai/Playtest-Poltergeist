@@ -66,3 +66,16 @@ main:has(.replay-masthead):has(#capture-desk) { max-width: 1392px; padding: 0 cl
 .capture-map-shade { fill: var(--desk-line); opacity: .47; }
 .capture-trail .trail-future { stroke: var(--desk-soft); stroke-dasharray: 2 4; }
 .capture-map-ghost { clip-path: circle(50%) fill-box; }
+
+/* How to record your own game: closed by default and as quiet as the other folds (Ghost trail, All six walks). */
+.capture-own-game { min-width: 0; margin: 0; border-top: 1px solid var(--desk-line); color: var(--desk-soft); font-size: .9rem; }
+.capture-own-game > :not(summary) { max-width: 48rem; }
+.capture-own-game p, .capture-own-game ol { margin: 0 0 .6rem; line-height: 1.5; }
+.capture-own-game ol { padding-left: 1.4rem; }
+.capture-own-game li + li { margin-top: .45rem; }
+.capture-own-game a { color: var(--desk-mint); text-underline-offset: .23em; }
+.capture-own-game pre { margin: .4rem 0 0; padding: .6rem .75rem; overflow-x: auto; border: 1px solid var(--desk-line); border-radius: 5px; background: #101c19; color: var(--desk-linen); font-size: .82rem; line-height: 1.45; }
+.capture-own-game pre:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .capture-own-game summary { box-sizing: border-box; min-height: var(--target); }
+}

@@ -12,6 +12,7 @@ import type { BelfryInput } from './sim';
 import { isJudgeMode, isPlaytestMode } from '../recording';
 import { startGhostGuide } from '../ui/ghostGuide';
 import { setHomeCurrent } from '../ui/home';
+import { ownGameNote } from '../ui/ownGame';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, id = '', text = '', cls = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -205,6 +206,9 @@ export function startBelfry(host: HTMLElement, search: string): void {
     padWrap.append(toggle, pad);
 
     screen.append(goal, cameraTag, view, hint, padWrap, actions, status);
+    // Last on the screen, after every control: where to read about recording another game.
+    const ownGame = ownGameNote('belfry-own-game', search);
+    if (ownGame) screen.append(ownGame);
     const ctx = ctxOf(view);
     let run: BelfryRun;
     let last: BelfryRecording | null = null;

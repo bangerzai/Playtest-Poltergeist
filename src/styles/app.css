@@ -1607,3 +1607,11 @@ main:has(#belfry-host) {
   border-radius: 4px;
   font-size: 0.9rem;
 }
+
+/* Want to record your own game? See how. The quiet last line of the Belfry and Archive play screens. */
+.own-game-note { margin: 0; font-size: .85rem; color: var(--ivory-dim); }
+.own-game-note a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.own-game-note a:hover { color: var(--ivory); }
+@media (max-width: 720px) {
+  .own-game-note a { display: inline-flex; align-items: center; min-height: var(--target); }
+}

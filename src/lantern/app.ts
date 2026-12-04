@@ -5,6 +5,7 @@
  */
 import './style.css';
 import { mountReplayMasthead, recordingPicker, replayTransport, replayViews } from '../ui/replayDesk';
+import { ownGameNote } from '../ui/ownGame';
 import { advance, H, HZ, initial, nearDoor, scripted, visibility, W, type Frame, type Layout, type Point } from './model';
 import { drawPlan, drawPlayer } from './render';
 import robinRecording from '../../evidence/lantern-persona-20261126/Robin/recording.json';
@@ -249,6 +250,9 @@ export function startLantern(host: HTMLElement, search: string): void {
     const padWrap = el('div', 'la-pad-wrap');
     padWrap.append(padToggle, pad);
     side.append(el('h2', 'la-controls-title', 'Lamp controls'), keys, padWrap, runActions, status);
+    // Last on the screen, after every control: where to read about recording another game.
+    const ownGame = ownGameNote('la-own-game', search);
+    if (ownGame) side.append(ownGame);
     screen.append(main, side);
 
     const ctx = ctxOf(view);

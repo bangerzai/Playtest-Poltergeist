@@ -8,6 +8,7 @@ import { matchMoment, sameShape, shapeMismatch } from './pair';
 import { captureLength, describeCapture, frameIndexAt, occurrence, ordinal, positionText, seconds, stepFrame } from './timeline';
 import { mountReplayMasthead, recordingPicker } from '../ui/replayDesk';
 import { createReplaySound } from '../ui/replaySound';
+import { OWN_GAME_ID } from '../ui/ownGame';
 import './captureDesk.css';
 
 /** Where a capture came from. Files carry no record of who played, so the screen says so. */
@@ -27,6 +28,54 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', classNam
   el.textContent = text;
   if (className) el.className = className;
   return el;
+}
+
+/** The lines a game adds to use the recorder. Every call is declared in public/recorder-demo/poltergeist-recorder.d.ts. */
+export const OWN_GAME_SNIPPET = `import { createRecorder } from './poltergeist-recorder.js';
+
+const canvas = document.querySelector('canvas');
+const recorder = createRecorder(canvas, { game: 'my-game', build: 'a', keyTarget: window });
+
+recorder.start();
+recorder.mark('takeoff');   // at the moment you care about
+await recorder.stop();
+await recorder.save();      // downloads my-game-a.poltergeist.zip (or .json)`;
+
+/** "How to record your own game": closed by default, quiet, after the line that offers the demo game. */
+function ownGameSection(base: string): HTMLDetailsElement {
+  const section = node('details', '', 'capture-own-game');
+  section.id = OWN_GAME_ID;
+  const summary = node('summary', 'How to record your own game');
+  const intro = node('p', 'The recorder is one JavaScript file with no dependencies. It records a browser game’s canvas (2D or WebGL), the pointer events on that canvas, the keys sent to the canvas (or to a keyTarget you choose), and the moments you name. Nothing leaves the browser.');
+  const steps = node('ol');
+  const copyStep = node('li', 'Copy poltergeist-recorder.js beside your game. ');
+  const file = node('a', 'Download poltergeist-recorder.js');
+  file.id = 'capture-own-game-file';
+  file.href = base + 'recorder-demo/poltergeist-recorder.js';
+  file.setAttribute('download', '');
+  copyStep.append(file);
+  const codeStep = node('li', 'Add these lines to the game:');
+  const pre = node('pre');
+  pre.tabIndex = 0; // it scrolls sideways on a phone, so the keyboard can scroll it too
+  pre.setAttribute('aria-label', 'Lines to add to the game');
+  pre.append(node('code', OWN_GAME_SNIPPET));
+  codeStep.append(pre);
+  steps.append(
+    copyStep,
+    codeStep,
+    node('li', 'Play. Saving downloads a .poltergeist.zip file with video, or a .poltergeist.json file with pictures where the browser cannot record video.'),
+    node('li', 'Open the file on this screen. To compare two builds, record each with its own build name and the same mark, then open the second beside the first.'),
+  );
+  const limits = node('p', 'It records only the canvas: no sound, HTML overlays or CSS effects. It has been checked in Chrome only.');
+  const docs = node('a', 'Full instructions on GitHub');
+  docs.id = 'capture-own-game-docs';
+  docs.href = 'https://github.com/bangerzai/Playtest-Poltergeist/blob/main/tools/poltergeist-recorder/README.md';
+  docs.target = '_blank';
+  docs.rel = 'noopener';
+  const docsLine = node('p');
+  docsLine.append(docs);
+  section.append(summary, intro, steps, limits, docsLine);
+  return section;
 }
 
 export interface CaptureDeskHandle {
@@ -96,6 +145,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   const demoLink = node('a', 'Record one in the demo game.');
   demoLink.href = base + 'recorder-demo/index.html?build=a';
   start.append('No capture yet? ', demoLink);
+  const ownGame = ownGameSection(base);
   const status = node('p', '', 'capture-status');
   status.id = 'capture-status';
   status.setAttribute('role', 'status');
@@ -172,8 +222,18 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
 
   const outlines = sharedOutlines(outlinePreference());
   const set = captureSet({ base, before: viewer, outlines, openAs: (slot, run) => { ++loadGeneration; open(slot, run.capture, run.origin, run.name); } });
-  desk.append(head, slots, set.zone, start, status, evidence, viewer);
+  desk.append(head, slots, set.zone, start, ownGame, status, evidence, viewer);
   app.append(desk);
+  // A link to #capture-own-game (from the demo games and the play screens) opens the section and puts focus on it.
+  const showOwnGame = (): void => {
+    if (location.hash !== '#' + OWN_GAME_ID) return;
+    ownGame.open = true;
+    const summary = ownGame.querySelector('summary')!;
+    summary.focus({ preventScroll: true });
+    ownGame.scrollIntoView?.({ block: 'start' }); // jsdom has no scrollIntoView
+  };
+  showOwnGame();
+  addEventListener('hashchange', showOwnGame);
 
   const sound = createReplaySound();
   const opened: [Opened | null, Opened | null] = [null, null];
@@ -479,6 +539,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
       set.destroy();
       release(0); release(1);
       document.removeEventListener('visibilitychange', onVisibility);
+      removeEventListener('hashchange', showOwnGame);
       sound.dispose();
       host.replaceChildren();
     },
