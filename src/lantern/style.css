@@ -189,7 +189,6 @@
 #la-pad-cw { grid-column: 6; grid-row: 1; }
 #la-pad-open { grid-column: 5 / span 2; grid-row: 2 / span 2; font-weight: 700; }
 
-#la-comparison-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
 @media (max-width: 899px) {
   #la-play { grid-template-columns: minmax(0, 1fr); }
   #la-game { max-height: none; }

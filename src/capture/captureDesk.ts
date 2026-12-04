@@ -131,7 +131,8 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   match.hidden = true;
 
   const timeline = node('div', '', 'capture-timeline');
-  const markRow = node('div', '', 'capture-marks');
+  // The moments row sits directly under the timeline (.kiro/steering/replay-screens.md); a pin on the track marks each moment.
+  const markRow = node('div', '', 'replay-actions');
   markRow.setAttribute('role', 'group');
   markRow.setAttribute('aria-label', 'Named moments in build A');
   const transport = node('div', '', 'replay-transport');
@@ -154,7 +155,10 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   ghost.src = base + 'art/sheet-ghost-portrait.webp';
   ghost.alt = '';
   ghost.setAttribute('aria-hidden', 'true');
-  track.append(slider, ticks, ghost);
+  // The same moment pins as replayTransport draws (src/ui/replayDesk.ts), one per mark of build A.
+  const pins = node('span', '', 'replay-pins');
+  pins.setAttribute('aria-hidden', 'true');
+  track.append(slider, ticks, pins, ghost);
   const readout = node('output');
   readout.id = 'capture-readout';
   const mute = node('button', '', 'replay-mute');
@@ -162,8 +166,9 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   mute.setAttribute('aria-label', 'Mute replay sound');
   transport.append(play, track, readout, mute);
   const keys = node('p', 'On the timeline, ← and → step one frame of build A. Home and End go to the start and the end.', 'capture-keys');
-  timeline.append(markRow, transport, keys);
-  viewer.append(views, match, timeline);
+  timeline.append(transport, markRow, keys);
+  // As on every other replay, the timeline and its moments row come before the pictures.
+  viewer.append(timeline, views, match);
 
   const outlines = sharedOutlines(outlinePreference());
   const set = captureSet({ base, before: viewer, outlines, openAs: (slot, run) => { ++loadGeneration; open(slot, run.capture, run.origin, run.name); } });
@@ -184,7 +189,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   let animation: number | null = null;
   let origin = 0;
   let startedAt = 0;
-  let markButtons: { button: HTMLButtonElement; t: number }[] = [];
+  let markButtons: { button: HTMLButtonElement; pin: HTMLElement; t: number }[] = [];
 
   const pct = (t: number): string => (100 * t / Math.max(length, 1)) + '%';
   const at = (t: number): string => `calc(8px + (100% - 16px) * ${t / Math.max(length, 1)})`;
@@ -233,7 +238,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     if (reportsChanged) {
       reports?.remove();
       const build = (slot: Slot) => ({ capture: opened[slot]!.capture, picture: figures[slot].picture, figure: figures[slot].fig });
-      reports = reportTable(build(0), opened[1] ? build(1) : undefined, timeline, ghost.src, outlines);
+      reports = reportTable(build(0), opened[1] ? build(1) : undefined, match, ghost.src, outlines);
       reportsChanged = false;
     }
     slider.value = String(Math.round(time));
@@ -249,7 +254,11 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
       valueText += '. ' + moment.sentence;
     }
     const shownA = frameIndexAt(a.capture, time);
-    for (const mark of markButtons) mark.button.classList.toggle('at-moment', frameIndexAt(a.capture, mark.t) === shownA);
+    for (const mark of markButtons) {
+      const here = frameIndexAt(a.capture, mark.t) === shownA;
+      mark.button.classList.toggle('at-moment', here);
+      mark.pin.classList.toggle('at-moment', here);
+    }
     if (animation === null) slider.setAttribute('aria-valuetext', valueText);
     readout.textContent = seconds(time) + ' / ' + seconds(length);
   }
@@ -332,16 +341,20 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
       const n = occurrence(a.capture.marks, i);
       const button = node('button', mark.label + (n > 1 ? ' ' + n : ''), 'replay-mark capture-mark');
       button.type = 'button';
-      button.style.left = at(mark.t);
       button.setAttribute('aria-label', `Jump to ${n > 1 ? 'the ' + ordinal(n) + ' ' : ''}'${mark.label}' at ${seconds(mark.t)}`);
       button.addEventListener('click', () => {
         seek(mark.t);
         sound.mark();
         status.textContent = sentenceAt(mark.t);
       });
-      return { button, t: mark.t };
+      // .replay-pins is inset 8 px each side, so a share of it matches at() for the ticks and the ghost playhead.
+      const pin = node('i');
+      pin.style.left = pct(mark.t);
+      return { button, pin, t: mark.t };
     });
+    markButtons.sort((x, y) => x.t - y.t);
     markRow.replaceChildren(...markButtons.map(m => m.button));
+    pins.replaceChildren(...markButtons.map(m => m.pin));
     markRow.hidden = markButtons.length === 0;
     time = Math.min(time, length);
   }

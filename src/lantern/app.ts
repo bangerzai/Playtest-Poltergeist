@@ -449,29 +449,31 @@ export function startLantern(host: HTMLElement, search: string): void {
     const playerPanel = figure('la-fig-recorded', 'Player’s view', recorded);
     const previewPanel = figure('la-fig-revised', revised === 'paired' ? 'Preview · second wall mark' : 'Preview · ' + LAYOUT_NAME[revised], preview);
     const views = replayViews('la-views', mapPanel, playerPanel, previewPanel);
-    const comparison = el('div', 'la-comparison-actions');
+    // The moments row (see .kiro/steering/replay-screens.md): moments on the left, the comparison toggle on the right.
+    const comparison = el('div', 'la-comparison-actions', '', 'replay-actions');
+    comparison.setAttribute('aria-label', 'Replay moments and level comparison');
     const toggle = button('la-compare', 'Compare a level change', () => {
       comparing = !comparing;
       syncComparison();
       transport.refresh();
-    });
+    }, 'replay-compare');
     toggle.setAttribute('aria-controls', 'la-fig-revised la-findings');
-    const findings = el('div', 'la-findings');
+    const findings = el('div', 'la-findings', '', 'replay-camera-actions');
     const alternative = original === 'original' ? revised : original;
     const crossing = revealTick(frames, alternative);
     const explanation = el('p', 'la-change-note', alternative === 'paired'
       ? 'The revised level repeats the exit sign on the next wall panel.'
       : 'The revised level moves the exit sign one wall panel to the right.');
-    const jump = button('la-mark-reveal', 'Jump to the blocked sign', () => {
+    const jump = button('la-mark-reveal', 'Blocked sign', () => {
       if (crossing !== null) transport.seek(crossing, true);
-    });
+    }, 'replay-mark');
     jump.hidden = crossing === null;
     const trial = button('la-play-' + alternative, 'Play the changed room', () => playScreen(alternative));
-    findings.append(explanation, jump, trial);
-    comparison.append(toggle, button('la-six-walks', 'Test an edit on six walks', () => void study()), findings);
+    findings.append(explanation, trial, button('la-six-walks', 'Test an edit on six walks', () => void study(), 'replay-next'));
+    comparison.append(jump, toggle);
     const moments = crossing === null ? [] : [{tick: crossing, label: 'Blocked sign'}];
     const transport = replayTransport('la', lastTick, run.hz, initialTick ?? defaultTick, moments, render);
-    screen.append(header, transport.element, comparison, views.row, views.fold);
+    screen.append(header, transport.element, comparison, findings, views.row, views.fold);
 
     const mapCtx = ctxOf(map);
     const recordedCtx = ctxOf(recorded);
@@ -488,6 +490,7 @@ export function startLantern(host: HTMLElement, search: string): void {
       if (mapCtx) drawPlan(mapCtx, f, original, frames);
       if (recordedCtx) drawPlayer(recordedCtx, f, original);
       if (comparing && previewCtx) drawPlayer(previewCtx, f, revised);
+      jump.classList.toggle('at-moment', tick === crossing);
     }
     syncComparison();
     swap(screen);

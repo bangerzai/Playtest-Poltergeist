@@ -18,9 +18,6 @@ main:has(.replay-masthead):has(#capture-desk) { max-width: 1392px; padding: 0 cl
 .capture-views .replay-figure[data-kind=preview] img { border-color: #adac84; }
 .capture-match { margin: 0; color: var(--desk-linen); font: 400 clamp(1rem, 1.4vw, 1.2rem)/1.4 Georgia, serif; }
 .capture-timeline { display: grid; gap: .3rem; }
-.capture-marks { position: relative; min-height: 2.1rem; margin: 0 .8rem; }
-.capture-marks .capture-mark { position: absolute; bottom: 0; transform: translateX(-50%); min-height: 30px; padding: .15rem .55rem; font-size: .8rem; white-space: nowrap; }
-.capture-marks .capture-mark.at-moment { border-color: var(--desk-brass); color: #fff0ce; }
 .capture-track { overflow: visible; }
 .capture-ticks { position: absolute; inset: auto 0 -2px; height: 8px; pointer-events: none; }
 .capture-ticks i { position: absolute; width: 2px; height: 8px; transform: translateX(-50%); background: #a1b99c99; }
@@ -28,7 +25,6 @@ main:has(.replay-masthead):has(#capture-desk) { max-width: 1392px; padding: 0 cl
 .capture-ghost { position: absolute; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid #9c977a; box-shadow: 0 0 0 2px #1a2a23, 0 0 10px #a6fbd455; object-fit: cover; pointer-events: none; }
 @media (max-width: 720px) {
   .capture-slots { grid-template-columns: minmax(0, 1fr); }
-  .capture-marks .capture-mark { font-size: .72rem; padding: .1rem .4rem; }
 }
 
 .capture-video { position: relative; overflow: hidden; width: 100%; border-radius: 5px; background: #101c19; }
