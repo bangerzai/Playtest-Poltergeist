@@ -17,12 +17,13 @@ export function recordingPicker(id: string, value: string, saved: Choice[], chan
     { value: 'belfry', label: 'Belfry · missed jump (scripted)' },
     { value: 'tidewire', label: 'TideWire · missed hook (touch)' },
     { value: 'frames', label: 'Open your own game screenshots…' },
+    { value: 'capture', label: 'Open a capture from your own game…' },
     { value: 'archive', label: 'Archive · pillar crossing (scripted)' },
     ...saved,
   ]) select.add(new Option(choice.label, choice.value));
   select.value = value;
   select.addEventListener('change', () => {
-    if (select.value === 'tidewire' || select.value === 'frames') {
+    if (select.value === 'tidewire' || select.value === 'frames' || select.value === 'capture') {
       location.assign('?mode=judge&replay=' + select.value);
     } else change(select.value);
   });
