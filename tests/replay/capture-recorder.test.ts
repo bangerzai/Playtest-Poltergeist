@@ -34,12 +34,12 @@ afterEach(() => {
 });
 
 describe('poltergeist recorder', () => {
-  it('stores scaled JPEG frames at the requested rate', () => {
+  it('stores scaled JPEG frames at the requested rate', async () => {
     const canvas = gameCanvas();
     const recorder = createRecorder(canvas, { game: 'ledge-hop', build: 'a', fps: 4, maxWidth: 480, quality: 0.5 });
     recorder.start();
     vi.advanceTimersByTime(1000);
-    const capture = recorder.stop();
+    const capture = await recorder.stop();
     expect(capture.size).toEqual({ width: 480, height: 270 });
     expect(capture.frames.map(f => f.t)).toEqual([0, 250, 500, 750, 1000]);
     expect(drawImage).toHaveBeenCalledWith(canvas, 0, 0, 480, 270);
@@ -48,13 +48,13 @@ describe('poltergeist recorder', () => {
     expect(recorder.capture().frames).toHaveLength(5);
   });
 
-  it('keeps a canvas narrower than maxWidth at its own size', () => {
+  it('keeps a canvas narrower than maxWidth at its own size', async () => {
     const recorder = createRecorder(gameCanvas(320, 200), { game: 'g', build: 'b' });
     recorder.start();
-    expect(recorder.stop().size).toEqual({ width: 320, height: 200 });
+    expect((await recorder.stop()).size).toEqual({ width: 320, height: 200 });
   });
 
-  it('records pointer and key events with times and canvas fractions, and named marks', () => {
+  it('records pointer and key events with times and canvas fractions, and named marks', async () => {
     const canvas = gameCanvas();
     const recorder = createRecorder(canvas, { game: 'g', build: 'b' });
     pointer(canvas, 'pointerdown', 0, 0); // before start: ignored
@@ -71,7 +71,7 @@ describe('poltergeist recorder', () => {
     recorder.mark('takeoff');
     recorder.mark('  ');
     canvas.dispatchEvent(new KeyboardEvent('keyup', { key: ' ' }));
-    const capture = recorder.stop();
+    const capture = await recorder.stop();
     expect(capture.inputs).toEqual([
       { t: 100, kind: 'pointerdown', x: 0.25, y: 0.5 },
       { t: 100, kind: 'pointermove', x: 0.271, y: 0.5 },
@@ -84,12 +84,12 @@ describe('poltergeist recorder', () => {
     expect(recorder.capture().marks).toHaveLength(1);
   });
 
-  it('hears keys on another target when asked', () => {
+  it('hears keys on another target when asked', async () => {
     const canvas = gameCanvas();
     const recorder = createRecorder(canvas, { game: 'g', build: 'b', keyTarget: window });
     recorder.start();
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
-    expect(recorder.stop().inputs).toEqual([{ t: 0, kind: 'keydown', key: 'ArrowRight' }]);
+    expect((await recorder.stop()).inputs).toEqual([{ t: 0, kind: 'keydown', key: 'ArrowRight' }]);
   });
 
   it('stops by itself at maxSeconds', () => {

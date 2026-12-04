@@ -86,3 +86,13 @@ Mounted like `startFramePair`: a `section#lantern` inside the lantern host, `mou
 - `tests/replay/capture-pair.test.ts`: shape check, mark matching with occurrences, offsets after a mark, elapsed-time fallback, clamping, sentences.
 - `tests/replay/capture-recorder.test.ts`: the recorder in jsdom with stubbed canvas methods: frames, inputs, marks, auto-stop, tainted canvas, output passes `parseCapture`, and the public copy is identical.
 - `tests/replay/capture-desk.test.ts`: the screen renders, opens a capture, steps with arrows, pairs and refuses mismatched shapes.
+
+## Version 2, added after the jam and written outside Kiro
+
+The automatic scheduler flips a fixed sentinel's width in requestAnimationFrame and samples from its ResizeObserver callback before paint. Calling frame() selects manual sampling. A timer serves environments missing either scheduling API. An 8 × 8 alpha probe checks for blank or tainted input until it sees the first picture.
+
+Video mode records a separate 2D canvas with captureStream(0) and requests one stream frame per grab. An eight-row strip below the even-sized picture identifies the manifest index in twenty bits. The all-ones code covers encoder lead-in. The recorder collects one-second chunks, drains the last paint, waits for the encoder's stop event and computes the ZIP CRC incrementally across chunks.
+
+The stored ZIP contains capture.json followed by video.webm or video.mp4. The reader locates entries through the end record and central directory, slices stored data and streams raw deflate when needed. Version 1 keeps its original JSON representation. Both capture types use the same timestamp timeline and mark-pairing functions.
+
+Each video figure clips the strip and reads its code after a seek. A controller uses the difference between the wanted and decoded frame times to learn an offset, retries up to five times and coalesces outstanding requests. The figure exposes the decoded frame index and whether the seek was exact. It releases the blob URL on replacement or teardown.

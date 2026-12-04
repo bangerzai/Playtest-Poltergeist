@@ -1,12 +1,8 @@
 # Poltergeist recorder
 
-One small ES module that records what a browser game's canvas drew, so Playtest Poltergeist can rewind it with the sheet ghost and pair two builds at the same moment. It has no dependencies and sends nothing over the network: `save()` downloads a file to the player's device.
+Copy `poltergeist-recorder.js` beside your browser game. This dependency-free ES module records the game canvas, inputs and named moments. Open the saved file in the capture screen at `?mode=judge&replay=capture`. Recording, saving and replay all run locally.
 
-Open the file in Poltergeist at `?mode=judge&replay=capture`, or choose **Open a capture from your own game…** in a Recording menu.
-
-## Example
-
-Copy `poltergeist-recorder.js` next to your game and import it.
+## Record a game
 
 ```js
 import { createRecorder } from './poltergeist-recorder.js';
@@ -15,76 +11,78 @@ const canvas = document.querySelector('canvas');
 const recorder = createRecorder(canvas, { game: 'ledge-hop', build: 'a', keyTarget: window });
 
 startButton.onclick = () => recorder.start();
-// In your game, at the moment you care about:
-recorder.mark('takeoff');
-saveButton.onclick = () => { recorder.stop(); recorder.save(); }; // ledge-hop-a.poltergeist.json
+player.onTakeoff = () => recorder.mark('takeoff');
+saveButton.onclick = async () => {
+  await recorder.stop();
+  await recorder.save();
+};
 ```
 
-`public/recorder-demo/index.html` is a complete game that uses it this way.
+`mode: 'auto'` (the default) selects video when the browser has MediaRecorder, canvas captureStream and a supported encoder. It tries VP9 WebM, VP8 WebM, WebM, then MP4. Otherwise it selects frames. Read `recorder.mode` for the selection. Explicit `mode: 'video'` throws at creation if those capabilities are missing. Choose `mode: 'frames'` for version 1 JSON.
+
+| Option | Frames | Video |
+| --- | --- | --- |
+| `fps` | 4 | 30 |
+| `maxSeconds` | 120 | 900 |
+| `maxWidth` | 640 px | 960 px |
+| `quality` | JPEG quality 0.6 | — |
+| `videoBitsPerSecond` | — | 1,000,000 |
+
+`game` defaults to the document title, `build` to `'dev'`. Keys are recorded on the canvas unless you pass another `keyTarget`. Focus the canvas with `tabindex="0"` or use the target your game already listens on. Video picture dimensions are even, with a minimum width of 160 pixels.
+
+### WebGL
+
+The recorder normally reads the canvas after the game's animation callbacks, in a resize observation before paint. On browsers without both APIs it samples on a timer. The WebGL demo in `public/recorder-demo/webgl.html` uses the automatic path with the default WebGL context settings.
+
+For an engine that presents at a different time, call `frame()` immediately after each completed draw. The first call switches this recorder to manual sampling, including subsequent sessions. The recorder still respects `fps`.
+
+```js
+const gl = canvas.getContext('webgl');
+const recorder = createRecorder(canvas, { game: 'my-game', build: 'b' });
+
+function render(time) {
+  drawScene(gl, time);
+  recorder.frame();
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+```
+
+A WebGL canvas can only be read in a frame the game drew. In a frame it did not draw (a paused game, a menu that renders once), the read comes back empty. In video mode the recorder keeps the last picture through those frames, which is what the player still sees. A game whose canvas has see-through parts is wiped before each draw instead; the recorder works that out from the first picture, or pass `transparent: true` or `false` to say so.
+
+If every frame is empty or black for two seconds, the recorder sets `recorder.warning`, logs it once and keeps recording, because a game can also be showing nothing. The warning clears when a picture appears. A game that was already paused when recording started stays empty until it draws again; to record it from the first moment, create the context with `preserveDrawingBuffer: true`. If the game was drawing a moving picture, call `frame()` after each draw. A tainted canvas also stops recording. Serve textures and images from the same origin, or use CORS headers and `crossOrigin = "anonymous"`.
 
 ## API
 
-`createRecorder(canvas, options)` returns a recorder.
-
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `game` | `document.title` | Name stored in the file and used for the file name |
-| `build` | `'dev'` | Build label, such as `'a'` or a commit hash |
-| `fps` | `4` | Frames copied per second |
-| `maxSeconds` | `120` | The recorder stops by itself after this long |
-| `maxWidth` | `640` | Frames are scaled down to this width, keeping their shape |
-| `quality` | `0.6` | JPEG quality from 0 to 1 |
-| `keyTarget` | the canvas | Where key events are heard. Pass `window` if your game listens there, or give the canvas `tabindex="0"` and focus |
-| `onStop` | none | Called with `{ reason, error, capture }` when recording ends: `'stopped'`, `'time limit'` or `'error'` |
-
-| Method | Does |
+| Member | Behavior |
 | --- | --- |
-| `start()` | Clears any earlier recording, copies the first frame, then one every `1000 / fps` ms |
-| `stop()` | Stops and returns the capture |
-| `mark(label)` | Names the current moment, for example `'takeoff'` or `'tapped Hook'` |
-| `capture()` | Returns the capture so far as a plain object |
-| `save(filename?)` | Downloads the capture as `<game>-<build>.poltergeist.json` and returns the file name |
-| `recording`, `error` | Whether it is recording, and why it stopped itself, if it did |
+| `start()` | Starts a fresh recording. Wait for a previous video stop to finish before restarting. |
+| `frame()` | Samples now if due. Call after each game draw when using manual sampling. |
+| `mark(label)` | Records the current time and a nonempty label while recording. |
+| `capture()` | Returns the current JSON metadata, including JPEGs in frames mode. |
+| `stop()` | Returns version 1 immediately or resolves to version 2 after the encoder stops. |
+| `file()` | Resolves to `{ name, blob }` for upload or storage. In video mode this finalizes an active recording. |
+| `save(filename?)` | Triggers the download and returns the filename, asynchronously in video mode. |
+| `mode`, `recording`, `error` | Report the selected mode, whether new frames are being grabbed, and the reason for a recording error. |
+| `warning` | Set while every frame so far has been empty or black. Recording carries on. |
 
-`poltergeist-recorder.d.ts` has the types for TypeScript games.
+The optional `onStop({ reason, error, capture })` fires once on completion, after the last video chunk arrives. Reasons are `'stopped'`, `'time limit'` and `'error'`. TypeScript declarations ship alongside the module.
 
-## Format
+## File formats and replay
 
-A capture is one JSON object, `poltergeist-capture` version 1:
+**Version 1** saves `<game>-<build>.poltergeist.json`. Each frame has a millisecond timestamp `t` and a JPEG data URL `image`. A two-minute capture at the defaults typically occupies 10–25 MB. The reader accepts JSON files up to 64 MiB.
 
-```text
-{
-  format: "poltergeist-capture",
-  version: 1,
-  game: "ledge-hop",
-  build: "a",
-  startedAt: "2026-12-03T10:15:00.000Z",
-  size: { width: 480, height: 270 },
-  fps: 4,
-  frames: [{ t: 0, image: "data:image/jpeg;base64,..." }],
-  inputs: [{ t: 812, kind: "keydown", key: " " }, { t: 900, kind: "pointerdown", x: 0.42, y: 0.8 }],
-  marks:  [{ t: 812, label: "takeoff" }]
-}
-```
+**Version 2** saves `<game>-<build>.poltergeist.zip`. The archive stores `capture.json` and `video.webm` or `video.mp4`. Each frame in the manifest has just `t`. At the default target bitrate, budget about 7.5 MB per minute or 113 MB for 15 minutes, plus metadata. Actual size depends on the encoder and scene. The reader accepts ZIP files up to 1 GiB with manifests up to 16 MiB and can also open deflated entries.
 
-- `t` is milliseconds from `start()`.
-- `size` is the pixel size of every stored frame. `image` is a JPEG data URL at that size.
-- `kind` is `pointerdown`, `pointermove` (at most one every 50 ms), `pointerup`, `keydown` (repeats skipped) or `keyup`.
-- `x` and `y` run from 0 to 1 across the canvas, left to right and top to bottom. `key` is `KeyboardEvent.key`.
+The bottom eight rows of the raw video encode each frame's list index in twenty black or white blocks, least significant bit first. All white identifies encoder lead-in. The capture screen hides those rows and checks the decoded index after each seek. If the encoder dropped a frame, the figure reports the frame it reached. Picture dimensions in `size` exclude the code rows.
 
-Poltergeist validates files in `src/capture/format.ts`, which documents the same format.
+Both formats use milliseconds since `start()` for frames, inputs and marks. In video mode the frame list begins when the encoder signals start. Inputs and marks during startup keep their original times. Pointer coordinates run from 0 to 1 across the canvas. Pointer moves are throttled to one per 50 ms and repeated keydowns are skipped.
 
-## Pairing two builds
+To compare two builds, use the same mark label in each, such as `takeoff`. The viewer matches occurrences of that label and preserves elapsed time after each match. Before a shared mark it pairs by elapsed time. JPEG and video captures can be paired when their aspect ratios agree within 1%.
 
-Poltergeist shows two captures at the same moment. If both have a mark with the same label, the nth occurrence in one build matches the nth in the other, and times after it keep the same distance from it. Without a shared mark it matches the same elapsed time. Mark the moment you want to compare in both builds with the same label.
+## Demos and limits
 
-Both captures must have the same frame shape (aspect ratio within 1%).
-
-## Limits
-
-- A capture shows what the canvas drew and which inputs reached it. It records nothing about what a player noticed or meant.
-- Only the canvas is recorded. HTML overlays, CSS effects and sound are not.
-- A canvas tainted by a cross-origin image cannot be read. The recorder stops, sets `error` and calls `onStop`. Serve images from your own origin, or with CORS headers and `crossOrigin = "anonymous"`.
-- WebGL canvases need `preserveDrawingBuffer: true`, otherwise frames may be blank.
-- Frames are copied on a timer, not at your game's frame boundaries, so a frame may show the canvas at any point between two of your draws.
-- At the defaults a two-minute capture is roughly 10 to 25 MB. Poltergeist refuses files over 64 MB. Lower `fps`, `maxWidth` or `quality` for longer sessions.
+- `public/recorder-demo/index.html` demonstrates JPEG captures. The linked WebGL page demonstrates automatic mode. Both support `?build=a` and `?build=b`.
+- Run `node tools/poltergeist-recorder/record-sample.mjs --webgl` to generate the video sample pair in `public/captures/`. Omit the flag for the original JPEG pair. Set `CHROME_PATH` to override the browser executable.
+- Against a running preview, `node tests/browser/capture-video.mjs --seconds 8` checks a real download, replay seeks and screenshots. Set `POLTERGEIST_URL` to override the preview URL, or use `--seconds 600` for a ten-minute recording.
+- Browser verification of the WebGL sampling and coded-video seeking design has been limited to Chromium. The output contains only the game canvas. It has no audio, HTML overlays or CSS effects.

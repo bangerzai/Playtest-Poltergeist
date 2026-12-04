@@ -30,3 +30,7 @@ main:has(.replay-masthead):has(#capture-desk) { max-width: 1392px; padding: 0 cl
   .capture-slots { grid-template-columns: minmax(0, 1fr); }
   .capture-marks .capture-mark { font-size: .72rem; padding: .1rem .4rem; }
 }
+
+.capture-video { position: relative; overflow: hidden; width: 100%; border-radius: 5px; background: #101c19; }
+.capture-video video { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
+.capture-views img[hidden] { display: none; }

@@ -1,4 +1,4 @@
-import type { Capture } from '../../src/capture/format';
+import type { FramesCapture as Capture } from '../../src/capture/format';
 
 /** A tiny but valid JPEG data URL prefix. jsdom never decodes it. */
 export const JPEG = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==';

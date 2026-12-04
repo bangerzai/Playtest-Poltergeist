@@ -27,15 +27,18 @@ Choose **TideWire · missed hook** to compare a touch problem from an existing g
 
 For another game choose **Open your own game screenshots…** in the recording menu. Pick two PNG, JPEG or WebP images with the same dimensions showing the same moment in each build. Click a point on either full frame, or move it with the arrow keys. The lens magnifies the same area on both sides. Add a finding and save its comparison image. The files stay on your device. The designer supplies the alignment for imported screenshots. [Open your screenshots](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=frames)
 
-To record a game yourself, copy [`tools/poltergeist-recorder/poltergeist-recorder.js`](tools/poltergeist-recorder/README.md) into any canvas game. It copies the canvas a few times a second, notes pointer and key events, and downloads a `.poltergeist.json` file; nothing leaves the browser. Call `mark('takeoff')` at the moment you care about. Choose **Open a capture from your own game…** to rewind the file with the ghost, then open a second build beside it: the two are matched at the same named mark, or at the same elapsed time when they share none. [Try the demo game](public/recorder-demo/index.html) · [Open the capture screen](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=capture)
+To record a game yourself, copy [`tools/poltergeist-recorder/poltergeist-recorder.js`](tools/poltergeist-recorder/README.md) into any canvas game, 2D or WebGL. It records the canvas as video at up to 30 frames a second, notes pointer and key events, and downloads a `.poltergeist.zip` file; nothing leaves the browser. Where the browser cannot record video it saves JPEG frames in a `.poltergeist.json` instead. Call `mark('takeoff')` at the moment you care about. Choose **Open a capture from your own game…** to rewind the file with the ghost, then open a second build beside it: the two are matched at the same named mark, or at the same elapsed time when they share none. [Try the demo game](public/recorder-demo/index.html) · [Open the capture screen](https://bangerzai.github.io/Playtest-Poltergeist/?mode=judge&replay=capture)
 
 ```js
 import { createRecorder } from './poltergeist-recorder.js';
 const recorder = createRecorder(canvas, { game: 'ledge-hop', build: 'a', keyTarget: window });
 recorder.start();
 recorder.mark('takeoff');          // in your game, at the key moment
-recorder.stop(); recorder.save();  // downloads ledge-hop-a.poltergeist.json
+await recorder.stop();
+await recorder.save();             // downloads ledge-hop-a.poltergeist.zip
 ```
+
+The recorder was tried on TideWire, a three.js game, by injecting it into the running page without changing the game. [What was measured](evidence/recorder-v2-20261204/RESULT.md)
 
 ## Kiro replay checks
 

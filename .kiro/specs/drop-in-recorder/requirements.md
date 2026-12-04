@@ -80,3 +80,11 @@ A capture shows what the game drew, when, and which inputs and named moments wer
 ## Requirement 8: tell people
 
 1. THE README section "Use a capture from another game" SHALL describe the recorder in three or four sentences with the example.
+
+## Version 2, added after the jam and written outside Kiro
+
+- Record WebGL games with their default drawing buffer settings. Sample after the game draws, support an explicit frame callback, and explain sustained transparent output and tainted canvases.
+- Keep JPEG JSON recordings readable and writable. Select video automatically on capable browsers and expose the selected mode. Record silent video at up to 30 fps for 15 minutes by default.
+- Keep inputs and marks on the recording clock during encoder startup. Provide a downloadable or uploadable ZIP containing metadata and video.
+- Open, scrub, play and pair either format at named marks. Identify the frame actually shown and indicate an inexact seek when an encoded frame is missing.
+- Provide a raw WebGL Ledge Hop demo, a video sample pair generator and a headless Chromium check for short and ten-minute recordings.

@@ -1,4 +1,7 @@
-import { MAX_CAPTURE_BYTES, emptyCaptureMessage, parseCapture, tooLargeMessage, unreadableCaptureMessage, type Capture } from './format';
+import type { Capture } from './format';
+import { readCaptureFile } from './readFile';
+export { readCaptureFile } from './readFile';
+import { videoFigure } from './videoFigure';
 import { matchMoment, sameShape, shapeMismatch } from './pair';
 import { captureLength, describeCapture, frameIndexAt, occurrence, ordinal, positionText, seconds, stepFrame } from './timeline';
 import { mountReplayMasthead, recordingPicker } from '../ui/replayDesk';
@@ -24,22 +27,11 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', classNam
   return el;
 }
 
-/** Read a chosen or dropped file, refusing it before reading when it is too large to hold. */
-export async function readCaptureFile(file: Blob): Promise<{ ok: true; capture: Capture } | { ok: false; message: string }> {
-  if (file.size > MAX_CAPTURE_BYTES) return { ok: false, message: tooLargeMessage(file.size) };
-  if (file.size === 0) return { ok: false, message: emptyCaptureMessage };
-  let text: string;
-  try {
-    text = await file.text();
-  } catch (err) {
-    return { ok: false, message: unreadableCaptureMessage(err) };
-  }
-  return parseCapture(text);
-}
-
 export interface CaptureDeskHandle {
   open(slot: Slot, capture: Capture, origin: CaptureOrigin, name?: string): boolean;
   seek(t: number): void;
+  /** Current picture for export, cropped to the game canvas. */
+  image(slot: Slot): string | null;
   readonly time: number;
   destroy(): void;
 }
@@ -59,7 +51,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   const copy = node('div');
   const title = node('h2', 'Open a capture from your game');
   title.tabIndex = -1;
-  copy.append(title, node('p', 'Choose or drop a .poltergeist.json saved by the recorder. Add a second build to see both at the same moment. Files stay in this browser.'));
+  copy.append(title, node('p', 'Choose or drop a .poltergeist.json or .poltergeist.zip saved by the recorder. Add a second build to see both at the same moment. Files stay in this browser.'));
   head.append(copy, recordingPicker('capture-recording', 'capture', [], value => {
     const query = value === 'robin' ? 'lantern&walk=robin' : value === 'archive' ? 'lantern' : value;
     location.assign('?mode=judge&replay=' + query);
@@ -74,7 +66,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     const label = node('label', BUILD[slot] + (slot ? ' (to compare)' : ' (reference)') + ' ');
     const input = node('input');
     input.type = 'file';
-    input.accept = '.json,application/json';
+    input.accept = '.poltergeist.json,.poltergeist.zip,.json,.zip,application/json,application/zip';
     input.id = 'capture-file-' + 'ab'[slot];
     input.disabled = slot === 1;
     label.append(input);
@@ -170,6 +162,10 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
 
   const sound = createReplaySound();
   const opened: [Opened | null, Opened | null] = [null, null];
+  const videos: (ReturnType<typeof videoFigure> | null)[] = [null, null];
+  const displayTime = [0, 0];
+  let closed = false;
+  let loadGeneration = 0;
   let time = 0;
   let length = 0;
   let animation: number | null = null;
@@ -189,22 +185,37 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     return `At ${n > 1 ? 'the ' + ordinal(n) + ' ' : ''}'${a.capture.marks[i].label}': build ${a.capture.build} after ${seconds(t)}.`;
   }
 
+  function show(slot: Slot, capture: Capture, t: number) {
+    const { fig, img, where } = figures[slot];
+    displayTime[slot] = t;
+    const index = frameIndexAt(capture, t);
+    if (capture.version === 1) {
+      const image = capture.frames[index].image;
+      if (img.getAttribute('src') !== image) img.src = image;
+      fig.dataset.frame = fig.dataset.requested = String(index);
+      fig.dataset.exact = 'true';
+    } else videos[slot]?.show(index);
+    where.textContent = positionText(capture, t);
+    if (fig.dataset.requested === String(index) && fig.dataset.exact === 'false')
+      where.textContent += missedFrame(fig.dataset.frame);
+  }
+
+  function missedFrame(frame?: string) {
+    return frame && Number(frame) < 0xfffff ? ' · showing recorded frame ' + (Number(frame) + 1) : ' · frame unavailable';
+  }
+
   function paint(): void {
     const a = opened[0];
     if (!a) return;
     slider.value = String(Math.round(time));
     track.style.setProperty('--progress', pct(time));
     ghost.style.left = at(time);
-    const frameA = a.capture.frames[frameIndexAt(a.capture, time)];
-    if (figures[0].img.getAttribute('src') !== frameA.image) figures[0].img.src = frameA.image;
-    figures[0].where.textContent = positionText(a.capture, time);
+    show(0, a.capture, time);
     const b = opened[1];
     let valueText = seconds(time) + ' of ' + seconds(length) + ', ' + positionText(a.capture, time).split(' · ')[0];
     if (b) {
       const moment = matchMoment(a.capture, b.capture, time);
-      const frameB = b.capture.frames[frameIndexAt(b.capture, moment.tB)];
-      if (figures[1].img.getAttribute('src') !== frameB.image) figures[1].img.src = frameB.image;
-      figures[1].where.textContent = positionText(b.capture, moment.tB);
+      show(1, b.capture, moment.tB);
       match.textContent = moment.sentence;
       valueText += '. ' + moment.sentence;
     }
@@ -314,19 +325,46 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     figures[slot].img.alt = `${BUILD[slot]}: frame recorded from ${o.capture.game} build ${o.capture.build}`;
   }
 
+  function release(slot: Slot) {
+    videos[slot]?.destroy();
+    videos[slot] = null;
+    const { fig, img } = figures[slot];
+    delete fig.dataset.frame;
+    delete fig.dataset.exact;
+    delete fig.dataset.requested;
+    img.removeAttribute('src');
+    img.hidden = false;
+  }
+
   function open(slot: Slot, capture: Capture, from: CaptureOrigin, name = ''): boolean {
+    if (closed) return false;
     const other = opened[slot ? 0 : 1];
     if (slot === 1 && !opened[0]) { status.textContent = 'Open build A first, then I’ll pair build B with it.'; return false; }
     if (other && !sameShape(slot ? other.capture : capture, slot ? capture : other.capture)) {
       if (slot === 1) { status.textContent = shapeMismatch(other.capture, capture); return false; }
+      release(1);
       opened[1] = null;
       figures[1].fig.hidden = true;
       match.hidden = true;
       describe(1);
       status.textContent = shapeMismatch(capture, other.capture) + ' I closed build B.';
     } else status.textContent = '';
+    release(slot);
     opened[slot] = { capture, origin: from, name };
     describe(slot);
+    if (capture.version === 2) {
+      const { fig, img, where } = figures[slot];
+      const player = videoFigure(capture, img.alt, ({ frame, exact }, requested) => {
+        fig.dataset.requested = String(requested);
+        fig.dataset.frame = String(frame);
+        fig.dataset.exact = String(exact);
+        if (requested === frameIndexAt(capture, displayTime[slot]))
+          where.textContent = positionText(capture, displayTime[slot]) + (exact ? '' : missedFrame(String(frame)));
+      }, message => { status.textContent = message; });
+      videos[slot] = player;
+      img.hidden = true;
+      fig.append(player.wrapper);
+    }
     inputs[1].disabled = false;
     if (!opened[1]) describe(1);
     figures[1].fig.hidden = !opened[1];
@@ -340,44 +378,59 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
 
   async function loadFiles(slot: Slot, files: File[]): Promise<void> {
     if (files.length === 0) return;
+    const generation = ++loadGeneration;
     const pairs: [Slot, File][] = slot === 0 && files.length > 1 ? [[0, files[0]], [1, files[1]]] : [[slot, files[0]]];
     for (const [target, file] of pairs) {
       const result = await readCaptureFile(file);
+      if (closed || generation !== loadGeneration) return;
       if (!result.ok) { status.textContent = BUILD[target] + ': ' + result.message; return; }
       if (!open(target, result.capture, 'file', file.name)) return;
     }
   }
 
-  const sampleButton = node('button', 'Open the sample pair', 'capture-sample');
-  sampleButton.type = 'button';
-  sampleButton.addEventListener('click', async () => {
-    status.textContent = '';
-    try {
-      const texts = await Promise.all(SAMPLE_PAIR.map(async path => {
-        const response = await fetch(base + path);
-        if (!response.ok) throw new Error(String(response.status));
-        return response.text();
-      }));
-      const parsed = texts.map(parseCapture);
-      for (const [i, result] of parsed.entries()) {
-        if (!result.ok) { status.textContent = 'The sample capture is damaged: ' + result.message; return; }
-        open(i as Slot, result.capture, 'sample', SAMPLE_PAIR[i].split('/')[1]);
+  function sampleButton(video: boolean) {
+    const paths = video ? ['captures/webgl-a.poltergeist.zip', 'captures/webgl-b.poltergeist.zip'] : SAMPLE_PAIR;
+    const button = node('button', video ? 'Open the video sample pair' : 'Open the sample pair', 'capture-sample');
+    button.type = 'button';
+    button.addEventListener('click', async () => {
+      const generation = ++loadGeneration;
+      status.textContent = '';
+      try {
+        const parsed = await Promise.all(paths.map(async path => {
+          const response = await fetch(base + path);
+          if (!response.ok || response.headers.get('content-type')?.includes('text/html')) throw new Error('Missing sample');
+          return readCaptureFile(await response.blob());
+        }));
+        if (closed || generation !== loadGeneration) return;
+        for (const [i, result] of parsed.entries()) {
+          if (!result.ok) { status.textContent = 'The sample capture is damaged: ' + result.message; return; }
+          if (!open(i as Slot, result.capture, 'sample', paths[i].split('/')[1])) return;
+        }
+        const first = opened[0]!.capture.marks[0];
+        if (first) { seek(first.t); status.textContent = sentenceAt(first.t); }
+        slider.focus();
+      } catch {
+        if (!closed && generation === loadGeneration) status.textContent = video
+          ? 'I could not load the video sample pair. Check that webgl-a.poltergeist.zip and webgl-b.poltergeist.zip are in captures/.'
+          : 'The sample pair slipped past me. Reload the page and choose Open the sample pair again.';
       }
-      const first = opened[0]!.capture.marks[0];
-      if (first) { seek(first.t); status.textContent = sentenceAt(first.t); }
-      slider.focus();
-    } catch {
-      status.textContent = 'The sample pair slipped past me. Reload the page and choose Open the sample pair again.';
-    }
-  });
-  start.append(' ', sampleButton);
+    });
+    return button;
+  }
+  start.append(' ', sampleButton(false), ' ', sampleButton(true));
 
   return {
     open,
     seek,
     get time() { return time; },
+    image(slot) {
+      if (!figures[slot].fig.hasAttribute('data-frame')) return null;
+      return videos[slot]?.image() ?? figures[slot].img.getAttribute('src');
+    },
     destroy() {
+      closed = true;
       pause();
+      release(0); release(1);
       document.removeEventListener('visibilitychange', onVisibility);
       sound.dispose();
       host.replaceChildren();

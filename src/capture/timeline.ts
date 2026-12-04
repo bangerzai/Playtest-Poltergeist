@@ -53,8 +53,10 @@ export function describeCapture(capture: Capture): string {
   const inputs = capture.inputs.length
     ? count(capture.inputs.length, 'input') + ' (' + pointer + ' pointer, ' + key + ' key)'
     : 'no inputs';
+  const span = capture.frames[capture.frames.length - 1].t - capture.frames[0].t;
+  const rate = capture.version === 2 && span > 0 ? Math.round((capture.frames.length - 1) * 10000 / span) / 10 : capture.fps;
   return [capture.game, 'build ' + capture.build, seconds(captureLength(capture)),
-    count(capture.frames.length, 'frame') + ' at ' + capture.fps + ' fps', inputs,
+    (capture.version === 2 ? 'video · ' : '') + count(capture.frames.length, 'frame') + ' at ' + rate + ' fps', inputs,
     capture.marks.length ? count(capture.marks.length, 'mark') : 'no marks'].join(' · ');
 }
 
