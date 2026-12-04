@@ -23,7 +23,7 @@ const crcTable = Uint32Array.from({ length: 256 }, (_, byte) => {
 
 export function crc32(bytes, previous = 0) {
   let crc = ~previous;
-  for (const byte of bytes) crc = crcTable[(crc ^ byte) & 255] ^ (crc >>> 8);
+  for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 255] ^ (crc >>> 8);
   return (~crc) >>> 0;
 }
 

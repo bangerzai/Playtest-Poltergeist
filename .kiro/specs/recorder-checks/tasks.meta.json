@@ -1,0 +1,689 @@
+{
+  "pbtResults": {
+    "1.1 Write `tests/capture/frame-code.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796384804095
+    },
+    "6.1 Write `tests/capture/recorder-samples.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796385320922
+    },
+    "7.1 Write `tests/capture/sample-index.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796385455860
+    },
+    "5.1 Write `tests/capture/next-full-report.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796399663065
+    },
+    "4.1 Write `tests/capture/verdict.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796399689864
+    },
+    "11.1 Restate P6 and write the interoperability property file": {
+      "status": "failed",
+      "failingExample": "Expected against the pre-11.2 reader. P25 seed=345789099: minimal manifest, 1-byte video, both entries stored, madeBy 0, attrs 0, no comments, order [video, capture.json], video central header has one empty extra field {id:0, data:0 bytes} not present locally -> refused \"I cannot follow the directory in this zip.\" (local-copy check). P26 seed=-2035475126: same minimal archive, video entry comment 1 byte, ZIP64 extra in capture.json central header -> \"I cannot follow the directory in this zip.\" instead of the ZIP64 sentence (comment check fires first). E1 and E3 refused \"I cannot follow the directory in this zip.\" P6 (both writers), P27 and E2 pass.",
+      "lastRunTimestamp": 1796401699604
+    }
+  },
+  "executionHistory": {
+    "1.1 Write `tests/capture/frame-code.property.test.ts`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712678
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384721238
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385023775
+      }
+    ],
+    "1.2 Run the frame-code properties": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712694
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385479274
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385582164
+      }
+    ],
+    "1.3 Handle any frame-code failure under the failure policy": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712713
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386386342
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386405197
+      }
+    ],
+    "2.1 Write `tests/capture/zip-archive.property.test.ts`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712728
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384722227
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385024049
+      }
+    ],
+    "2.2 Run the zip-archive properties": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712742
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385479772
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385583160
+      }
+    ],
+    "2.3 Handle any zip-archive failure under the failure policy": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712755
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386389837
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796399434502
+      }
+    ],
+    "3.1 Write `tests/capture/frame-seeker.property.test.ts`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712768
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384723223
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385024764
+      }
+    ],
+    "3.2 Run the frame-seeker properties": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712780
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385481275
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385584166
+      }
+    ],
+    "3.3 Handle any frame-seeker failure under the failure policy": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712794
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386389319
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796400617071
+      }
+    ],
+    "4.1 Write `tests/capture/verdict.property.test.ts`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712807
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384724222
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385025755
+      }
+    ],
+    "4.2 Run the verdict properties": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712820
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385481774
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385584856
+      }
+    ],
+    "4.3 Handle any verdict failure under the failure policy": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712834
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796399460318
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796399999101
+      }
+    ],
+    "5.1 Write `tests/capture/next-full-report.property.test.ts`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712845
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384724916
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385026613
+      }
+    ],
+    "5.2 Run the next-full-report property": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712858
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385482418
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386382376
+      }
+    ],
+    "5.3 Handle any next-full-report failure under the failure policy": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712868
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796399460334
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796399999887
+      }
+    ],
+    "6.1 Write `tests/capture/recorder-samples.property.test.ts`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712879
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385030096
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385336475
+      }
+    ],
+    "6.2 Run the recorder-samples properties": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712890
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385587504
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386171755
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386172755
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386228739
+      }
+    ],
+    "6.3 Handle any recorder-samples failure under the failure policy": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712903
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386387321
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386406197
+      }
+    ],
+    "7.1 Write `tests/capture/sample-index.property.test.ts`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712913
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385031339
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385472666
+      }
+    ],
+    "7.2 Run the sample-index properties": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712927
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385589002
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386171769
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386173252
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386382396
+      }
+    ],
+    "7.3 Handle any sample-index failure under the failure policy": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712936
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386387827
+      },
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386407197
+      }
+    ],
+    "8.1 Write the launcher script `scripts/capture-check-diag.mjs`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712948
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385032352
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385336833
+      }
+    ],
+    "8.2 Write the hook `.kiro/hooks/capture-check.json`": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712959
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385033344
+      },
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385337591
+      }
+    ],
+    "9. Save the hook's first run to evidence": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712971
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796400620568
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796400691935
+      }
+    ],
+    "10. Final verification": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796384712981
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796400696953
+      },
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796400874905
+      }
+    ],
+    "8. Capture check save hook and launcher script": [
+      {
+        "executionId": "de79fe09-c94c-490e-8fbc-85662286cfb6",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796385337603
+      }
+    ],
+    "1. Frame code round-trip property file": [
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386405210
+      }
+    ],
+    "6. Recorder samples property file": [
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386406208
+      }
+    ],
+    "7. Sample index and world extent property file": [
+      {
+        "executionId": "5cb3feb5-c66f-45b9-bbbc-88c146804080",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796386407206
+      }
+    ],
+    "2. Zip archive property file": [
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796399434511
+      }
+    ],
+    "4. Verdict property file": [
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796399999113
+      }
+    ],
+    "5. Next-full-report property file": [
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796399999900
+      }
+    ],
+    "3. Frame seeker property file": [
+      {
+        "executionId": "1c6d85d0-85a2-4aef-8e15-3891c084fac3",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796400617084
+      }
+    ],
+    "11.1 Restate P6 and write the interoperability property file": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401313669
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401322002
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401724147
+      }
+    ],
+    "11.2 Relax the reader's directory checks to the minimum and correct the over-strict regression tests": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401313683
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401727695
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401901007
+      }
+    ],
+    "11.3 Run the zip properties and regressions": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401313695
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401904548
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402106272
+      }
+    ],
+    "12.1 Time, change and copy the CRC-32 loop": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401313708
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401322916
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401724707
+      }
+    ],
+    "12.2 Run the CRC-32 equality and byte-identity checks": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401313721
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401905088
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402105272
+      }
+    ],
+    "13.1 Run the type check and the full test suite": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401313735
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402106800
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402254328
+      }
+    ],
+    "13.2 Run the hook script and keep the first-run evidence untouched": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401313751
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402254911
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402321579
+      }
+    ],
+    "13.3 Run the production build": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796401313766
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402322121
+      },
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402368389
+      }
+    ],
+    "12. Indexed-loop CRC-32 in both copies, timed, with the recorder-demo copy kept identical": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402105286
+      }
+    ],
+    "11. Zip reader accepts what other zip tools write, without returning changed content": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402106284
+      }
+    ],
+    "13. Re-run verification after review-1": [
+      {
+        "executionId": "e78f919b-e3c1-4de2-beda-98f5e221e34f",
+        "chatSessionId": "sess_3fa2d212-27d0-467e-997c-34d2fb72d1d0",
+        "timestamp": 1796402368403
+      }
+    ]
+  }
+}

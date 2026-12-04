@@ -1,0 +1,39 @@
+Capture check on save: first run of the finished hook command
+==============================================================
+
+Run from the command line (PowerShell 7) on 2026-12-04 at 08:10:43 -08:00 (16:10:43 UTC), from the workspace root.
+Command: node scripts/capture-check-diag.mjs
+  (the action command in .kiro/hooks/capture-check.json, hook "Capture check on save", trigger PostFileSave)
+Node: v24.22.1
+Branch: kiro-checks-recorder (read with `git branch --show-current`; not switched)
+Working-directory drive letter: uppercase (C:), as recorded by the script in .kiro/hooks/capture-check.last.txt
+
+Not verified: this run did not come from a save inside the Kiro IDE. No save has been tried there, so the hook's
+trigger itself (PostFileSave on src/capture/ or tools/poltergeist-recorder/, the matcher, the lowercase "c:\..."
+working directory the IDE uses) is unverified. This file shows only that the command the hook would run passes.
+
+Earlier runs: the script was run several times during development while fixes from the recorder-checks tasks were
+still in progress, and some of those runs printed test failures. Their output is not kept here. This is the first
+run of the finished hook command, after those fixes.
+
+Exit code: 0
+Wall-clock duration: 4.1 s measured around the command (the script's own record says 4.0 s; Vitest reports 3.61 s)
+Test files (21): tests/capture/*.test.ts (11 files) and tests/replay/capture-*.test.ts (10 files), listed in
+  .kiro/hooks/capture-check.last.txt for this run
+Summary: Test Files 21 passed (21), Tests 267 passed (267)
+
+--- full stdout + stderr (stderr was empty) ---
+
+ RUN  v5.1.1 C:/Dev/Kiro/Production/pp-worktrees/kiro-checks-recorder
+
+
+ Test Files  21 passed (21)
+      Tests  267 passed (267)
+   Start at  08:10:44
+   Duration  3.61s (environment 64%, import 17%, tests 16%, transform 2%)
+
+Environment  jsdom was created 21 times · 20.90s total, 64% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+--- end of output ---
