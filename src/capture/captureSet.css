@@ -1,0 +1,48 @@
+/* Capture screen: many recordings of one level. Colours come only from the replay desk's custom properties. */
+.capture-set { display: grid; gap: clamp(.6rem, 1.2vw, 1rem); grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+.capture-set > * { min-width: 0; max-width: 100%; }
+.capture-set h3 { margin: 0; color: var(--desk-linen); font: 400 clamp(1.1rem, 1.6vw, 1.4rem)/1.3 Georgia, serif; overflow-wrap: anywhere; }
+.capture-set p, .capture-set small { overflow-wrap: anywhere; }
+.capture-set-empty, .capture-set-note, #capture-set-occurrence-line { margin: 0; color: var(--desk-soft); font-size: .9rem; }
+
+/* Moment buttons, open buttons and the close button wrap instead of widening the page. */
+.capture-set-moments, .capture-set-open { display: flex; flex-wrap: wrap; gap: .45rem; min-width: 0; }
+.capture-set button { min-height: 36px; max-width: 100%; padding: .28rem .75rem; font-size: .88rem; overflow-wrap: anywhere; text-align: left; }
+.capture-set > :is(.capture-set-outlines, .capture-set-close) { justify-self: start; }
+.capture-set button[aria-pressed=true] { border-color: var(--desk-mint); color: var(--desk-mint); }
+.capture-set-occurrence { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: var(--desk-soft); }
+.capture-set-occurrence input { width: 5rem; max-width: 100%; }
+
+/* The grid of pictures, one per run. */
+.capture-set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: clamp(.65rem, 1.65vw, 1.5rem); }
+.capture-set-grid > * { min-width: 0; }
+.capture-set-run { display: grid; gap: .4rem; align-content: start; margin: 0; min-width: 0; }
+.capture-set-run > * { min-width: 0; }
+.capture-set-run figcaption { color: var(--desk-linen); font: 400 1rem/1.35 Georgia, serif; overflow-wrap: anywhere; }
+.capture-set-picture { position: relative; overflow: hidden; border-radius: 5px; }
+.capture-set-picture[hidden] { display: none; }
+.capture-set-picture > img { display: block; width: 100%; height: auto; border-radius: 5px; background: var(--desk-ink); }
+.capture-set-picture:not(:has(.capture-outlines)) > img { border: 1px solid var(--desk-line); }
+.capture-set-picture .capture-video { background: var(--desk-ink); }
+.capture-set-missing { margin: 0; padding: .75rem .9rem; border: 1px dashed var(--desk-line); border-radius: 5px; color: var(--desk-soft); font-size: .9rem; }
+.capture-set-missing[hidden] { display: none; }
+
+/* State colours, mapped as .capture-viewer does, because the set sits outside the viewer. */
+#capture-set [data-state] { --report-color: var(--desk-soft); }
+#capture-set :is([data-state=fully-drawn], [data-state=in-view]) { --report-color: var(--desk-mint); }
+#capture-set :is([data-state=partly-drawn], [data-state=partly-in-view], [data-state=outside]) { --report-color: var(--desk-brass); }
+
+/* The table across recordings, mirroring #capture-reported. */
+.capture-set-scroll { max-width: 100%; overflow-x: auto; }
+#capture-set-reported { width: 100%; border-collapse: collapse; text-align: left; }
+#capture-set-reported caption { text-align: left; color: var(--desk-linen); font: 1.1rem/1.45 Georgia, serif; }
+#capture-set-reported :is(td, th) { vertical-align: top; padding: .4rem .65rem; border-bottom: 1px solid var(--desk-line); overflow-wrap: anywhere; }
+#capture-set-reported td { min-width: 10rem; }
+#capture-set-reported p { margin: 0 0 .2rem; color: var(--desk-soft); font-size: .9rem; }
+#capture-set-reported small { display: block; color: var(--desk-soft); }
+#capture-set-reported strong { color: var(--report-color); }
+
+@media (max-width: 720px) {
+  .capture-set-grid { grid-template-columns: minmax(0, 1fr); }
+  #capture-set-reported td { min-width: 8rem; }
+}

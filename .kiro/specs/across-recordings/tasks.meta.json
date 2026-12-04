@@ -1,0 +1,385 @@
+{
+  "pbtResults": {
+    "1.3 Write property tests in `tests/replay/capture-many-runs.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796384782960
+    }
+  },
+  "executionHistory": {
+    "1.1 Implement the types and counting functions": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384462922
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384468668
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384531347
+      }
+    ],
+    "1.2 Implement the wording helpers and refusals": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384462940
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384533486
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384613809
+      }
+    ],
+    "1.3 Write property tests in `tests/replay/capture-many-runs.test.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384462953
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384615790
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384793932
+      }
+    ],
+    "1.4 Write example tests in `tests/replay/capture-many-runs.test.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384462968
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384796486
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384962290
+      }
+    ],
+    "2.1 Create `src/capture/captureSet.ts` with the Set_Zone and the reader": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384462981
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384796786
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384962553
+      }
+    ],
+    "2.2 Wire the set into `src/capture/captureDesk.ts` with minimal edits": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384462996
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384965104
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385150335
+      }
+    ],
+    "2.3 Write screen tests for opening a set in `tests/replay/capture-set-desk.test.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463007
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385153117
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385489601
+      }
+    ],
+    "3.1 Render the heading, moment buttons and occurrence stepper in `captureSet.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463021
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385153425
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385359492
+      }
+    ],
+    "3.2 Render the grid of pictures in `captureSet.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463038
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385495240
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385908990
+      }
+    ],
+    "3.3 Render the table, footnote and close button in `captureSet.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463050
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385915368
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386087250
+      }
+    ],
+    "3.4 Route \"Open as\" through the desk's `open` in `captureDesk.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463062
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385915672
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385959893
+      }
+    ],
+    "3.5 Write screen tests for the set view in `tests/replay/capture-set-desk.test.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463074
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386092881
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386598974
+      }
+    ],
+    "4.1 Create `src/capture/captureSet.css` and import it from `captureSet.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463087
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386093237
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386264577
+      }
+    ],
+    "4.2 Complete the lifecycle in `captureSet.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463098
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386601207
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386662481
+      }
+    ],
+    "4.3 Write tests for layout rules and cleanup in `tests/replay/capture-set-desk.test.ts`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463108
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386664459
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386880211
+      }
+    ],
+    "7.1 Add the section \"Many recordings at once\" to `tools/poltergeist-recorder/README.md`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463121
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796399787295
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796400094986
+      }
+    ],
+    "7.2 Add one sentence to the recorder paragraph of the root `README.md`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463133
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796399787693
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796400096090
+      }
+    ],
+    "8. Final verification": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384463144
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796400096121
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796400274835
+      }
+    ],
+    "1. Write the counting module `src/capture/manyRuns.ts` with its tests": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796384962300
+      }
+    ],
+    "2. Open a set on the capture screen": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796385489619
+      }
+    ],
+    "3. Build the set view": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386598983
+      }
+    ],
+    "4. Leave the rest alone, lay out at 375 px and free resources": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386880224
+      }
+    ],
+    "5. Record a sample set and add \"Open the sample set\"": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386887050
+      },
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386894100
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796399786425
+      }
+    ],
+    "6. Write the browser check `tests/browser/capture-set.mjs`": [
+      {
+        "executionId": "9d997140-9539-4a93-8e04-0ce7422bbb2f",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796386887212
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796399786445
+      },
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796400094966
+      }
+    ],
+    "7. Tell people": [
+      {
+        "executionId": "175f7b88-3e83-476e-8b01-4d57a476d16e",
+        "chatSessionId": "sess_fe38fe65-d7c8-4e59-a8fa-45c46f40f964",
+        "timestamp": 1796400096102
+      }
+    ]
+  }
+}

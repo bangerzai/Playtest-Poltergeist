@@ -111,6 +111,12 @@ Both formats use milliseconds since `start()` for frames, inputs and marks. In v
 
 To compare two builds, use the same mark label in each, such as `takeoff`. The viewer matches occurrences of that label and preserves elapsed time after each match. Before a shared mark it pairs by elapsed time. JPEG and video captures can be paired when their aspect ratios agree within 1%.
 
+## Many recordings at once
+
+On the capture screen, "Many recordings of one level" opens 2 to 24 recordings, up to 1 GB together. The files stay in the browser. Choose a moment by its mark label. A mark such as `mark('takeoff')`, recorded in every play, is what lines the recordings up. Each picture shows that recording's frame at the moment. For each tracked name, the table counts each drawing state per build as "n of m", for example `outside the view · 3 of 3`. "Open as build A" and "Open as build B" put a recording in the pair viewer.
+
+Run `node tools/poltergeist-recorder/record-sample.mjs --set` to record the six-file sample set into `public/captures/set/`. It plays three scripted runs of the WebGL demo on builds a and b. The first two land; the third jumps early and falls short. "Open the sample set" loads those files. Against a running preview, `node tests/browser/capture-set.mjs` opens the sample set and checks the counts, pictures and pair viewer.
+
 ## Demos and limits
 
 - `public/recorder-demo/index.html` demonstrates JPEG captures. The linked WebGL page demonstrates automatic mode. Both support `?build=a` and `?build=b`.

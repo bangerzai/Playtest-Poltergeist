@@ -7,11 +7,17 @@ export function videoFigure(capture: VideoCapture, label: string, shown: (result
   const wrapper = document.createElement('div');
   wrapper.className = 'capture-video';
   wrapper.style.aspectRatio = width + ' / ' + height;
+  // When the picture is scaled down, a device row at the wrapper's bottom edge can blend in the code row below the
+  // picture. Clip the wrapper's last 2 CSS px as well, so no code-row pixel shows at any size or position.
+  wrapper.style.clipPath = 'inset(0 0 2px 0)';
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
   video.preload = 'auto';
   video.setAttribute('aria-label', label);
+  // Hide the code rows plus one picture row: rounding and scaler blending must never show a code-row pixel.
+  const hidden = Math.ceil((capture.video.codeRows + 1) / (height + capture.video.codeRows) * 1e6) / 1e4;
+  video.style.clipPath = 'inset(0 0 ' + hidden + '% 0)';
   wrapper.append(video);
   const url = URL.createObjectURL(capture.blob);
   const lifetime = new AbortController();

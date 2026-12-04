@@ -3,6 +3,7 @@ import { readCaptureFile } from './readFile';
 export { readCaptureFile } from './readFile';
 import { videoFigure } from './videoFigure';
 import { outlinePreference, reportTable } from './reportTable';
+import { captureSet, sharedOutlines } from './captureSet';
 import { matchMoment, sameShape, shapeMismatch } from './pair';
 import { captureLength, describeCapture, frameIndexAt, occurrence, ordinal, positionText, seconds, stepFrame } from './timeline';
 import { mountReplayMasthead, recordingPicker } from '../ui/replayDesk';
@@ -164,7 +165,9 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   timeline.append(markRow, transport, keys);
   viewer.append(views, match, timeline);
 
-  desk.append(head, slots, start, status, evidence, viewer);
+  const outlines = sharedOutlines(outlinePreference());
+  const set = captureSet({ base, before: viewer, outlines, openAs: (slot, run) => { ++loadGeneration; open(slot, run.capture, run.origin, run.name); } });
+  desk.append(head, slots, set.zone, start, status, evidence, viewer);
   app.append(desk);
 
   const sound = createReplaySound();
@@ -172,7 +175,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
   const videos: (ReturnType<typeof videoFigure> | null)[] = [null, null];
   const displayTime = [0, 0];
   let reports: ReturnType<typeof reportTable>;
-  let outlines: ReturnType<typeof outlinePreference> | undefined;
+  outlines.onChange(source => { if (source === 'set') { reportsChanged = true; paint(); } });
   let reportsChanged = false;
   let closed = false;
   let loadGeneration = 0;
@@ -230,7 +233,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     if (reportsChanged) {
       reports?.remove();
       const build = (slot: Slot) => ({ capture: opened[slot]!.capture, picture: figures[slot].picture, figure: figures[slot].fig });
-      reports = reportTable(build(0), opened[1] ? build(1) : undefined, timeline, ghost.src, outlines ??= outlinePreference());
+      reports = reportTable(build(0), opened[1] ? build(1) : undefined, timeline, ghost.src, outlines);
       reportsChanged = false;
     }
     slider.value = String(Math.round(time));
@@ -446,7 +449,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
     });
     return button;
   }
-  start.append(' ', sampleButton(false), ' ', sampleButton(true));
+  start.append(' ', sampleButton(false), ' ', sampleButton(true), ' ', set.sampleButton);
 
   return {
     open,
@@ -460,6 +463,7 @@ export function startCaptureDesk(host: HTMLElement): CaptureDeskHandle {
       closed = true;
       pause();
       reports?.remove();
+      set.destroy();
       release(0); release(1);
       document.removeEventListener('visibilitychange', onVisibility);
       sound.dispose();
