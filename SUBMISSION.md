@@ -18,7 +18,7 @@ Draft copy for the Devpost entry and the YouTube upload. The film is [What could
 2. Choose **Test a sign edit on six walks**, then try **Move the sign** and **Repeat the sign**.
 3. In the recording menu choose **TideWire · missed hook** and step through **Approach**, **Tap Hook** and **Rise**.
 4. Go back to the Belfry, choose **Record a playtest**, make the jump, then **Haunt my run** to rewind your own attempt.
-5. In the recording menu choose **Open a capture from your own game…**, then **Open the sample pair**, to see two builds of a demo game at the same moment.
+5. In the recording menu choose **Open a capture from your own game…**, then **Open the sample pair**, to see two builds of a demo game at the same moment. The table under the pictures says what each build drew.
 
 ## About the project
 
@@ -147,19 +147,21 @@ Spec-first gave me an engine I could trust and a demo with no point. Vibe coding
 
 **Three features on the last day.** After submitting, I asked Kiro CLI for three additions and had it work spec first each time: requirements, a design and a task list, then the code and its tests. It wrote the guided first run in six minutes and the veil in six. In eighteen it wrote a drop-in recorder: one 130-line script that lets any canvas game record what it drew, a screen that rewinds that capture with the ghost, and a way to pair two builds at the same named moment, with 105 tests. Another agent then fixed where the guide's card sat and a heading the veil had knocked out of line, and I asked for the veil to start off. [The three specs](https://github.com/bangerzai/Playtest-Poltergeist/tree/main/.kiro/specs) · [Kiro's briefs and answers](https://github.com/bangerzai/Playtest-Poltergeist/tree/main/evidence/kiro-features-20261203)
 
+**The last night, outside Kiro.** Kiro's recorder read the canvas on a timer, and on a WebGL game that returns an empty picture. With hours left, the other coding agents took it further. It now records WebGL games as video for up to fifteen minutes, and each frame carries its own number so the screen can show the exact one. A game can also report its camera and the things that matter, and the capture screen then says what was drawn. In the demo pair the landing is "outside the view, 30 px below the screen" in one build and "fully drawn" in the other. Kiro didn't write this part. [What was measured](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/recorder-v2-20261204/RESULT.md) · [What a game can report](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/tracked-things-20261204/RESULT.md)
+
 ## What I don't know yet
 
 - **The playtesters were AI.** They show what the game drew along a plausible route and what an agent did next. They can't show what a person would notice. All six Archive players escaped the original room, so the measured change is how long the clue stays readable and not whether players get out.
 - **TideWire's hook is still slow to catch.** In every run with the ring, the wave took a building the player was lining up. The cause may be the level and not the hook, and I haven't tested that. Three players per build per round is a first look, and the eight-move measure swings between groups: none of three passed on 26 November, and three of six passed on the same build two days later under a different brief. [Read the study](https://github.com/bangerzai/Playtest-Poltergeist/blob/main/evidence/tidewire-hook-marker-20261128/RESULT.md)
 - **No phone and no second team.** Touch was emulated on a desktop, and nobody outside this project has used the tool on their own game.
-- **The drop-in recorder has only met its own demo game.** It records a canvas four times a second with its inputs and named moments, and no outside game has used it yet. Screenshots imported without it are still aligned by hand.
+- **The drop-in recorder has met one outside game and no outside team.** It recorded TideWire, a three.js game, from a script that injected it into the running page, and a ten-minute run of its own demo. All of that was headless Chrome: no Firefox, no Safari, no phone and no person playing. TideWire didn't report what covers what, so the tool can say its hook was inside the view and can't say whether a roof hid it. Screenshots imported without the recorder are still aligned by hand.
 - **The Power reads one game's journal format.** It understands TideWire's touch journal and nothing else yet.
 
 ## What came from before the jam, and from outside Kiro
 
 Everything in the Poltergeist repository was made during the jam. TideWire is an existing game with its own repository. It supplied the missed-hook report and the screenshots. Its missed-tap message and Kiro's ring were made there, the ring on a branch of its own.
 
-Not all of it was Kiro. The Belfry, the Archive and the ghost interface were vibe coded in a second AI coding agent, and the final recolour and layout pass came from outside Kiro too. That agent, and later a third, also turned my direction into the prompts Kiro received, operated Kiro's apps, wrote the MCP server and Power that Kiro then used, ran the AI playtesters as separate sessions and assembled the film. Kiro wrote the spec, the first engine and room, the fidelity checks, the save hook, the sounds, TideWire's ring and, on the last day, the guided first run, the veil and the drop-in recorder, and did the reviews described above. My part was direction and judgment: I rejected the first demo, asked for the pillar room and the sheet ghost, and sent back an interface I found noisy and a film I couldn't follow.
+Not all of it was Kiro. The Belfry, the Archive and the ghost interface were vibe coded in a second AI coding agent, and the final recolour and layout pass came from outside Kiro too. So did the last additions to the drop-in recorder: video recording for WebGL games, and the report of what a game drew. That agent, and later a third, also turned my direction into the prompts Kiro received, operated Kiro's apps, wrote the MCP server and Power that Kiro then used, ran the AI playtesters as separate sessions and assembled the film. Kiro wrote the spec, the first engine and room, the fidelity checks, the save hook, the sounds, TideWire's ring and, on the last day, the guided first run, the veil and the first drop-in recorder, and did the reviews described above. My part was direction and judgment: I rejected the first demo, asked for the pillar room and the sheet ghost, and sent back an interface I found noisy and a film I couldn't follow.
 
 The cover illustration and the ghost portrait were generated for this entry. The film's narration and the ghost's spoken lines in the app are synthetic voices, designed and generated with ElevenLabs.
 
@@ -181,7 +183,7 @@ This goes into Devpost's **Explain how your project meets the main technology re
 >
 > After submitting, Kiro CLI wrote three more features spec first: a guided first run, a mist over what the player's screen did not show, and a drop-in recorder that lets any canvas game record itself and pairs two builds at the same moment (105 tests).
 >
-> What Kiro didn't do: most of what you see. The Belfry, the Archive and the ghost interface were vibe coded by two other coding agents, which also wrote the prompts from my direction and ran the AI playtesters.
+> What Kiro didn't do: most of what you see. The Belfry, the Archive and the ghost interface were vibe coded by two other coding agents, which also wrote the prompts from my direction and ran the AI playtesters. On the last night they also extended Kiro's recorder to record WebGL games as video and to say what a game reports drawing.
 
 ## Gallery and thumbnail
 
