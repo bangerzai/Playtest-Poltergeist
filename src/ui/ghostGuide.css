@@ -84,6 +84,11 @@
   color: var(--ivory);
 }
 
+.replay-masthead .ghost-guide-again {
+  margin-left: auto;
+  margin-right: .6rem;
+}
+
 body > .ghost-guide-again {
   position: absolute;
   top: .5rem;

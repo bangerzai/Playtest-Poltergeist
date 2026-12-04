@@ -229,7 +229,8 @@ export function startGhostGuide(options: GhostGuideOptions): GhostGuideHandle {
   again.id = 'ghost-guide-again';
   if (showGuideButton(switches)) {
     const mast = document.querySelector('.replay-masthead');
-    if (mast) mast.append(again);
+    // Sits just before Record a playtest, so that button keeps its place at the end of the masthead.
+    if (mast) mast.insertBefore(again, mast.querySelector('.replay-record'));
     else document.body.append(again);
   }
   document.body.append(rings, card);
@@ -246,7 +247,7 @@ export function startGhostGuide(options: GhostGuideOptions): GhostGuideHandle {
     card.classList.toggle('is-docked', docked);
     const size = { width: card.offsetWidth, height: card.offsetHeight };
     if (docked) {
-      card.style.left = card.style.top = '';
+      card.style.left = card.style.top = card.style.right = card.style.bottom = '';
       const by = scrollNeeded(boxes, size.height, view.height);
       if (by > 0) {
         window.scrollBy(0, by);
@@ -256,6 +257,8 @@ export function startGhostGuide(options: GhostGuideOptions): GhostGuideHandle {
       const spot = placeCard(boxes, size, view);
       card.style.left = spot.left + 'px';
       card.style.top = spot.top + 'px';
+      // The stylesheet pins the card to the bottom right; release that, or it stretches between top and bottom.
+      card.style.right = card.style.bottom = 'auto';
     }
     rings.replaceChildren(...boxes.map((b) => {
       const ring = el('div', 'ghost-guide-ring');
