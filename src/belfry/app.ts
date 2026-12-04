@@ -8,6 +8,7 @@ import { inspectionLens } from '../ui/inspectionLens';
 import { belfryFixture, BelfryRun, frameOf, listBelfryRuns, newRunId, originFor, saveBelfryRun, type BelfryRecording } from './recording';
 import { BACKDROP_URL, drawFrame, drawMap, loadBackdrop } from './render';
 import type { BelfryInput } from './sim';
+import { createVeil, veilPreference } from './veil';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, id = '', text = '', cls = ''): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -85,6 +86,7 @@ export function startBelfry(host: HTMLElement, search: string): void {
   loadBackdrop();
   const origin = originFor(search);
   const params = new URLSearchParams(search);
+  const veilPref = veilPreference(search);
   const record = button('belfry-record-run', 'Record a playtest', () => playScreen(0));
   mountReplayMasthead(host, record);
   let cleanup: (() => void) | null = null;
@@ -343,8 +345,11 @@ export function startBelfry(host: HTMLElement, search: string): void {
       return {title:'The Belfry Drop · camera comparison',source:(kind==='scripted'?'Scripted missed jump':rec.runLabel)+' · frame '+lensTick+' at '+rec.tickRate+' Hz · camera lowered '+PROPOSED_CAMERA_DROP+' pixels',
         result,file:'poltergeist-belfry-camera-t'+lensTick+'.png'};
     });
+    const veil = createVeil(veilPref);
+    const mapFigure = figure('belfry-map-fig', 'Ghost trail', mapCanvas);
+    veil.mount(mapFigure, mapCanvas);
     const views = replayViews('belfry-desk-views',
-      figure('belfry-map-fig', 'Ghost trail', mapCanvas),
+      mapFigure,
       figure('belfry-recorded-fig', 'Player’s view', recCanvas, originalState),
       figure('belfry-proposed-fig', 'Lower camera preview', propCanvas, previewState));
 
@@ -411,6 +416,7 @@ export function startBelfry(host: HTMLElement, search: string): void {
       if (rctx) drawFrame(rctx, fr);
       if (mctx && (!preview || views.fold.open)) drawMap(mctx, { frames: rec.ticks, tick, takeoffTick: f.takeoff?.tick ?? null, proposed: preview ? prop : null });
       if (preview && pctx) drawFrame(pctx, fr, prop);
+      veil.update(fr.camera, preview ? prop : null);
       if(preview && rctx && pctx) lens.draw([recCanvas,propCanvas],{x:360,y:228,w:280,h:132});
       function describe(cam: {x: number; y: number}, tag: HTMLElement): string {
         const state = landingInView(cam);
@@ -427,7 +433,7 @@ export function startBelfry(host: HTMLElement, search: string): void {
     screen.append(head, transport.element, marks, lens.element, changes, views.row, views.fold, details);
     syncComparison();
     swap(screen, title);
-    cleanup = transport.dispose;
+    cleanup = () => { veil.dispose(); transport.dispose(); };
     loadBackdrop(() => { if (screen.isConnected) transport.refresh(); });
     transport.refresh();
   }
